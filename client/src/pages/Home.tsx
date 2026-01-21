@@ -107,46 +107,15 @@ const wordReveal = {
 };
 
 function CompanionOrb() {
-  const { scrollYProgress } = useScroll();
-  const [windowWidth, setWindowWidth] = useState(0);
-  
-  useEffect(() => {
-    setWindowWidth(window.innerWidth);
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const orbSize = windowWidth < 768 ? 48 : 64;
-  const margin = windowWidth < 768 ? 24 : 40;
-
-  const orbOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.03, 0.9, 1],
-    [0, 0.9, 0.9, 1]
-  );
-  
-  const glowOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.03, 1],
-    [0, 0.4, 0.5]
-  );
-
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 0.03, 1],
-    [0.8, 1, 1.05]
-  );
-  const springScale = useSpring(scale, { damping: 30, stiffness: 100 });
-
-  if (windowWidth === 0) return null;
+  const orbSize = 56;
+  const margin = 32;
 
   return (
     <motion.div
       className="fixed pointer-events-none z-40"
       style={{
         right: margin,
-        top: margin + 80,
+        top: margin,
         width: orbSize,
         height: orbSize,
       }}
@@ -156,25 +125,45 @@ function CompanionOrb() {
         className="absolute inset-0 rounded-full blur-xl"
         style={{
           background: "radial-gradient(circle, hsl(var(--primary) / 0.5) 0%, transparent 70%)",
-          opacity: glowOpacity,
-          scale: 2,
+          scale: 2.2,
+        }}
+        animate={{
+          opacity: [0.3, 0.5, 0.3],
+        }}
+        transition={{
+          duration: 4,
+          repeat: Infinity,
+          ease: "easeInOut",
         }}
       />
       <motion.div
         className="absolute inset-0 rounded-full blur-md"
         style={{
-          background: "radial-gradient(circle, hsl(var(--primary) / 0.3) 0%, transparent 60%)",
-          opacity: glowOpacity,
-          scale: 2.8,
+          background: "radial-gradient(circle, hsl(var(--primary) / 0.35) 0%, transparent 60%)",
+          scale: 3,
+        }}
+        animate={{
+          opacity: [0.2, 0.35, 0.2],
+        }}
+        transition={{
+          duration: 5,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 0.5,
         }}
       />
       <motion.img
         src={logoImage}
-        alt=""
+        alt="Wild Signal"
         className="w-full h-full object-contain"
-        style={{
-          opacity: orbOpacity,
-          scale: springScale,
+        animate={{
+          scale: [1, 1.04, 1],
+          opacity: [0.85, 1, 0.85],
+        }}
+        transition={{
+          duration: 6,
+          repeat: Infinity,
+          ease: "easeInOut",
         }}
       />
     </motion.div>
