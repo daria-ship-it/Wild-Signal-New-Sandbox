@@ -4,6 +4,45 @@ import { Button } from "@/components/ui/button";
 import { useRef, useEffect, useState } from "react";
 import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
 
+function EasterEggDash() {
+  const [isHovered, setIsHovered] = useState(false);
+  const [showTooltip, setShowTooltip] = useState(false);
+
+  useEffect(() => {
+    if (isHovered) {
+      const timer = setTimeout(() => setShowTooltip(true), 1000);
+      return () => clearTimeout(timer);
+    } else {
+      setShowTooltip(false);
+    }
+  }, [isHovered]);
+
+  return (
+    <span 
+      className="relative inline-block cursor-default"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <span className={`signal-tune ${isHovered ? '' : ''}`} style={{ animation: isHovered ? 'signal-glitch 0.3s ease-out 3' : 'none' }}>
+        —
+      </span>
+      <AnimatePresence>
+        {showTooltip && (
+          <motion.span
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="absolute left-1/2 -translate-x-1/2 top-full mt-4 w-72 md:w-80 text-sm italic text-foreground/60 leading-relaxed text-center pointer-events-none z-50"
+          >
+            Em dashes have been good writing since the 1800s. AI didn't invent them. Neither did we. Can we focus now?
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </span>
+  );
+}
+
 function SignalText({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [isTuned, setIsTuned] = useState(false);
@@ -403,7 +442,7 @@ function Hero() {
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90">
-              And a clear point of view on AI —<br />
+              And a clear point of view on AI <EasterEggDash /><br />
               <span className="text-primary">not as output, but as leverage.</span>
             </p>
           </ManifestoBlock>
