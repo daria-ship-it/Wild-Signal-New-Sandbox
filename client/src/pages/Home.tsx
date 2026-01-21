@@ -1,7 +1,7 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useVelocity } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
 
 const fadeInUp = {
@@ -22,6 +22,138 @@ const wordReveal = {
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 }
 };
+
+function CompanionOrb() {
+  const { scrollYProgress } = useScroll();
+  const [windowHeight, setWindowHeight] = useState(0);
+  const [windowWidth, setWindowWidth] = useState(0);
+  const [isScrolling, setIsScrolling] = useState(false);
+  const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
+  
+  useEffect(() => {
+    setWindowHeight(window.innerHeight);
+    setWindowWidth(window.innerWidth);
+    
+    const handleResize = () => {
+      setWindowHeight(window.innerHeight);
+      setWindowWidth(window.innerWidth);
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const scrollVelocity = useVelocity(scrollYProgress);
+  
+  useEffect(() => {
+    const unsubscribe = scrollVelocity.on("change", (velocity) => {
+      if (Math.abs(velocity) > 0.001) {
+        setIsScrolling(true);
+        if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+        scrollTimeout.current = setTimeout(() => setIsScrolling(false), 150);
+      }
+    });
+    return () => unsubscribe();
+  }, [scrollVelocity]);
+
+  const orbSize = windowWidth < 768 ? 40 : 56;
+  const margin = windowWidth < 768 ? 20 : 40;
+  
+  const targetY = useTransform(
+    scrollYProgress,
+    [0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95, 1],
+    [
+      100,
+      windowHeight * 0.3,
+      windowHeight * 0.5,
+      windowHeight * 0.4,
+      windowHeight * 0.6,
+      windowHeight * 0.35,
+      windowHeight * 0.55,
+      windowHeight * 0.5,
+      windowHeight * 0.5
+    ]
+  );
+  
+  const targetX = useTransform(
+    scrollYProgress,
+    [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1],
+    [
+      margin,
+      margin,
+      windowWidth - orbSize - margin,
+      margin,
+      windowWidth - orbSize - margin,
+      margin,
+      windowWidth / 2 - orbSize / 2,
+      windowWidth / 2 - orbSize / 2
+    ]
+  );
+
+  const springConfig = { damping: 30, stiffness: 90, mass: 1 };
+  const x = useSpring(targetX, springConfig);
+  const y = useSpring(targetY, springConfig);
+  
+  const rotation = useTransform(scrollYProgress, [0, 1], [0, 360]);
+  const springRotation = useSpring(rotation, { damping: 50, stiffness: 100 });
+
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 0.95, 1],
+    [1, 1, 1.2]
+  );
+  const springScale = useSpring(scale, { damping: 20, stiffness: 150 });
+
+  const glowOpacity = isScrolling ? 0.6 : 0.3;
+  const orbOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.02, 0.95, 1],
+    [0, 0.85, 0.85, 1]
+  );
+
+  if (windowHeight === 0) return null;
+
+  return (
+    <motion.div
+      className="fixed pointer-events-none z-50"
+      style={{
+        x,
+        y,
+        width: orbSize,
+        height: orbSize,
+      }}
+      data-testid="companion-orb"
+    >
+      <motion.div
+        className="absolute inset-0 rounded-full blur-xl transition-opacity duration-300"
+        style={{
+          background: "radial-gradient(circle, hsl(var(--primary) / 0.4) 0%, transparent 70%)",
+          opacity: glowOpacity,
+          scale: 1.8,
+        }}
+      />
+      <motion.div
+        className="absolute inset-0 rounded-full blur-md transition-opacity duration-300"
+        style={{
+          background: "radial-gradient(circle, hsl(var(--primary) / 0.3) 0%, transparent 60%)",
+          opacity: glowOpacity * 0.7,
+          scale: 2.5,
+        }}
+      />
+      <motion.img
+        src={logoImage}
+        alt=""
+        className="w-full h-full object-contain"
+        style={{
+          opacity: orbOpacity,
+          rotate: springRotation,
+          scale: springScale,
+          filter: isScrolling ? "brightness(1.2)" : "brightness(1)",
+        }}
+      />
+    </motion.div>
+  );
+}
 
 function SectionNumber({ number }: { number: string }) {
   const ref = useRef(null);
@@ -123,19 +255,8 @@ function Hero() {
           animate="animate"
           variants={staggerContainer}
         >
-          <motion.div 
-            className="mb-12 md:mb-16"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: [0.25, 0.4, 0.25, 1] }}
-          >
-            <img 
-              src={logoImage} 
-              alt="Wild Signal" 
-              className="w-16 h-16 md:w-20 md:h-20 logo-glow"
-              data-testid="logo-hero"
-            />
-          </motion.div>
+          {/* Logo now handled by CompanionOrb */}
+          <div className="h-16 md:h-20 mb-12 md:mb-16" aria-hidden="true" />
           
           <h1 className="font-serif" data-testid="hero-headline">
             <motion.span 
@@ -724,6 +845,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary overflow-x-hidden">
       <FilmGrain />
+      <CompanionOrb />
       <Hero />
       <GradientDivider />
       <TheMirror />
