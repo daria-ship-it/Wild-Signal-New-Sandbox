@@ -354,11 +354,16 @@
 .signal-tune {
   display: inline-block;
   animation: signal-tune 1.5s ease-out forwards;
+  cursor: default;
 }
 
 .signal-tune.tuned {
   animation: signal-glitch 8s ease-in-out infinite;
   animation-delay: 1.5s;
+}
+
+.signal-tune:hover {
+  animation: signal-glitch 0.4s ease-out;
 }
 
 /* Film Grain Overlay */
