@@ -143,10 +143,10 @@ function CompanionOrb() {
 
   return (
     <motion.div
-      className="fixed pointer-events-none z-50"
+      className="fixed pointer-events-none z-40"
       style={{
         right: margin,
-        top: margin,
+        top: margin + 80,
         width: orbSize,
         height: orbSize,
       }}
