@@ -90,105 +90,191 @@ function CTAButton({ children, href, variant = "primary" }: { children: React.Re
   );
 }
 
+function ManifestoBlock({ 
+  children, 
+  className = "",
+  delay = 0
+}: { 
+  children: React.ReactNode; 
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 60 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-20%" }}
+      transition={{ duration: 1, delay, ease: [0.25, 0.4, 0.25, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function Hero() {
   return (
-    <section className="min-h-screen flex flex-col justify-center py-16 md:py-32 px-6 relative overflow-hidden" data-testid="section-hero">
-      <motion.div 
-        className="max-w-[1200px] mx-auto w-full"
-        initial="initial"
-        animate="animate"
-        variants={staggerContainer}
-      >
+    <section className="relative" data-testid="section-hero">
+      {/* Opening - The Hook */}
+      <div className="min-h-screen flex flex-col justify-center py-16 px-6 relative">
         <motion.div 
-          variants={fadeInUp} 
-          className="mb-8 md:mb-12"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: [0.25, 0.4, 0.25, 1] }}
-        >
-          <img 
-            src={logoImage} 
-            alt="Wild Signal" 
-            className="w-20 h-20 md:w-28 md:h-28 logo-glow"
-            data-testid="logo-hero"
-          />
-        </motion.div>
-        
-        <motion.h1 
-          className="font-serif hero-massive mb-6 md:mb-10"
-          data-testid="hero-headline"
+          className="max-w-[1200px] mx-auto w-full"
           initial="initial"
           animate="animate"
           variants={staggerContainer}
         >
-          <motion.span 
-            className="block"
-            initial={{ opacity: 0, y: 60, skewY: 3 }}
-            animate={{ opacity: 1, y: 0, skewY: 0 }}
+          <motion.div 
+            className="mb-12 md:mb-16"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.25, 0.4, 0.25, 1] }}
           >
-            GEO isn't just
-          </motion.span>
-          <motion.span 
-            className="block"
-            initial={{ opacity: 0, y: 60, skewY: 3 }}
-            animate={{ opacity: 1, y: 0, skewY: 0 }}
-            transition={{ duration: 1, delay: 0.15, ease: [0.25, 0.4, 0.25, 1] }}
-          >
-            the next SEO.
-          </motion.span>
-          <motion.span 
-            className="block animated-gradient-text mt-2 md:mt-4"
-            initial={{ opacity: 0, y: 60, skewY: 3 }}
-            animate={{ opacity: 1, y: 0, skewY: 0 }}
-            transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
-          >
-            It's the best brief
-          </motion.span>
-          <motion.span 
-            className="block animated-gradient-text"
-            initial={{ opacity: 0, y: 60, skewY: 3 }}
-            animate={{ opacity: 1, y: 0, skewY: 0 }}
-            transition={{ duration: 1, delay: 0.45, ease: [0.25, 0.4, 0.25, 1] }}
-          >
-            a comms team has ever had.
-          </motion.span>
-        </motion.h1>
-        
-        <motion.p 
-          className="text-lg md:text-2xl font-light leading-relaxed text-muted-foreground max-w-2xl mb-12 md:mb-16"
-          data-testid="hero-subheadline"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-        >
-          We don't guess what the market thinks of you.<br />
-          We ask the systems that index the world.
-        </motion.p>
+            <img 
+              src={logoImage} 
+              alt="Wild Signal" 
+              className="w-16 h-16 md:w-20 md:h-20 logo-glow"
+              data-testid="logo-hero"
+            />
+          </motion.div>
+          
+          <h1 className="font-serif" data-testid="hero-headline">
+            <motion.span 
+              className="block text-4xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95]"
+              initial={{ opacity: 0, y: 80, skewY: 2 }}
+              animate={{ opacity: 1, y: 0, skewY: 0 }}
+              transition={{ duration: 1.2, ease: [0.25, 0.4, 0.25, 1] }}
+            >
+              Our industry doesn't need
+            </motion.span>
+            <motion.span 
+              className="block text-4xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95]"
+              initial={{ opacity: 0, y: 80, skewY: 2 }}
+              animate={{ opacity: 1, y: 0, skewY: 0 }}
+              transition={{ duration: 1.2, delay: 0.15, ease: [0.25, 0.4, 0.25, 1] }}
+            >
+              another rebrand.
+            </motion.span>
+            <motion.span 
+              className="block text-4xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95] animated-gradient-text mt-4"
+              initial={{ opacity: 0, y: 80, skewY: 2 }}
+              animate={{ opacity: 1, y: 0, skewY: 0 }}
+              transition={{ duration: 1.2, delay: 0.35, ease: [0.25, 0.4, 0.25, 1] }}
+            >
+              It needs a correction.
+            </motion.span>
+          </h1>
+        </motion.div>
         
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.1 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2, duration: 1 }}
         >
-          <CTAButton href="#mirror">See the Intelligence Layer</CTAButton>
+          <motion.div 
+            className="w-6 h-10 border-2 border-muted-foreground/30 rounded-full flex justify-center pt-2"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+          >
+            <motion.div className="w-1 h-2 bg-muted-foreground/50 rounded-full" />
+          </motion.div>
         </motion.div>
-      </motion.div>
-      
-      <motion.div 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-      >
-        <motion.div 
-          className="w-6 h-10 border-2 border-muted-foreground/30 rounded-full flex justify-center pt-2"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-        >
-          <motion.div className="w-1 h-2 bg-muted-foreground/50 rounded-full" />
-        </motion.div>
-      </motion.div>
+      </div>
+
+      {/* The Critique */}
+      <div className="min-h-[70vh] flex items-center py-24 md:py-32 px-6">
+        <div className="max-w-[1000px] mx-auto w-full">
+          <ManifestoBlock>
+            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-muted-foreground">
+              While much of the industry gave in to vanity metrics, lazy briefs, and outdated business models, something else was happening.
+            </p>
+          </ManifestoBlock>
+        </div>
+      </div>
+
+      {/* The Revelation */}
+      <div className="min-h-[80vh] flex items-center py-24 md:py-32 px-6">
+        <div className="max-w-[1200px] mx-auto w-full">
+          <ManifestoBlock>
+            <p className="font-serif text-3xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
+              A new signal,<br />
+              <span className="text-muted-foreground">hiding in plain sight.</span>
+            </p>
+          </ManifestoBlock>
+          <ManifestoBlock delay={0.2} className="mt-12 md:mt-16">
+            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90 max-w-3xl">
+              A cheat code to precision, accountability, and resonance.
+            </p>
+          </ManifestoBlock>
+        </div>
+      </div>
+
+      {/* The Dismissal + What Matters */}
+      <div className="min-h-[80vh] flex items-center py-24 md:py-32 px-6">
+        <div className="max-w-[1200px] mx-auto w-full">
+          <ManifestoBlock>
+            <p className="font-serif text-3xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground">
+              Call it GEO. AEO. SEO.<br />
+              <span className="italic">Who cares.</span>
+            </p>
+          </ManifestoBlock>
+          <ManifestoBlock delay={0.3} className="mt-12 md:mt-20">
+            <p className="font-serif text-3xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1]">
+              What matters is <span className="animated-gradient-text">the shift:</span>
+            </p>
+          </ManifestoBlock>
+          <ManifestoBlock delay={0.5} className="mt-8 md:mt-12">
+            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90 max-w-4xl">
+              a new intelligence layer that finally serves as the foundation for the best briefs we've ever built.
+            </p>
+          </ManifestoBlock>
+        </div>
+      </div>
+
+      {/* AI POV */}
+      <div className="min-h-[60vh] flex items-center py-24 md:py-32 px-6">
+        <div className="max-w-[1000px] mx-auto w-full">
+          <ManifestoBlock>
+            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90">
+              And a clear point of view on AI —<br />
+              <span className="text-primary">not as output, but as leverage.</span>
+            </p>
+          </ManifestoBlock>
+        </div>
+      </div>
+
+      {/* The Resolution */}
+      <div className="min-h-[90vh] flex items-center py-24 md:py-32 px-6">
+        <div className="max-w-[1200px] mx-auto w-full">
+          <ManifestoBlock>
+            <p className="font-serif text-3xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
+              Add it up and you get<br />
+              <span className="animated-gradient-text">a new operating system</span><br />
+              for communications.
+            </p>
+          </ManifestoBlock>
+          <ManifestoBlock delay={0.3} className="mt-12 md:mt-16">
+            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-muted-foreground max-w-3xl">
+              A new standard, arriving just in time.<br />
+              Built for the now, the near, and what comes next.
+            </p>
+          </ManifestoBlock>
+        </div>
+      </div>
+
+      {/* The Punchline */}
+      <div className="min-h-[80vh] flex flex-col items-center justify-center py-24 md:py-32 px-6 text-center">
+        <div className="max-w-[1200px] mx-auto w-full">
+          <ManifestoBlock>
+            <p className="font-serif text-5xl md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.04em] leading-[0.9] animated-gradient-text">
+              Truth over<br />tradition.
+            </p>
+          </ManifestoBlock>
+          <ManifestoBlock delay={0.4} className="mt-16 md:mt-24">
+            <CTAButton href="#mirror">Enter the Signal</CTAButton>
+          </ManifestoBlock>
+        </div>
+      </div>
     </section>
   );
 }
