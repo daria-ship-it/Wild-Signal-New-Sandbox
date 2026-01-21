@@ -41,3 +41,11 @@ A bold, elegant, modern single-page marketing website for Wild Signal - a commun
   - Scroll-triggered highlight sweeps on key phrases
   - Parallax movement on section numbers
   - Gradient section dividers between all sections
+- **Dramatic AND Music-inspired redesign** (theatrical/immersive):
+  - Massive hero typography (clamp 2.5rem-7rem) with line-by-line skew reveals
+  - Film grain overlay for editorial/cinematic quality
+  - Horizontal scrolling method cards with snap navigation
+  - Interactive team cards with hover bio reveals
+  - Two-column asymmetric layouts for Mirror, Wayfinder, Signal OS sections
+  - Enhanced card lift effects and staggered section animations
+  - Grid-based feature sections (3-column for Signal OS, 2x2 for Wayfinder)
