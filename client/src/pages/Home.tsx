@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useRef, useEffect, useState } from "react";
 import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
 
 const fadeInUp = {
@@ -17,14 +18,77 @@ const staggerContainer = {
   }
 };
 
+const wordReveal = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 }
+};
+
 function SectionNumber({ number }: { number: string }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [20, -20]);
+
   return (
-    <span 
+    <motion.span 
+      ref={ref}
+      style={{ y }}
       className="text-xs font-light tracking-[0.2em] text-muted-foreground uppercase mb-8 block"
       data-testid={`section-number-${number}`}
     >
       {number}
+    </motion.span>
+  );
+}
+
+function GradientDivider() {
+  return (
+    <motion.div 
+      className="gradient-divider max-w-[800px] mx-auto"
+      initial={{ opacity: 0, scaleX: 0 }}
+      whileInView={{ opacity: 1, scaleX: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1, ease: "easeOut" }}
+    />
+  );
+}
+
+function ScrollHighlight({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [highlighted, setHighlighted] = useState(false);
+
+  useEffect(() => {
+    if (isInView) {
+      const timer = setTimeout(() => setHighlighted(true), delay);
+      return () => clearTimeout(timer);
+    }
+  }, [isInView, delay]);
+
+  return (
+    <span ref={ref} className={`scroll-highlight ${highlighted ? 'highlighted' : ''}`}>
+      {children}
     </span>
+  );
+}
+
+function AnimatedWords({ text, className }: { text: string; className?: string }) {
+  const words = text.split(' ');
+  return (
+    <motion.span className={className}>
+      {words.map((word, index) => (
+        <motion.span
+          key={index}
+          variants={wordReveal}
+          className="inline-block mr-[0.25em]"
+          transition={{ duration: 0.5, delay: index * 0.08 }}
+        >
+          {word}
+        </motion.span>
+      ))}
+    </motion.span>
   );
 }
 
@@ -57,30 +121,45 @@ function Hero() {
           <img 
             src={logoImage} 
             alt="Wild Signal" 
-            className="w-16 h-16 md:w-20 md:h-20"
+            className="w-16 h-16 md:w-20 md:h-20 logo-glow"
             data-testid="logo-hero"
           />
         </motion.div>
         
         <motion.h1 
-          variants={fadeInUp}
           className="font-serif text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] tracking-[-0.02em] mb-8"
           data-testid="hero-headline"
+          initial="initial"
+          animate="animate"
+          variants={staggerContainer}
         >
-          GEO isn't just the next SEO.<br />
-          <span className="text-primary">It's the best brief a comms team has ever had.</span>
+          <motion.span variants={wordReveal} className="inline-block">
+            <AnimatedWords text="GEO isn't just the next SEO." />
+          </motion.span>
+          <br />
+          <motion.span 
+            variants={wordReveal} 
+            className="animated-gradient-text inline-block"
+            transition={{ delay: 0.4 }}
+          >
+            <AnimatedWords text="It's the best brief a comms team has ever had." />
+          </motion.span>
         </motion.h1>
         
         <motion.p 
           variants={fadeInUp}
           className="text-lg md:text-xl font-light leading-relaxed text-muted-foreground max-w-2xl mb-12"
           data-testid="hero-subheadline"
+          transition={{ delay: 0.8 }}
         >
           We don't guess what the market thinks of you.<br />
           We ask the systems that index the world.
         </motion.p>
         
-        <motion.div variants={fadeInUp}>
+        <motion.div 
+          variants={fadeInUp}
+          transition={{ delay: 1 }}
+        >
           <CTAButton href="#mirror">See the Intelligence Layer</CTAButton>
         </motion.div>
       </motion.div>
@@ -102,7 +181,7 @@ function TheMirror() {
         
         <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-[1.15] tracking-[-0.02em] mb-12">
           GEO is not a tactic.<br />
-          <span className="text-primary">It's a mirror.</span>
+          <span className="animated-gradient-text">It's a mirror.</span>
         </h2>
         
         <div className="space-y-8 text-lg md:text-xl font-light leading-[1.75] text-foreground/90">
@@ -111,7 +190,7 @@ function TheMirror() {
           </p>
           
           <p className="text-muted-foreground">
-            It's the most brutal, honest, and comprehensive audit of your brand's reality that has ever existed.
+            It's the most <ScrollHighlight>brutal, honest, and comprehensive audit</ScrollHighlight> of your brand's reality that has ever existed.
           </p>
           
           <p>
@@ -121,7 +200,7 @@ function TheMirror() {
           
           <p>
             We use that signal as the starting line.<br />
-            Not to rank — <span className="text-primary">to know.</span>
+            Not to rank — <ScrollHighlight delay={200}>to know.</ScrollHighlight>
           </p>
           
           <p>
@@ -129,7 +208,7 @@ function TheMirror() {
           </p>
           
           <p className="text-muted-foreground italic">
-            It's a reverse-engineered treasure map.<br />
+            It's a <ScrollHighlight delay={300}>reverse-engineered treasure map.</ScrollHighlight><br />
             Comms dorks like us — and likely you — have been dreaming about this for years.
           </p>
         </div>
@@ -170,7 +249,7 @@ function TheMethod() {
         <SectionNumber number="02 / The Method" />
         
         <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-[1.15] tracking-[-0.02em] mb-8">
-          Better inputs. <span className="text-primary">Better outcomes.</span>
+          Better inputs. <span className="animated-gradient-text">Better outcomes.</span>
         </h2>
         
         <div className="space-y-8 text-lg md:text-xl font-light leading-[1.75] text-foreground/90 mb-16">
@@ -205,11 +284,11 @@ function TheMethod() {
           <p className="text-primary font-medium">We stop guessing.</p>
           
           <p className="text-muted-foreground italic">
-            As one client put it: we end the PR spam.
+            As one client put it: <ScrollHighlight>we end the PR spam.</ScrollHighlight>
           </p>
           
           <p>
-            In an era of inefficiency, this is a fast-pass to surgical precision.
+            In an era of inefficiency, this is a <ScrollHighlight delay={200}>fast-pass to surgical precision.</ScrollHighlight>
           </p>
         </div>
       </motion.div>
@@ -249,7 +328,7 @@ function Wayfinder() {
         <SectionNumber number="03 / Wayfinder" />
         
         <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-[1.15] tracking-[-0.02em] mb-8">
-          The diagnostic that becomes <span className="text-primary">the brief.</span>
+          The diagnostic that becomes <span className="animated-gradient-text">the brief.</span>
         </h2>
         
         <div className="space-y-8 text-lg md:text-xl font-light leading-[1.75] text-foreground/90 mb-16">
@@ -316,7 +395,7 @@ function SignalOS() {
         <SectionNumber number="04 / Signal OS" />
         
         <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-[1.15] tracking-[-0.02em] mb-4">
-          Modern comms. <span className="text-primary">Built from the bottom up.</span>
+          Modern comms. <span className="animated-gradient-text">Built from the bottom up.</span>
         </h2>
         
         <p className="text-secondary text-lg font-light mb-12 italic">Spring 2026</p>
@@ -345,7 +424,7 @@ function SignalOS() {
         
         <div className="space-y-4 text-lg md:text-xl font-light leading-[1.75] text-foreground/90">
           <p className="text-muted-foreground italic">We're building it now.</p>
-          <p>If you want to be early, <span className="text-primary">we're talking.</span></p>
+          <p>If you want to be early, <ScrollHighlight>we're talking.</ScrollHighlight></p>
         </div>
       </motion.div>
     </section>
@@ -451,11 +530,17 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary">
       <Hero />
+      <GradientDivider />
       <TheMirror />
+      <GradientDivider />
       <TheMethod />
+      <GradientDivider />
       <Wayfinder />
+      <GradientDivider />
       <SignalOS />
+      <GradientDivider />
       <Who />
+      <GradientDivider />
       <Close />
       <Footer />
     </div>
