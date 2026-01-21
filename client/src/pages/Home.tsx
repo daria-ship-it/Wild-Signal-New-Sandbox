@@ -1,8 +1,31 @@
-import { motion, useScroll, useTransform, useSpring, useMotionValue, useVelocity, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useVelocity, AnimatePresence, useInView } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRef, useEffect, useState } from "react";
 import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
+
+function SignalText({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [isTuned, setIsTuned] = useState(false);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  useEffect(() => {
+    if (isInView) {
+      const timer = setTimeout(() => setIsTuned(true), 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [isInView]);
+
+  return (
+    <span 
+      ref={ref}
+      className={`signal-tune ${isTuned ? 'tuned' : ''} ${className}`}
+      style={{ animationPlayState: isInView ? 'running' : 'paused' }}
+    >
+      {children}
+    </span>
+  );
+}
 
 function HamburgerMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -341,7 +364,7 @@ function Hero() {
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
-              A new signal,<br />
+              A new <SignalText>signal</SignalText>,<br />
               <span className="text-muted-foreground">hiding in plain sight.</span>
             </p>
           </ManifestoBlock>
@@ -814,7 +837,7 @@ function Close() {
           transition={{ duration: 0.8, delay: 0.3 }}
         >
           <p>A map instead of a mood.</p>
-          <p>Signal instead of spin.</p>
+          <p><SignalText>Signal</SignalText> instead of spin.</p>
           <p>Momentum you can actually measure.</p>
         </motion.div>
         
@@ -825,7 +848,7 @@ function Close() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.5 }}
         >
-          Less noise. <span className="animated-gradient-text">More signal.</span>
+          Less noise. <span className="animated-gradient-text">More <SignalText>signal</SignalText>.</span>
         </motion.p>
         
         <motion.div
