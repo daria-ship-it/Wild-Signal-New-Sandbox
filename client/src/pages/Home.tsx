@@ -1,7 +1,7 @@
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useRef, useEffect, useState } from "react";
+import { useRef } from "react";
 import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
 
 const fadeInUp = {
@@ -55,24 +55,6 @@ function GradientDivider() {
   );
 }
 
-function ScrollHighlight({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [highlighted, setHighlighted] = useState(false);
-
-  useEffect(() => {
-    if (isInView) {
-      const timer = setTimeout(() => setHighlighted(true), delay);
-      return () => clearTimeout(timer);
-    }
-  }, [isInView, delay]);
-
-  return (
-    <span ref={ref} className={`scroll-highlight ${highlighted ? 'highlighted' : ''}`}>
-      {children}
-    </span>
-  );
-}
 
 function AnimatedWords({ text, className }: { text: string; className?: string }) {
   const words = text.split(' ');
@@ -235,7 +217,7 @@ function TheMirror() {
             </p>
             
             <p className="text-muted-foreground">
-              It's the most <ScrollHighlight>brutal, honest, and comprehensive audit</ScrollHighlight> of your brand's reality that has ever existed.
+              It's the most brutal, honest, and comprehensive audit of your brand's reality that has ever existed.
             </p>
             
             <p>
@@ -247,7 +229,7 @@ function TheMirror() {
           <div className="space-y-8 text-lg md:text-xl font-light leading-[1.75] text-foreground/90">
             <p>
               We use that signal as the starting line.<br />
-              Not to rank — <ScrollHighlight delay={200}>to know.</ScrollHighlight>
+              Not to rank — to know.
             </p>
             
             <p>
@@ -255,7 +237,7 @@ function TheMirror() {
             </p>
             
             <p className="text-muted-foreground italic">
-              It's a <ScrollHighlight delay={300}>reverse-engineered treasure map.</ScrollHighlight><br />
+              It's a reverse-engineered treasure map.<br />
               Comms dorks like us — and likely you — have been dreaming about this for years.
             </p>
           </div>
@@ -346,11 +328,11 @@ function TheMethod() {
           <p className="text-primary font-medium text-2xl">We stop guessing.</p>
           
           <p className="text-muted-foreground italic">
-            As one client put it: <ScrollHighlight>we end the PR spam.</ScrollHighlight>
+            As one client put it: we end the PR spam.
           </p>
           
           <p>
-            In an era of inefficiency, this is a <ScrollHighlight delay={200}>fast-pass to surgical precision.</ScrollHighlight>
+            In an era of inefficiency, this is a fast-pass to surgical precision.
           </p>
         </div>
       </motion.div>
@@ -505,7 +487,7 @@ function SignalOS() {
         
         <div className="text-center">
           <p className="text-muted-foreground italic text-xl mb-4">We're building it now.</p>
-          <p className="text-xl md:text-2xl font-light">If you want to be early, <ScrollHighlight>we're talking.</ScrollHighlight></p>
+          <p className="text-xl md:text-2xl font-light">If you want to be early, we're talking.</p>
         </div>
       </motion.div>
     </section>

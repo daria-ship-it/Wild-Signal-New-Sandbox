@@ -279,34 +279,6 @@
   );
 }
 
-/* Scroll Highlight Animation */
-@keyframes highlight-sweep {
-  0% {
-    background-size: 0% 100%;
-  }
-  100% {
-    background-size: 100% 100%;
-  }
-}
-
-.scroll-highlight {
-  background: linear-gradient(
-    90deg,
-    hsl(var(--primary) / 0.2) 0%,
-    hsl(var(--primary) / 0.2) 100%
-  );
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: 0% 100%;
-  padding: 0 0.25em;
-  margin: 0 -0.25em;
-  border-radius: 0.125em;
-}
-
-.scroll-highlight.highlighted {
-  animation: highlight-sweep 0.6s ease-out forwards;
-}
-
 /* Film Grain Overlay */
 @keyframes grain {
   0%, 100% { transform: translate(0, 0); }
