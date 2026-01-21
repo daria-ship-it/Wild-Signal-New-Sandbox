@@ -1,8 +1,91 @@
-import { motion, useScroll, useTransform, useSpring, useMotionValue, useVelocity } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useVelocity, AnimatePresence } from "framer-motion";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRef, useEffect, useState } from "react";
 import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
+
+function HamburgerMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const menuItems = [
+    { label: "Wayfinder", href: "#wayfinder" },
+    { label: "Dispatches", href: "#dispatches" },
+    { label: "Jobs", href: "#jobs" },
+  ];
+
+  return (
+    <>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="fixed top-6 left-6 z-50 w-12 h-12 flex items-center justify-center text-foreground/80 hover:text-foreground transition-colors"
+        data-testid="button-hamburger-menu"
+        aria-label="Toggle menu"
+      >
+        <AnimatePresence mode="wait">
+          {isOpen ? (
+            <motion.div
+              key="close"
+              initial={{ opacity: 0, rotate: -90 }}
+              animate={{ opacity: 1, rotate: 0 }}
+              exit={{ opacity: 0, rotate: 90 }}
+              transition={{ duration: 0.2 }}
+            >
+              <X size={28} strokeWidth={1.5} />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="menu"
+              initial={{ opacity: 0, rotate: 90 }}
+              animate={{ opacity: 1, rotate: 0 }}
+              exit={{ opacity: 0, rotate: -90 }}
+              transition={{ duration: 0.2 }}
+            >
+              <Menu size={28} strokeWidth={1.5} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-sm"
+            onClick={() => setIsOpen(false)}
+          >
+            <motion.nav
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              transition={{ duration: 0.3, delay: 0.1 }}
+              className="flex flex-col items-start justify-center h-full pl-12 md:pl-20"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {menuItems.map((item, index) => (
+                <motion.a
+                  key={item.label}
+                  href={item.href}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ duration: 0.3, delay: 0.15 + index * 0.08 }}
+                  onClick={() => setIsOpen(false)}
+                  className="font-serif text-4xl md:text-6xl text-foreground/70 hover:text-foreground transition-colors py-3"
+                  data-testid={`link-menu-${item.label.toLowerCase()}`}
+                >
+                  {item.label}
+                </motion.a>
+              ))}
+            </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -62,7 +145,7 @@ function CompanionOrb() {
     <motion.div
       className="fixed pointer-events-none z-50"
       style={{
-        left: margin,
+        right: margin,
         top: margin,
         width: orbSize,
         height: orbSize,
@@ -788,6 +871,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary overflow-x-hidden">
       <FilmGrain />
+      <HamburgerMenu />
       <CompanionOrb />
       <Hero />
       <GradientDivider />
