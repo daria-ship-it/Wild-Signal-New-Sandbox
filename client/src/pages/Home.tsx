@@ -25,202 +25,75 @@ const wordReveal = {
 
 function CompanionOrb() {
   const { scrollYProgress } = useScroll();
-  const [windowHeight, setWindowHeight] = useState(0);
   const [windowWidth, setWindowWidth] = useState(0);
-  const [isScrolling, setIsScrolling] = useState(false);
-  const [isBouncing, setIsBouncing] = useState(false);
-  const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
-  const lastSide = useRef<'left' | 'right'>('left');
   
   useEffect(() => {
-    setWindowHeight(window.innerHeight);
     setWindowWidth(window.innerWidth);
-    
-    const handleResize = () => {
-      setWindowHeight(window.innerHeight);
-      setWindowWidth(window.innerWidth);
-    };
-    
+    const handleResize = () => setWindowWidth(window.innerWidth);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const scrollVelocity = useVelocity(scrollYProgress);
-  
-  useEffect(() => {
-    const unsubscribe = scrollVelocity.on("change", (velocity) => {
-      if (Math.abs(velocity) > 0.001) {
-        setIsScrolling(true);
-        if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
-        scrollTimeout.current = setTimeout(() => setIsScrolling(false), 150);
-      }
-    });
-    return () => unsubscribe();
-  }, [scrollVelocity]);
+  const orbSize = windowWidth < 768 ? 48 : 64;
+  const margin = windowWidth < 768 ? 24 : 40;
 
-  const orbSize = windowWidth < 768 ? 40 : 56;
-  const margin = windowWidth < 768 ? 16 : 32;
-  
-  const contentWidth = Math.min(1200, windowWidth - margin * 2);
-  const contentLeft = (windowWidth - contentWidth) / 2;
-  const contentRight = contentLeft + contentWidth;
-  
-  const leftGutter = Math.max(margin, contentLeft - orbSize - 20);
-  const rightGutter = Math.min(windowWidth - orbSize - margin, contentRight + 20);
-
-  const targetY = useTransform(
-    scrollYProgress,
-    [0, 0.03, 0.08, 0.12, 0.18, 0.22, 0.28, 0.35, 0.42, 0.48, 0.55, 0.62, 0.70, 0.78, 0.85, 0.92, 0.97, 1],
-    [
-      80,
-      windowHeight * 0.25,
-      windowHeight * 0.45,
-      windowHeight * 0.65,
-      windowHeight * 0.40,
-      windowHeight * 0.55,
-      windowHeight * 0.70,
-      windowHeight * 0.35,
-      windowHeight * 0.50,
-      windowHeight * 0.68,
-      windowHeight * 0.42,
-      windowHeight * 0.58,
-      windowHeight * 0.45,
-      windowHeight * 0.62,
-      windowHeight * 0.48,
-      windowHeight * 0.55,
-      windowHeight * 0.50,
-      windowHeight * 0.50
-    ]
-  );
-  
-  const targetX = useTransform(
-    scrollYProgress,
-    [0, 0.05, 0.10, 0.12, 0.20, 0.22, 0.32, 0.34, 0.45, 0.47, 0.58, 0.60, 0.72, 0.74, 0.88, 0.92, 1],
-    [
-      margin,
-      margin,
-      leftGutter,
-      leftGutter + 15,
-      leftGutter,
-      rightGutter - 15,
-      rightGutter,
-      rightGutter - 15,
-      rightGutter,
-      leftGutter + 15,
-      leftGutter,
-      rightGutter - 15,
-      rightGutter,
-      leftGutter + 15,
-      leftGutter,
-      windowWidth / 2 - orbSize / 2,
-      windowWidth / 2 - orbSize / 2
-    ]
-  );
-
-  useEffect(() => {
-    const unsubscribe = targetX.on("change", (value) => {
-      const center = windowWidth / 2;
-      const currentSide = value < center ? 'left' : 'right';
-      if (currentSide !== lastSide.current) {
-        lastSide.current = currentSide;
-        setIsBouncing(true);
-        setTimeout(() => setIsBouncing(false), 300);
-      }
-    });
-    return () => unsubscribe();
-  }, [targetX, windowWidth]);
-
-  const springConfig = { damping: 25, stiffness: 120, mass: 0.8 };
-  const x = useSpring(targetX, springConfig);
-  const y = useSpring(targetY, { damping: 20, stiffness: 100, mass: 0.6 });
-  
-  const wobbleX = useTransform(
-    scrollYProgress,
-    [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
-    [0, 8, -5, 10, -8, 6, -10, 8, -6, 4, 0]
-  );
-  const springWobbleX = useSpring(wobbleX, { damping: 15, stiffness: 200 });
-  
-  const wobbleY = useTransform(
-    scrollYProgress,
-    [0, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1],
-    [0, -6, 8, -10, 6, -8, 10, -6, 8, -4, 0]
-  );
-  const springWobbleY = useSpring(wobbleY, { damping: 15, stiffness: 200 });
-  
-  const rotation = useTransform(scrollYProgress, [0, 1], [0, 540]);
-  const springRotation = useSpring(rotation, { damping: 40, stiffness: 80 });
-
-  const baseScale = useTransform(
-    scrollYProgress,
-    [0, 0.95, 1],
-    [1, 1, 1.15]
-  );
-  const bounceScale = isBouncing ? 0.85 : 1;
-  const springBaseScale = useSpring(baseScale, { damping: 20, stiffness: 150 });
-
-  const glowOpacity = isScrolling ? 0.7 : 0.35;
-  const glowScale = isBouncing ? 2.2 : 1.8;
-  
   const orbOpacity = useTransform(
     scrollYProgress,
-    [0, 0.02, 0.95, 1],
+    [0, 0.03, 0.9, 1],
     [0, 0.9, 0.9, 1]
   );
+  
+  const glowOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.03, 1],
+    [0, 0.4, 0.5]
+  );
 
-  if (windowHeight === 0) return null;
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 0.03, 1],
+    [0.8, 1, 1.05]
+  );
+  const springScale = useSpring(scale, { damping: 30, stiffness: 100 });
+
+  if (windowWidth === 0) return null;
 
   return (
     <motion.div
       className="fixed pointer-events-none z-50"
       style={{
-        x,
-        y,
+        left: margin,
+        top: margin,
         width: orbSize,
         height: orbSize,
       }}
       data-testid="companion-orb"
     >
-      <motion.div 
-        style={{ x: springWobbleX, y: springWobbleY }}
-        className="relative w-full h-full"
-      >
-        <motion.div
-          className="absolute inset-0 rounded-full blur-xl"
-          style={{
-            background: "radial-gradient(circle, hsl(var(--primary) / 0.5) 0%, transparent 70%)",
-            opacity: glowOpacity,
-            scale: glowScale,
-            transition: "opacity 0.2s ease, transform 0.3s ease",
-          }}
-        />
-        <motion.div
-          className="absolute inset-0 rounded-full blur-md"
-          style={{
-            background: "radial-gradient(circle, hsl(var(--primary) / 0.35) 0%, transparent 60%)",
-            opacity: glowOpacity * 0.6,
-            scale: glowScale * 1.3,
-            transition: "opacity 0.2s ease, transform 0.3s ease",
-          }}
-        />
-        <motion.img
-          src={logoImage}
-          alt=""
-          className="w-full h-full object-contain"
-          style={{
-            opacity: orbOpacity,
-            rotate: springRotation,
-            scale: springBaseScale,
-            filter: isScrolling ? "brightness(1.2)" : "brightness(1)",
-          }}
-          animate={{
-            scale: bounceScale,
-          }}
-          transition={{
-            scale: { type: "spring", damping: 10, stiffness: 400 }
-          }}
-        />
-      </motion.div>
+      <motion.div
+        className="absolute inset-0 rounded-full blur-xl"
+        style={{
+          background: "radial-gradient(circle, hsl(var(--primary) / 0.5) 0%, transparent 70%)",
+          opacity: glowOpacity,
+          scale: 2,
+        }}
+      />
+      <motion.div
+        className="absolute inset-0 rounded-full blur-md"
+        style={{
+          background: "radial-gradient(circle, hsl(var(--primary) / 0.3) 0%, transparent 60%)",
+          opacity: glowOpacity,
+          scale: 2.8,
+        }}
+      />
+      <motion.img
+        src={logoImage}
+        alt=""
+        className="w-full h-full object-contain"
+        style={{
+          opacity: orbOpacity,
+          scale: springScale,
+        }}
+      />
     </motion.div>
   );
 }
