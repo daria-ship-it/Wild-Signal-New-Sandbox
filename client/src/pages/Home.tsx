@@ -107,8 +107,15 @@ const wordReveal = {
 };
 
 function CompanionOrb() {
+  const { scrollYProgress } = useScroll();
   const orbSize = 56;
   const margin = 32;
+
+  const opacity = useTransform(
+    scrollYProgress,
+    [0, 0.08, 0.12],
+    [1, 1, 0]
+  );
 
   return (
     <motion.div
@@ -118,6 +125,7 @@ function CompanionOrb() {
         top: margin,
         width: orbSize,
         height: orbSize,
+        opacity,
       }}
       data-testid="companion-orb"
     >
