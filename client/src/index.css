@@ -363,7 +363,7 @@
 }
 
 .signal-tune:hover {
-  animation: signal-glitch 0.4s ease-out;
+  animation: signal-glitch 0.4s ease-out 3;
 }
 
 /* Film Grain Overlay */
