@@ -34,3 +34,10 @@ A bold, elegant, modern single-page marketing website for Wild Signal - a commun
 - Configured design tokens for Wild Signal brand colors
 - Added smooth scroll behavior and selection styling
 - Implemented subtle scroll animations with Framer Motion
+- Added visual "sizzle" effects:
+  - Animated gradient text on key headlines (teal/coral shifting)
+  - Logo glow pulse effect in hero
+  - Word-by-word text reveal animations on hero headline
+  - Scroll-triggered highlight sweeps on key phrases
+  - Parallax movement on section numbers
+  - Gradient section dividers between all sections
