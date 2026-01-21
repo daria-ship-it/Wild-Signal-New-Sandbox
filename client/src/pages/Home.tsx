@@ -779,7 +779,7 @@ function SignalOS() {
         
         <div className="text-center">
           <p className="text-muted-foreground italic text-xl mb-4">We're building it now.</p>
-          <p className="text-xl md:text-2xl font-light">If you want to be early, we're talking.</p>
+          <p className="text-xl md:text-2xl font-light">If you'd like to see it when it's ready, drop us a line.</p>
         </div>
       </motion.div>
     </section>
