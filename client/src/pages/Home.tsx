@@ -382,7 +382,7 @@ function Hero() {
             }}
             data-testid="link-what-we-do"
           >
-            What we do
+            What We Do
           </motion.a>
         </motion.div>
         
