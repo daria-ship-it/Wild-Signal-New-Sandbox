@@ -624,27 +624,7 @@ function TheMethod() {
         </div>
       ))}
       
-      {/* Section close */}
-      <motion.div 
-        className="max-w-[1200px] mx-auto px-6 mt-24"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-      >
-        <div className="space-y-6 text-lg md:text-xl font-light leading-[1.75] text-foreground/90">
-          <p className="text-primary font-medium text-2xl">We stop guessing.</p>
-          
-          <p className="text-muted-foreground italic">
-            As one client put it: we end the PR spam.
-          </p>
-          
-          <p>
-            In an era of inefficiency, this is a fast-pass to surgical precision.
-          </p>
-        </div>
-      </motion.div>
-    </section>
+          </section>
   );
 }
 
