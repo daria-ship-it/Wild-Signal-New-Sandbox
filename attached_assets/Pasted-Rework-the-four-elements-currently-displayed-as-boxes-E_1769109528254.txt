@@ -1,0 +1,83 @@
+Rework the four elements currently displayed as boxes (Earned, Creative, Community, Owned) into marginalia-style annotations, not cards or tiles.
+
+Core concept:
+
+These elements should read like editorial side notes or annotations, not primary content blocks.
+
+The main narrative column remains dominant.
+
+The marginalia exists to contextualize and reinforce the argument, not compete with it.
+
+Layout changes:
+
+Remove the grid layout entirely.
+
+Do NOT display these items as equal-width boxes.
+
+Each item becomes a narrow, vertically oriented annotation aligned to the side of the main content.
+
+Marginalia should be offset to the right or left of the primary text column (choose one side consistently).
+
+Items should be vertically staggered, not perfectly aligned.
+
+Visual treatment:
+
+No background fills.
+
+No full borders.
+
+Optional: a thin vertical rule on the edge closest to the main content (1px, muted graphite).
+
+Low contrast; subtle presence.
+
+Typography:
+
+Keep existing typography and copy.
+
+Titles (Earned / Creative / Community / Owned) remain visually distinct but quieter than main headers.
+
+Body text uses the graphite secondary color.
+
+Reduce font size slightly relative to main body copy.
+
+Behavior:
+
+Static positioning (no animation, no hover effects).
+
+As the reader scrolls near the associated main content:
+
+The relevant marginal note may subtly increase opacity.
+
+Others remain visible but subdued.
+
+Interaction:
+
+Non-interactive.
+
+Not clickable.
+
+Ignored by screen readers.
+
+Do NOT:
+
+Reintroduce cards, panels, or tile layouts.
+
+Center these elements.
+
+Add icons, arrows, numbers, or labels beyond the existing titles.
+
+Animate movement or transitions beyond simple opacity changes.
+
+Design intent:
+
+These should feel like notes written in the margin of a serious document.
+
+The page should feel editorial, intelligent, and confident.
+
+The reader should perceive these as insights, not options.
+
+Priority:
+
+If there is any conflict between symmetry and clarity, choose clarity.
+
+If something feels decorative, remove it.

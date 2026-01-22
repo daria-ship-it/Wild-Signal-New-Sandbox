@@ -561,73 +561,86 @@ function TheMethod() {
 
   return (
     <section className="py-32" data-testid="section-method">
-      <motion.div 
-        className="max-w-[1200px] mx-auto px-6"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8 }}
-      >
-        <SectionNumber number="02 / The Method" />
-        
-        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.03em] mb-8">
-          Better inputs.<br />
-          <span className="animated-gradient-text">Better outcomes.</span>
-        </h2>
-        
-        <div className="space-y-8 text-lg md:text-xl font-light leading-[1.75] text-foreground/90 mb-16 max-w-3xl">
-          <p>
-            Most agencies start with a brainstorm based on vibes.<br />
-            We've been guilty of it too. <span className="text-secondary">No longer.</span>
-          </p>
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="grid lg:grid-cols-[1fr_240px] gap-12 lg:gap-16">
+          {/* Main narrative column */}
+          <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8 }}
+          >
+            <SectionNumber number="02 / The Method" />
+            
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.03em] mb-8">
+              Better inputs.<br />
+              <span className="animated-gradient-text">Better outcomes.</span>
+            </h2>
+            
+            <div className="space-y-8 text-lg md:text-xl font-light leading-[1.75] text-foreground/90 mb-16">
+              <p>
+                Most agencies start with a brainstorm based on vibes.<br />
+                We've been guilty of it too. <span className="text-secondary">No longer.</span>
+              </p>
+              
+              <p>
+                Now we start with thousands of answers — the world's most important focus group, tuned specifically to your next launch, your emerging crisis, your untapped strength.
+              </p>
+            </div>
+            
+            <div className="space-y-6 text-lg md:text-xl font-light leading-[1.75] text-foreground/90">
+              <p className="text-primary font-medium text-2xl">We stop guessing.</p>
+              
+              <p className="text-muted-foreground italic">
+                As one client put it: we end the PR spam.
+              </p>
+              
+              <p>
+                In an era of inefficiency, this is a fast-pass to surgical precision.
+              </p>
+            </div>
+          </motion.div>
           
-          <p>
-            Now we start with thousands of answers — the world's most important focus group, tuned specifically to your next launch, your emerging crisis, your untapped strength.
-          </p>
+          {/* Marginalia column */}
+          <aside className="hidden lg:block pt-32" aria-hidden="true">
+            <div className="space-y-12">
+              {methodItems.map((item, index) => (
+                <motion.div 
+                  key={index}
+                  className="pl-4 border-l border-l-[hsl(174_15%_45%/0.25)]"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  style={{ marginTop: index % 2 === 1 ? '2rem' : '0' }}
+                  data-testid={`method-item-${index}`}
+                >
+                  <h3 className="text-sm font-serif text-primary/80 mb-2 tracking-[-0.01em]">{item.title}</h3>
+                  <p className="text-xs text-muted-foreground font-light leading-relaxed">{item.content}</p>
+                </motion.div>
+              ))}
+            </div>
+          </aside>
         </div>
-      </motion.div>
-      
-      <div className="full-bleed py-8">
-        <div className="horizontal-scroll gap-6 px-6 md:px-12">
+        
+        {/* Mobile: stacked marginalia */}
+        <div className="lg:hidden mt-16 space-y-8">
           {methodItems.map((item, index) => (
             <motion.div 
               key={index}
-              className="horizontal-scroll-item w-[320px] md:w-[400px] pl-6 py-6 pr-4 cursor-default border-l border-l-[hsl(174_15%_45%/0.3)]"
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              className="pl-4 border-l border-l-[hsl(174_15%_45%/0.25)]"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              data-testid={`method-item-${index}`}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              data-testid={`method-item-mobile-${index}`}
             >
-              <div className="w-8 h-px mb-4" style={{ backgroundColor: 'hsl(174 15% 45% / 0.25)' }} aria-hidden="true" />
-              <span className="text-xs tracking-[0.2em] text-muted-foreground uppercase mb-4 block">0{index + 1}</span>
-              <h3 className="text-2xl md:text-3xl font-serif text-primary mb-4 tracking-[-0.02em]">{item.title}</h3>
-              <p className="text-foreground/80 font-light leading-relaxed">{item.content}</p>
+              <h3 className="text-base font-serif text-primary/80 mb-2">{item.title}</h3>
+              <p className="text-sm text-muted-foreground font-light leading-relaxed">{item.content}</p>
             </motion.div>
           ))}
-          <div className="horizontal-scroll-item w-8 flex-shrink-0" aria-hidden="true" />
         </div>
       </div>
-      
-      <motion.div 
-        className="max-w-[1200px] mx-auto px-6 mt-16"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-      >
-        <div className="space-y-6 text-lg md:text-xl font-light leading-[1.75] text-foreground/90">
-          <p className="text-primary font-medium text-2xl">We stop guessing.</p>
-          
-          <p className="text-muted-foreground italic">
-            As one client put it: we end the PR spam.
-          </p>
-          
-          <p>
-            In an era of inefficiency, this is a fast-pass to surgical precision.
-          </p>
-        </div>
-      </motion.div>
     </section>
   );
 }
