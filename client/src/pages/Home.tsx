@@ -926,55 +926,58 @@ function FilmGrain() {
   return <div className="film-grain" aria-hidden="true" />;
 }
 
-function SignalTrace() {
-  const { scrollYProgress } = useScroll();
-  const pathLength = useTransform(scrollYProgress, [0, 0.95], [0, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 0.02, 0.9, 1], [0, 0.3, 0.3, 0]);
+function MarginIndex() {
+  const [activeSection, setActiveSection] = useState(0);
+  const sections = ['hero', 'mirror', 'method', 'wayfinder', 'signalos', 'who', 'close'];
+  
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight - windowHeight;
+      const scrollPercent = scrollY / docHeight;
+      
+      const sectionIndex = Math.min(
+        Math.floor(scrollPercent * sections.length),
+        sections.length - 1
+      );
+      setActiveSection(sectionIndex);
+    };
+    
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [sections.length]);
   
   return (
     <div 
-      className="fixed left-[8%] md:left-[12%] lg:left-[15%] top-0 h-screen pointer-events-none z-10"
+      className="fixed left-4 md:left-6 top-1/2 -translate-y-1/2 flex flex-col gap-4 pointer-events-none z-10"
       aria-hidden="true"
     >
-      <svg
-        className="h-full w-8"
-        viewBox="0 0 32 1000"
-        preserveAspectRatio="none"
-        fill="none"
-      >
-        <motion.path
-          d="M16 0 
-             L16 120 
-             Q16 130 18 135 Q20 140 16 145
-             L16 280
-             Q16 290 14 295 Q12 300 16 305
-             L16 440
-             Q16 450 18 455 Q20 460 16 465
-             L16 600
-             Q16 610 14 615 Q12 620 16 625
-             L16 760
-             Q16 770 18 775 Q20 780 16 785
-             L16 920
-             Q16 930 14 935 Q12 940 16 945
-             L16 990"
-          stroke="hsl(174 20% 40%)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          style={{ 
-            pathLength,
-            opacity
-          }}
-        />
-        <motion.circle
-          cx="16"
-          cy="995"
-          r="3"
-          fill="hsl(174 20% 40%)"
-          style={{ 
-            opacity: useTransform(scrollYProgress, [0.9, 0.98], [0, 0.4])
-          }}
-        />
-      </svg>
+      {sections.map((_, index) => {
+        const isActive = index === activeSection;
+        const isPast = index < activeSection;
+        
+        return (
+          <div key={index} className="flex items-center gap-2">
+            <div 
+              className="w-1.5 h-1.5 rounded-full transition-opacity duration-300"
+              style={{
+                backgroundColor: 'hsl(174 15% 45%)',
+                opacity: isActive ? 0.6 : isPast ? 0.25 : 0.2
+              }}
+            />
+            {isActive && (
+              <div 
+                className="w-3 h-px"
+                style={{
+                  backgroundColor: 'hsl(174 15% 45%)',
+                  opacity: 0.4
+                }}
+              />
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -983,7 +986,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary overflow-x-hidden">
       <FilmGrain />
-      <SignalTrace />
+      <MarginIndex />
       <HamburgerMenu />
       <CompanionOrb />
       <Hero />
