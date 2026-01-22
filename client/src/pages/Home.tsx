@@ -592,14 +592,14 @@ function TheMethod() {
           {methodItems.map((item, index) => (
             <motion.div 
               key={index}
-              className="horizontal-scroll-item w-[320px] md:w-[400px] p-8 rounded-lg bg-card/80 border border-border/50 group cursor-default"
+              className="horizontal-scroll-item w-[320px] md:w-[400px] pl-6 py-6 pr-4 cursor-default border-l border-l-[hsl(174_15%_45%/0.3)]"
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -4 }}
               data-testid={`method-item-${index}`}
             >
+              <div className="w-8 h-px mb-4" style={{ backgroundColor: 'hsl(174 15% 45% / 0.25)' }} aria-hidden="true" />
               <span className="text-xs tracking-[0.2em] text-muted-foreground uppercase mb-4 block">0{index + 1}</span>
               <h3 className="text-2xl md:text-3xl font-serif text-primary mb-4 tracking-[-0.02em]">{item.title}</h3>
               <p className="text-foreground/80 font-light leading-relaxed">{item.content}</p>
