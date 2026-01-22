@@ -369,6 +369,21 @@ function Hero() {
               It needs a correction.
             </motion.span>
           </h1>
+          
+          <motion.a
+            href="#method"
+            className="inline-block mt-12 text-sm text-primary font-medium tracking-wide hover:opacity-70 transition-opacity"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.5, duration: 0.8 }}
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('method')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            data-testid="link-what-we-do"
+          >
+            What we do
+          </motion.a>
         </motion.div>
         
         <motion.div 
@@ -560,7 +575,7 @@ function TheMethod() {
   ];
 
   return (
-    <section className="py-32" data-testid="section-method">
+    <section id="method" className="py-32" data-testid="section-method">
       {/* Section intro */}
       <motion.div 
         className="max-w-[1200px] mx-auto px-6 mb-24"
