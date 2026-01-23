@@ -242,7 +242,7 @@ export default function ContactPage() {
           <p className="text-foreground/40 text-lg leading-relaxed">
             We respond to everyone.<br />
             Usually within 48 hours.<br />
-            <span className="text-foreground/60">Sometimes faster if you make us laugh.</span>
+            <span className="text-foreground/60">Sometimes faster if there are dog stories.</span>
           </p>
         </motion.div>
       </section>
