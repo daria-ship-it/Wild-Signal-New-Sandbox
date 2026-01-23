@@ -1,11 +1,8 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { BlogPost, blogPostSchema } from '@shared/schema';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const BLOG_DIR = path.resolve(__dirname, 'content', 'blog');
+const BLOG_DIR = path.resolve(process.cwd(), 'server', 'content', 'blog');
 
 let blogCache: BlogPost[] = [];
 let lastLoadTime = 0;
