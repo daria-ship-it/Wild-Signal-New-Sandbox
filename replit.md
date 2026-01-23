@@ -68,5 +68,9 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
   - Company philosophy and methodology sections
   - Skill pills and career levels grid
   - Individual job pages with full details
-- SEO: Dynamic meta tags on all pages
+- SEO: Dynamic meta tags including Open Graph on all pages
 - Navigation: Updated hamburger menu with links to /dispatches and /jobs
+- **Mobile Economy Fixes**:
+  - Leadership/Who section hidden on mobile (display: none for < 768px)
+  - Poetic intro consolidated into 2 sections on mobile (vs 4 on desktop)
+  - Reduced section padding to 40px (py-10) on mobile for tighter scroll

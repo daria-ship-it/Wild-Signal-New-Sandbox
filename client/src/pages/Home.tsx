@@ -494,28 +494,59 @@ function Hero() {
         </motion.div>
       </div>
 
-      {/* The Critique */}
-      <div className="min-h-[auto] md:min-h-[70vh] flex items-center py-16 md:py-32 px-6">
+      {/* Mobile Consolidated Section A - Hidden on desktop */}
+      <div className="md:hidden flex items-center py-10 px-6">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-muted-foreground">
+            <p className="text-xl font-light leading-[1.6] text-muted-foreground mb-8">
+              While much of the industry gave in to vanity metrics, lazy briefs, and outdated business models, something else was happening.
+            </p>
+            <p className="text-xl font-light leading-[1.6] text-muted-foreground">
+              The gap is widening. Brands that see it are building authority. Brands that don't are disappearing.
+            </p>
+          </ManifestoBlock>
+        </div>
+      </div>
+
+      {/* Mobile Consolidated Section B - Hidden on desktop */}
+      <div className="md:hidden flex items-center py-10 px-6">
+        <div className="max-w-[1200px] mx-auto w-full">
+          <ManifestoBlock tuning>
+            <p className="font-serif text-3xl tracking-[-0.03em] leading-[1.0] mb-6">
+              A new <SignalText>signal</SignalText>,<br />
+              <span className="text-muted-foreground">hiding in plain sight.</span>
+            </p>
+          </ManifestoBlock>
+          <ManifestoBlock delay={0.2} tuning>
+            <p className="text-xl font-light leading-[1.6] text-foreground/90">
+              A cheat code to precision, authority, and resonance. We show you which narratives AI trusts, which sources it cites, and where competitors have the edge.
+            </p>
+          </ManifestoBlock>
+        </div>
+      </div>
+
+      {/* The Critique - Desktop only */}
+      <div className="hidden md:flex min-h-[70vh] items-center py-32 px-6">
+        <div className="max-w-[1000px] mx-auto w-full">
+          <ManifestoBlock tuning>
+            <p className="text-2xl lg:text-3xl font-light leading-[1.6] text-muted-foreground">
               While much of the industry gave in to vanity metrics, lazy briefs, and outdated business models, something else was happening.
             </p>
           </ManifestoBlock>
         </div>
       </div>
 
-      {/* The Revelation */}
-      <div className="min-h-[auto] md:min-h-[80vh] flex items-center py-16 md:py-32 px-6">
+      {/* The Revelation - Desktop only */}
+      <div className="hidden md:flex min-h-[80vh] items-center py-32 px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="font-serif text-3xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
+            <p className="font-serif text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
               A new <SignalText>signal</SignalText>,<br />
               <span className="text-muted-foreground">hiding in plain sight.</span>
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.2} className="mt-12 md:mt-16" tuning>
-            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90 max-w-3xl">
+          <ManifestoBlock delay={0.2} className="mt-16" tuning>
+            <p className="text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90 max-w-3xl">
               A cheat code to precision, accountability, and resonance.
             </p>
           </ManifestoBlock>
@@ -523,7 +554,7 @@ function Hero() {
       </div>
 
       {/* The Dismissal + What Matters */}
-      <div className="min-h-[auto] md:min-h-[80vh] flex items-center py-16 md:py-32 px-6">
+      <div className="flex items-center py-10 md:py-32 md:min-h-[80vh] px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground">
@@ -531,12 +562,12 @@ function Hero() {
               <span className="italic">Who cares.</span>
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.3} className="mt-12 md:mt-20" tuning>
+          <ManifestoBlock delay={0.3} className="mt-8 md:mt-20" tuning>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1]">
               What matters is <span className="animated-gradient-text">the shift:</span>
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.5} className="mt-8 md:mt-12" tuning>
+          <ManifestoBlock delay={0.5} className="mt-6 md:mt-12" tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90 max-w-4xl">
               a new intelligence layer that finally serves as the foundation for the best briefs we've ever built.
             </p>
@@ -545,7 +576,7 @@ function Hero() {
       </div>
 
       {/* AI POV */}
-      <div className="min-h-[auto] md:min-h-[60vh] flex items-center py-16 md:py-32 px-6">
+      <div className="flex items-center py-10 md:py-32 md:min-h-[60vh] px-6">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90">
@@ -557,7 +588,7 @@ function Hero() {
       </div>
 
       {/* The Resolution */}
-      <div className="min-h-[auto] md:min-h-[90vh] flex items-center py-16 md:py-32 px-6">
+      <div className="flex items-center py-10 md:py-32 md:min-h-[90vh] px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
@@ -566,7 +597,7 @@ function Hero() {
               for communications.
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.3} className="mt-12 md:mt-16" tuning>
+          <ManifestoBlock delay={0.3} className="mt-8 md:mt-16" tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-muted-foreground max-w-3xl">
               A new standard, arriving just in time.<br />
               Built for the now, the near, and what comes next.
@@ -576,14 +607,14 @@ function Hero() {
       </div>
 
       {/* The Punchline */}
-      <div className="min-h-[auto] md:min-h-[80vh] flex flex-col items-center justify-center py-16 md:py-32 px-6 text-center">
+      <div className="flex flex-col items-center justify-center py-10 md:py-32 md:min-h-[80vh] px-6 text-center">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.04em] leading-[0.9] animated-gradient-text">
               Truth over<br />tradition.
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.4} className="mt-16 md:mt-24">
+          <ManifestoBlock delay={0.4} className="mt-12 md:mt-24">
             <CTAButton href="#mirror">Enter the Signal</CTAButton>
           </ManifestoBlock>
         </div>
@@ -594,7 +625,7 @@ function Hero() {
 
 function TheMirror() {
   return (
-    <section id="mirror" className="py-16 md:py-40 px-6" data-testid="section-mirror">
+    <section id="mirror" className="py-10 md:py-40 px-6" data-testid="section-mirror">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -667,7 +698,7 @@ function TheMethod() {
   ];
 
   return (
-    <section id="method" className="py-16 md:py-32" data-testid="section-method">
+    <section id="method" className="py-10 md:py-32" data-testid="section-method">
       {/* Section intro */}
       <motion.div 
         className="max-w-[1200px] mx-auto px-6 mb-24"
@@ -741,7 +772,7 @@ function Wayfinder() {
   ];
 
   return (
-    <section className="py-16 md:py-40 px-6" data-testid="section-wayfinder">
+    <section className="py-10 md:py-40 px-6" data-testid="section-wayfinder">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -818,7 +849,7 @@ function SignalOS() {
   ];
 
   return (
-    <section className="py-16 md:py-40 px-6" data-testid="section-signal-os">
+    <section className="py-10 md:py-40 px-6" data-testid="section-signal-os">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -891,7 +922,7 @@ function Who() {
   ];
 
   return (
-    <section className="py-16 md:py-32 px-6" data-testid="section-who">
+    <section className="hidden md:block py-10 md:py-32 px-6" data-testid="section-who">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -937,7 +968,7 @@ function Who() {
 
 function Close() {
   return (
-    <section id="contact" className="py-16 md:py-48 px-6" data-testid="section-close">
+    <section id="contact" className="py-10 md:py-48 px-6" data-testid="section-close">
       <motion.div 
         className="max-w-[1200px] mx-auto text-center"
         initial={{ opacity: 0, y: 40 }}
