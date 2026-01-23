@@ -1,8 +1,9 @@
 import { Link, useParams } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect } from "react";
-import { ArrowLeft, MapPin, DollarSign, Mail, Calendar, CheckCircle2, AlertTriangle, Sparkles, BrainCircuit, XCircle } from "lucide-react";
+import { MapPin, DollarSign, Mail, Calendar, CheckCircle2, AlertTriangle, Sparkles, BrainCircuit, XCircle, ArrowLeft } from "lucide-react";
 import { BackToTop } from "@/components/BackToTop";
+import { HamburgerMenu } from "@/components/HamburgerMenu";
 
 interface JobData {
   title: string;
@@ -198,14 +199,9 @@ export default function JobDetailPage() {
         <div className="absolute bottom-[20%] left-[-10%] w-[500px] h-[500px] bg-primary rounded-full blur-[200px] opacity-[0.04]" />
       </div>
 
-      <main className="relative z-10">
-        {/* Navigation Breadcrumb */}
-        <div className="w-full max-w-5xl mx-auto px-6 pt-8 pb-8">
-          <Link href="/jobs" className="inline-flex items-center gap-2 text-foreground/50 hover:text-foreground transition-colors text-sm font-medium tracking-wide group" data-testid="link-back-to-jobs">
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            BACK TO ALL POSITIONS
-          </Link>
-        </div>
+      <HamburgerMenu />
+
+      <main className="relative z-10 pt-16">
 
         {/* Hero Section */}
         <section className="w-full max-w-5xl mx-auto px-6 mb-20">

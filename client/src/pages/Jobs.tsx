@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, MapPin, DollarSign, Sparkles, Layers, ChevronDown } from "lucide-react";
+import { ArrowRight, MapPin, DollarSign, Sparkles, Layers, ChevronDown } from "lucide-react";
 import { BackToTop } from "@/components/BackToTop";
+import { HamburgerMenu } from "@/components/HamburgerMenu";
 import { useEffect } from "react";
 
 const jobs = [
@@ -86,13 +87,7 @@ export default function JobsPage() {
         <div className="absolute top-[40%] right-[-10%] w-[600px] h-[600px] bg-primary rounded-full blur-[200px] opacity-[0.06]" />
       </div>
 
-      {/* Header */}
-      <header className="relative px-4 md:px-8 lg:px-16 pt-8 pb-4 z-10">
-        <Link href="/" className="inline-flex items-center gap-2 text-foreground/60 hover:text-primary transition-colors group" data-testid="link-back-home">
-          <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-          <span className="text-sm font-medium">Back to Home</span>
-        </Link>
-      </header>
+      <HamburgerMenu />
 
       {/* Hero */}
       <section className="relative px-4 md:px-8 lg:px-16 pt-16 pb-20 z-10">

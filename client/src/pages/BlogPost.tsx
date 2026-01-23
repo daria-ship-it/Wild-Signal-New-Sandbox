@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { Link, useParams } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft, Calendar, Clock, ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar, Clock, ChevronLeft, ChevronRight } from "lucide-react";
 import { BackToTop } from "@/components/BackToTop";
+import { HamburgerMenu } from "@/components/HamburgerMenu";
 import { useQuery } from "@tanstack/react-query";
 
 interface BlogPost {
@@ -106,13 +107,7 @@ export default function BlogPostPage() {
       {/* Scanlines */}
       <div className="scanlines" />
 
-      {/* Header */}
-      <header className="relative px-4 md:px-8 lg:px-16 pt-8 pb-4">
-        <Link href="/dispatches" className="inline-flex items-center gap-2 text-accent hover:text-accent/80 transition-colors group" data-testid="link-back-dispatches">
-          <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-          <span className="text-sm font-bold">Back to Dispatches</span>
-        </Link>
-      </header>
+      <HamburgerMenu />
 
       {/* Article */}
       <article className="relative px-4 md:px-8 lg:px-16 pt-8 pb-16">

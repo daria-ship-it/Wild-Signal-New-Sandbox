@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { HamburgerMenu } from "@/components/HamburgerMenu";
 
 function updateSeoTags() {
   document.title = "Contact | Wild Signal";
@@ -69,13 +69,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-background text-foreground">
       <div className="film-grain" />
       <div className="scanlines" />
-
-      <header className="px-4 md:px-8 lg:px-16 pt-8 pb-4">
-        <Link href="/" className="inline-flex items-center gap-2 text-foreground/50 hover:text-foreground/70 transition-colors group" data-testid="link-back-home">
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          <span className="text-sm">Back</span>
-        </Link>
-      </header>
+      <HamburgerMenu />
 
       <main className="px-4 md:px-8 max-w-lg mx-auto">
         <section className="pt-24 md:pt-32 pb-20 md:pb-28">
