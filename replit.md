@@ -1,13 +1,22 @@
 # Wild Signal Website
 
 ## Overview
-A bold, elegant, modern single-page marketing website for Wild Signal - a communications agency specializing in GEO (Generative Engine Optimization) intelligence.
+A bold, elegant, modern marketing website for Wild Signal - a communications agency specializing in GEO (Generative Engine Optimization) intelligence. Features a single-page home with VHS/analog aesthetic, plus Dispatches blog and Jobs/Careers pages.
 
 ## Project Architecture
 - **Frontend**: React + TypeScript with Vite
 - **Styling**: Tailwind CSS with custom design tokens
-- **Animation**: Framer Motion for subtle scroll animations
-- **Routing**: Wouter (single page with anchor navigation)
+- **Animation**: Framer Motion for scroll animations
+- **Routing**: Wouter (multi-page with anchor navigation on home)
+- **Data Fetching**: TanStack React Query
+- **Blog CMS**: File-based JSON storage in server/content/blog/
+
+## Pages
+- `/` - Home (single-page marketing site)
+- `/dispatches` - Blog listing (30+ GEO articles)
+- `/blog/:slug` - Individual blog post
+- `/jobs` - Careers page with company philosophy
+- `/jobs/:slug` - Individual job details (strategist, intern-strategy-research)
 
 ## Design System
 - **Primary Font (Headlines)**: STIX Two Text - serif, editorial feel
@@ -19,7 +28,13 @@ A bold, elegant, modern single-page marketing website for Wild Signal - a commun
 - **Max Content Width**: 1000px
 - **Section Padding**: 128px (py-32)
 
-## Key Sections
+## VHS/Analog Effects
+- Film grain overlay (CSS noise animation)
+- Scanlines (repeating gradient)
+- Signal tuning effect (jitter, blur, chromatic aberration)
+- Gradient text animations
+
+## Key Home Sections
 1. **Hero** - Main headline and CTA
 2. **The Mirror (01)** - GEO philosophy
 3. **The Method (02)** - Better inputs, better outcomes
@@ -29,23 +44,29 @@ A bold, elegant, modern single-page marketing website for Wild Signal - a commun
 7. **Close** - Final CTA
 8. **Footer**
 
+## Blog System
+- JSON files stored in `server/content/blog/`
+- blogRepository.ts handles file reading with caching
+- API routes: GET /api/blog-posts, GET /api/blog-posts/:slug
+- Full-text content in HTML format
+- Categories: GEO Field Guide, Signal Boost, Transmissions, etc.
+
+## Jobs System
+- Static job data in JobDetail.tsx
+- Two positions: Strategist ($75-85K), Intern ($22/hour)
+- Company philosophy: Creative and Connections strategists
+- Four levels: Associate, Strategist, Senior, Expert
+
 ## Recent Changes
-- Initial build: Complete single-page marketing site with all sections
-- Configured design tokens for Wild Signal brand colors
-- Added smooth scroll behavior and selection styling
-- Implemented subtle scroll animations with Framer Motion
-- Added visual "sizzle" effects:
-  - Animated gradient text on key headlines (teal/coral shifting)
-  - Logo glow pulse effect in hero
-  - Word-by-word text reveal animations on hero headline
-  - Scroll-triggered highlight sweeps on key phrases
-  - Parallax movement on section numbers
-  - Gradient section dividers between all sections
-- **Dramatic AND Music-inspired redesign** (theatrical/immersive):
-  - Massive hero typography (clamp 2.5rem-7rem) with line-by-line skew reveals
-  - Film grain overlay for editorial/cinematic quality
-  - Horizontal scrolling method cards with snap navigation
-  - Interactive team cards with hover bio reveals
-  - Two-column asymmetric layouts for Mirror, Wayfinder, Signal OS sections
-  - Enhanced card lift effects and staggered section animations
-  - Grid-based feature sections (3-column for Signal OS, 2x2 for Wayfinder)
+- Initial build: Complete single-page marketing site
+- VHS aesthetic: Film grain, scanlines, signal tuning effects
+- **Blog Integration**: Imported 30+ GEO articles from wild-signal-export
+  - Created file-based blog CMS with JSON storage
+  - DispatchesPage with grid layout and category colors
+  - BlogPostPage with article styling and prev/next navigation
+- **Jobs Integration**: Created Jobs and JobDetail pages
+  - Company philosophy and methodology sections
+  - Skill pills and career levels grid
+  - Individual job pages with full details
+- SEO: Dynamic meta tags on all pages
+- Navigation: Updated hamburger menu with links to /dispatches and /jobs

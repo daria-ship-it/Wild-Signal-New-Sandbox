@@ -1,0 +1,62 @@
+{
+  "slug": "how-do-large-language-models-find-answers",
+  "title": "How Do Large Language Models Find Answers?",
+  "excerpt": "Large language models do not search the web in real time—they generate answers from patterns learned during training. When you ask a question, the model predicts the most likely accurate response based on everything it has absorbed. Visibility depends on being embedded in the model's learned understanding.",
+  "publishedAt": "2025-01-06",
+  "author": "Wild Signal Team",
+  "category": "GEO Field Guide",
+  "tags": ["LLM mechanics", "AI answer generation", "training data", "RAG", "AI knowledge"],
+  "readTime": "7 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "How Do Large Language Models Find Answers? | LLM Mechanics Explained",
+  "seoDescription": "Understand how LLMs generate answers from training patterns, not real-time search. Learn about RAG, confidence thresholds, and what determines AI visibility.",
+  "keywords": ["LLM answer generation", "how LLMs work", "AI training data", "retrieval augmented generation", "LLM knowledge", "AI answer mechanics"],
+  "alternativeHeadline": "Inside LLM Answer Generation: From Training to Response",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.wildsignal.agency/research/how-do-large-language-models-find-answers",
+        "headline": "How Do Large Language Models Find Answers?",
+        "description": "LLMs generate answers from patterns learned during training, not real-time search. Visibility depends on being embedded in the model's learned understanding.",
+        "author": {"@type": "Organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
+        "datePublished": "2025-01-06"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are LLMs the same as search engines?",
+            "acceptedAnswer": {"@type": "Answer", "text": "No. Traditional search engines crawl, index, and retrieve pages in real time. LLMs generate answers from internalized knowledge. When you ask an LLM a question, it predicts the next word based on statistical patterns learned from training—the answer emerges from probability, not retrieval."}
+          },
+          {
+            "@type": "Question",
+            "name": "How are LLM answers generated?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Answer generation is a prediction task. Given a prompt, the model calculates probability distributions and selects the most likely continuation. Factors include how often similar information appeared in training, consistency across sources, apparent source authority, and how well information fits the question structure."}
+          },
+          {
+            "@type": "Question",
+            "name": "What is Retrieval-Augmented Generation (RAG)?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Some AI systems combine LLMs with real-time retrieval. The model searches external sources, retrieves relevant content, and uses it to inform responses. The LLM still decides what to do with retrieved content—clarity, authority, and citability principles still apply."}
+          },
+          {
+            "@type": "Question",
+            "name": "Why does repetition matter for LLM visibility?",
+            "acceptedAnswer": {"@type": "Answer", "text": "LLMs weight information by frequency and consistency. If the same fact appears across many trusted sources, it becomes a strong signal. Contradictory or rare information creates uncertainty. Brands appearing consistently across authoritative sources have stronger AI presence."}
+          }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "hasDefinedTerm": [
+          {"@type": "DefinedTerm", "name": "Large Language Model (LLM)", "description": "An AI system trained on massive text datasets that generates responses by predicting the most likely continuation based on learned patterns."},
+          {"@type": "DefinedTerm", "name": "Retrieval-Augmented Generation (RAG)", "description": "A technique combining LLMs with real-time information retrieval to ground responses in current, external sources."},
+          {"@type": "DefinedTerm", "name": "Confidence Threshold", "description": "The implicit level of certainty an LLM requires before generating a direct, unhedged response."}
+        ]
+      }
+    ]
+  }
+}

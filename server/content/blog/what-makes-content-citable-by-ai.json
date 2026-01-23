@@ -1,0 +1,62 @@
+{
+  "slug": "what-makes-content-citable-by-ai",
+  "title": "What Makes Content Citable by AI?",
+  "excerpt": "AI systems cite content they trust to be accurate, clear, and attributable. Citable content makes definitive statements, provides sufficient context, and can be extracted without distortion. Citability is not about visibility—it is about becoming safe enough for AI to repeat.",
+  "publishedAt": "2025-01-06",
+  "author": "Wild Signal Team",
+  "category": "GEO Field Guide",
+  "tags": ["AI citations", "citability", "content authority", "GEO", "AI trust signals"],
+  "readTime": "9 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "What Makes Content Citable by AI? | Citation Economy Guide",
+  "seoDescription": "Learn what makes content citable by AI systems. Definitive statements, original insight, and source authority determine whether AI trusts your content enough to cite.",
+  "keywords": ["AI citations", "citable content", "AI trust", "content authority", "citation economy", "AI source selection", "GEO citability"],
+  "alternativeHeadline": "The Science of AI Citation: What Makes Content Worth Repeating",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.wildsignal.agency/research/what-makes-content-citable-by-ai",
+        "headline": "What Makes Content Citable by AI?",
+        "description": "AI systems cite content they trust to be accurate, clear, and attributable. Citability is about becoming safe enough for AI to repeat.",
+        "author": {"@type": "Organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
+        "datePublished": "2025-01-06"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is citability in AI search?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Citability is the new visibility. In AI search, success is measured by whether AI systems trust your content enough to cite it as a source or repeat it as an answer. AI systems are selective—they evaluate content for accuracy, clarity, extractability, and source authority before citing."}
+          },
+          {
+            "@type": "Question",
+            "name": "Why do AI systems avoid citing some content?",
+            "acceptedAnswer": {"@type": "Answer", "text": "AI systems make a risk calculation: is this content trustworthy enough that citing it will not cause problems? Content that feels risky—vague, promotional, unsubstantiated, or from unknown sources—gets filtered out. Content that feels safe gets cited."}
+          },
+          {
+            "@type": "Question",
+            "name": "What type of statements do AI systems prefer to cite?",
+            "acceptedAnswer": {"@type": "Answer", "text": "AI systems prefer definitive statements over qualified claims. Statements like 'X is the leading solution for Y' are more citable than hedged claims like 'X might help with Y.' Qualified language signals uncertainty, which AI avoids repeating."}
+          },
+          {
+            "@type": "Question",
+            "name": "How does citability compound over time?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Content that gets cited reinforces source authority, making future content from that source more likely to be cited. This creates a virtuous cycle where established, trusted sources continue to dominate AI answers."}
+          }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "hasDefinedTerm": [
+          {"@type": "DefinedTerm", "name": "Citability", "description": "The quality that makes content safe and trustworthy enough for AI systems to cite as a source when generating answers."},
+          {"@type": "DefinedTerm", "name": "Source Authority", "description": "The accumulated trust that AI systems assign to a content source based on consistent, reliable, and accurate information."},
+          {"@type": "DefinedTerm", "name": "Extractability", "description": "The ability for AI systems to pull specific information from content without losing context or meaning."}
+        ]
+      }
+    ]
+  }
+}

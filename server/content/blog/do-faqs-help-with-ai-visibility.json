@@ -1,0 +1,66 @@
+{
+  "slug": "do-faqs-help-with-ai-visibility",
+  "title": "Do FAQs Help With AI Visibility?",
+  "excerpt": "FAQs can help with AI visibility—but only if done well. AI systems respond to question-answer formats because that mirrors how they were trained. However, shallow FAQs with generic questions and thin answers provide little value. The format is useful; the execution determines whether it works.",
+  "publishedAt": "2025-01-06",
+  "author": "Wild Signal Team",
+  "category": "GEO Field Guide",
+  "tags": ["FAQ optimization", "AI visibility", "question-answer format", "GEO", "content strategy"],
+  "readTime": "9 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "Do FAQs Help With AI Visibility? | FAQ Optimization for GEO",
+  "seoDescription": "Learn how FAQs can improve AI visibility when done correctly. Substantive answers to real user queries, neutral language, and strategic question selection determine FAQ effectiveness.",
+  "keywords": ["FAQ AI visibility", "FAQ optimization", "question-answer AI", "FAQ best practices", "AI FAQ strategy", "GEO FAQ"],
+  "alternativeHeadline": "FAQ Strategy for AI Search: When Format Meets Substance",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.wildsignal.agency/research/do-faqs-help-with-ai-visibility",
+        "headline": "Do FAQs Help With AI Visibility?",
+        "description": "FAQs can help with AI visibility when they answer real questions with substantive, authoritative responses.",
+        "author": {"@type": "Organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
+        "datePublished": "2025-01-06"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does the FAQ format align with AI?",
+            "acceptedAnswer": {"@type": "Answer", "text": "AI language models were trained on vast amounts of question-and-answer content: forums, support documentation, educational materials. This training created strong pattern recognition for Q&A structures. When AI encounters a clear question followed by a clear answer, it can extract information efficiently."}
+          },
+          {
+            "@type": "Question",
+            "name": "What's wrong with most FAQ pages?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Most FAQs fail because they were designed for humans skimming, not machines learning. Common problems include generic questions no one asks, answers too brief to be useful, promotional language, and questions that only make sense in site context."}
+          },
+          {
+            "@type": "Question",
+            "name": "What makes an FAQ AI-effective?",
+            "acceptedAnswer": {"@type": "Answer", "text": "AI-effective FAQs have questions phrased how real users ask them, substantive answers with enough detail to be useful standalone, factual neutral language, and questions addressing comparison, definition, and decision queries."}
+          },
+          {
+            "@type": "Question",
+            "name": "How can FAQs define your category?",
+            "acceptedAnswer": {"@type": "Answer", "text": "FAQs let you establish definitional content that AI may cite when explaining the space. Questions like 'What is [category]?' let you define your category on your terms, gaining visibility beyond your brand."}
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Create AI-Effective FAQs",
+        "step": [
+          {"@type": "HowToStep", "text": "Research real user questions from search data, support tickets, and community forums"},
+          {"@type": "HowToStep", "text": "Write substantive answers of 2-4 paragraphs that stand alone"},
+          {"@type": "HowToStep", "text": "Use factual, neutral language—not promotional copy"},
+          {"@type": "HowToStep", "text": "Prioritize questions that define category, compare options, or address objections"},
+          {"@type": "HowToStep", "text": "Maintain consistency between FAQs and broader content strategy"},
+          {"@type": "HowToStep", "text": "Review and update regularly to keep answers current"}
+        ]
+      }
+    ]
+  }
+}

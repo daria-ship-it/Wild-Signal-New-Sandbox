@@ -1,0 +1,62 @@
+{
+  "slug": "what-does-average-position-mean-in-ai-answers",
+  "title": "What Does Average Position Mean in AI Answers?",
+  "excerpt": "Average position in AI search measures where your brand typically appears within AI-generated answers—first, middle, last, or not at all. Unlike traditional search rankings, position in AI answers determines whether you are the primary recommendation or an afterthought.",
+  "publishedAt": "2025-01-06",
+  "author": "Wild Signal Team",
+  "category": "GEO Field Guide",
+  "tags": ["AI position", "AI rankings", "GEO metrics", "recommendation priority", "competitive positioning"],
+  "readTime": "10 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "What Does Average Position Mean in AI Answers? | AI Ranking Explained",
+  "seoDescription": "Average position in AI answers determines whether you're the primary recommendation or an afterthought. Learn how AI position differs from traditional search rankings.",
+  "keywords": ["AI average position", "AI answer position", "AI ranking", "AI recommendation priority", "position in AI answers", "GEO position metrics"],
+  "alternativeHeadline": "Position in AI Answers: Why Being First Matters More Than Ever",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.wildsignal.agency/research/what-does-average-position-mean-in-ai-answers",
+        "headline": "What Does Average Position Mean in AI Answers?",
+        "description": "Position in AI answers determines recommendation priority. First position captures attention; later positions suggest lesser options.",
+        "author": {"@type": "Organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
+        "datePublished": "2025-01-06"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is position in AI different from search rankings?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Traditional search had rank 1-10 with dramatic click-through drop-offs. In AI search, there is typically one answer that may mention multiple options. Position refers to where within that answer your brand appears—being first implies top recommendation, being last suggests secondary consideration."}
+          },
+          {
+            "@type": "Question",
+            "name": "Why does position matter in AI answers?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Position signals preference. Users interpret position intuitively—the first option mentioned is assumed to be best. Even in conversational AI responses, primacy bias influences perception. Position shapes decisions before users consciously evaluate options."}
+          },
+          {
+            "@type": "Question",
+            "name": "How is average position calculated?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Average position assigns numerical values to positions across queries and computes the mean. First in 10 queries, second in 5, third in 5 equals average position 1.75. Queries where you don't appear require special handling—either exclusion or penalty positions."}
+          },
+          {
+            "@type": "Question",
+            "name": "How can brands improve their average position?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Strategies include strengthening relevance signals for target queries, building recommendation presence in authoritative sources, improving sentiment in training-relevant content, creating content that explicitly positions you as top choice, and earning endorsements in trusted publications."}
+          }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "hasDefinedTerm": [
+          {"@type": "DefinedTerm", "name": "Average Position", "description": "A metric measuring where a brand typically appears within AI-generated answers across multiple queries."},
+          {"@type": "DefinedTerm", "name": "Position Volatility", "description": "The variation in brand position across similar queries due to prompt variations and model randomness."},
+          {"@type": "DefinedTerm", "name": "Primacy Bias", "description": "The cognitive tendency for users to perceive first-mentioned options as superior or most recommended."}
+        ]
+      }
+    ]
+  }
+}

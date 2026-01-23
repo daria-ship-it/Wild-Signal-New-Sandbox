@@ -1,0 +1,62 @@
+{
+  "slug": "how-training-data-shapes-ai-recommendations",
+  "title": "How Training Data Shapes AI Recommendations",
+  "excerpt": "AI recommendations are reflections of training data, not objective assessments. Models learn preferences and trust signals from content they were trained on. If your brand was underrepresented or misrepresented during training, that shapes how AI recommends you today.",
+  "publishedAt": "2025-01-06",
+  "author": "Wild Signal Team",
+  "category": "GEO Field Guide",
+  "tags": ["AI training data", "AI recommendations", "brand representation", "training bias", "AI preferences"],
+  "readTime": "8 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "How Training Data Shapes AI Recommendations | Understanding AI Bias",
+  "seoDescription": "AI recommendations reflect training data patterns. Learn how training sources, recency, sentiment, and category associations determine what AI recommends.",
+  "keywords": ["AI training data", "AI recommendations", "training data bias", "AI brand representation", "AI preferences", "training data influence"],
+  "alternativeHeadline": "Training Data as Destiny: What AI Learned About Your Brand",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.wildsignal.agency/research/how-training-data-shapes-ai-recommendations",
+        "headline": "How Training Data Shapes AI Recommendations",
+        "description": "AI recommendations reflect training data patterns. Brands that shaped training data now shape AI answers.",
+        "author": {"@type": "Organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
+        "datePublished": "2025-01-06"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do patterns in training data become AI preferences?",
+            "acceptedAnswer": {"@type": "Answer", "text": "AI models have statistical associations, not opinions. If training data consistently paired 'enterprise CRM' with a particular brand, the model learned that association. The more frequently a brand appeared in recommendation contexts, the stronger the learned preference."}
+          },
+          {
+            "@type": "Question",
+            "name": "What sources shaped AI recommendation patterns?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Training data came from review sites, industry publications, analyst reports, forums, Reddit threads, news articles, product documentation, e-commerce listings, and customer reviews. Brands that dominated these contexts during training now dominate AI recommendations."}
+          },
+          {
+            "@type": "Question",
+            "name": "What is the recency problem in AI training?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Training data has a cutoff date. Models learn from information available up to that point. Brands that grew significantly after the cutoff may not be represented accurately. This creates temporal bias favoring established brands."}
+          },
+          {
+            "@type": "Question",
+            "name": "How does training data preference compound?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Brands recommended more often get cited more in new content. That new content influences future training. The cycle reinforces existing leaders. Challengers must generate disproportionate signal to overcome embedded preferences."}
+          }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "hasDefinedTerm": [
+          {"@type": "DefinedTerm", "name": "Training Data", "description": "The corpus of text, documents, and content that AI models learn from during the training process."},
+          {"@type": "DefinedTerm", "name": "Temporal Bias", "description": "The tendency for AI systems to favor brands and information that existed before training data cutoff dates."},
+          {"@type": "DefinedTerm", "name": "Compounding Preference", "description": "The self-reinforcing cycle where AI recommendations of leading brands generate more content that further strengthens their AI presence."}
+        ]
+      }
+    ]
+  }
+}

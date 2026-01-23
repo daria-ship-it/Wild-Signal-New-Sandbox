@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, useSpring, useMotionValue, useVelocity, AnimatePresence, useInView } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useRef, useEffect, useState } from "react";
 import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
@@ -70,9 +71,9 @@ function HamburgerMenu() {
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
-    { label: "Wayfinder", href: "#wayfinder" },
-    { label: "Dispatches", href: "#dispatches" },
-    { label: "Jobs", href: "#jobs" },
+    { label: "Wayfinder", href: "#wayfinder", isAnchor: true },
+    { label: "Dispatches", href: "/dispatches", isAnchor: false },
+    { label: "Jobs", href: "/jobs", isAnchor: false },
   ];
 
   return (
@@ -127,19 +128,38 @@ function HamburgerMenu() {
               onClick={(e) => e.stopPropagation()}
             >
               {menuItems.map((item, index) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.3, delay: 0.15 + index * 0.08 }}
-                  onClick={() => setIsOpen(false)}
-                  className="font-serif text-4xl md:text-6xl text-foreground/70 hover:text-foreground transition-colors py-3"
-                  data-testid={`link-menu-${item.label.toLowerCase()}`}
-                >
-                  {item.label}
-                </motion.a>
+                item.isAnchor ? (
+                  <motion.a
+                    key={item.label}
+                    href={item.href}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.3, delay: 0.15 + index * 0.08 }}
+                    onClick={() => setIsOpen(false)}
+                    className="font-serif text-4xl md:text-6xl text-foreground/70 hover:text-foreground transition-colors py-3"
+                    data-testid={`link-menu-${item.label.toLowerCase()}`}
+                  >
+                    {item.label}
+                  </motion.a>
+                ) : (
+                  <motion.div
+                    key={item.label}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.3, delay: 0.15 + index * 0.08 }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => setIsOpen(false)}
+                      className="font-serif text-4xl md:text-6xl text-foreground/70 hover:text-foreground transition-colors py-3 block"
+                      data-testid={`link-menu-${item.label.toLowerCase()}`}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                )
               ))}
             </motion.nav>
           </motion.div>
