@@ -1,16 +1,15 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft, Send } from "lucide-react";
-import { BackToTop } from "@/components/BackToTop";
+import { ArrowLeft } from "lucide-react";
 
 function updateSeoTags() {
-  document.title = "Contact - Let's Talk | Wild Signal";
+  document.title = "Contact | Wild Signal";
   
   const metaUpdates: Record<string, string> = {
-    'description': 'Get in touch with Wild Signal. Whether you\'re a brand exploring GEO and AI search, or talent looking for something that matters—let\'s find out if we\'re a fit.',
-    'og:title': 'Contact - Let\'s Talk | Wild Signal',
-    'og:description': 'We\'re selective, but we\'re listening. Start a conversation.',
+    'description': 'Get in touch with Wild Signal.',
+    'og:title': 'Contact | Wild Signal',
+    'og:description': 'Let\'s talk.',
     'og:type': 'website',
     'og:url': 'https://wildsignal.agency/contact',
     'og:image': 'https://wildsignal.agency/og-image.png',
@@ -34,15 +33,15 @@ function updateSeoTags() {
   });
 }
 
-type ContactType = "brand" | "talent";
-
 export default function ContactPage() {
-  const [contactType, setContactType] = useState<ContactType>("brand");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  
+  const [signalEmail, setSignalEmail] = useState("");
+  const [signalSubmitted, setSignalSubmitted] = useState(false);
 
   useEffect(() => {
     updateSeoTags();
@@ -51,9 +50,7 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
+    await new Promise(resolve => setTimeout(resolve, 800));
     setIsSubmitting(false);
     setIsSubmitted(true);
     setName("");
@@ -61,123 +58,69 @@ export default function ContactPage() {
     setMessage("");
   };
 
+  const handleSignalSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await new Promise(resolve => setTimeout(resolve, 500));
+    setSignalSubmitted(true);
+    setSignalEmail("");
+  };
+
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="film-grain" />
       <div className="scanlines" />
 
-      <header className="relative px-4 md:px-8 lg:px-16 pt-8 pb-4 z-10">
-        <Link href="/" className="inline-flex items-center gap-2 text-foreground/60 hover:text-primary transition-colors group" data-testid="link-back-home">
-          <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-          <span className="text-sm font-medium">Back to Home</span>
+      <header className="px-4 md:px-8 lg:px-16 pt-8 pb-4">
+        <Link href="/" className="inline-flex items-center gap-2 text-foreground/40 hover:text-foreground/60 transition-colors group" data-testid="link-back-home">
+          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+          <span className="text-sm">Back</span>
         </Link>
       </header>
 
-      <section className="relative min-h-[50vh] flex items-center justify-center px-4 md:px-8 lg:px-16 pt-16 md:pt-24 pb-8">
-        <motion.div
-          className="text-center max-w-3xl mx-auto"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          <h1 className="font-serif text-6xl md:text-7xl lg:text-8xl font-bold mb-6 animated-gradient-text" data-testid="text-page-title">
-            Let's talk.
-          </h1>
-          <p className="text-lg md:text-xl text-foreground/50 font-light" data-testid="text-page-subtitle">
-            In search of mutualism.
-          </p>
-        </motion.div>
-      </section>
+      <main className="px-4 md:px-8 max-w-lg mx-auto">
+        <section className="pt-24 md:pt-32 pb-20 md:pb-28">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-4" data-testid="text-page-title">
+              Let's talk.
+            </h1>
+            <p className="text-lg text-foreground/50 font-light" data-testid="text-page-subtitle">
+              In search of{" "}
+              <a 
+                href="https://en.wikipedia.org/wiki/Mutualism_(biology)" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-foreground/50 hover:text-foreground/70 transition-colors"
+                data-testid="link-mutualism"
+              >
+                mutualism
+              </a>
+              .
+            </p>
+          </motion.div>
+        </section>
 
-      <section className="relative px-4 md:px-8 lg:px-16 pt-4 pb-12 md:pb-20">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-20">
-            <motion.div
-              className={`group cursor-pointer p-8 md:p-10 rounded-lg border transition-all duration-300 ${
-                contactType === "brand" 
-                  ? "border-primary bg-primary/10 shadow-[0_0_30px_rgba(78,205,196,0.15)]" 
-                  : "border-foreground/10 hover:border-foreground/20 opacity-60 hover:opacity-80"
-              }`}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              onClick={() => setContactType("brand")}
-              data-testid="card-brands"
-            >
-              <span className={`text-sm font-medium uppercase tracking-wider transition-colors ${
-                contactType === "brand" ? "text-primary" : "text-foreground/40"
-              }`}>Brands</span>
-              
-              <h2 className="font-serif text-2xl md:text-3xl font-bold mb-2 mt-4">
-                You've got a brand.
-              </h2>
-              <p className={`font-serif text-2xl md:text-3xl font-bold mb-6 transition-colors ${
-                contactType === "brand" ? "text-primary" : "text-foreground/50"
-              }`}>
-                We've got the signal.
-              </p>
-              
-              <p className="text-foreground/70 leading-relaxed">
-                If you're thinking about GEO, data backed creative, or communications that compound, swipe right.
-              </p>
-            </motion.div>
-
-            <motion.div
-              className={`group cursor-pointer p-8 md:p-10 rounded-lg border transition-all duration-300 ${
-                contactType === "talent" 
-                  ? "border-accent bg-accent/10 shadow-[0_0_30px_rgba(232,132,107,0.15)]" 
-                  : "border-foreground/10 hover:border-foreground/20 opacity-60 hover:opacity-80"
-              }`}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              onClick={() => setContactType("talent")}
-              data-testid="card-talent"
-            >
-              <span className={`text-sm font-medium uppercase tracking-wider transition-colors ${
-                contactType === "talent" ? "text-accent" : "text-foreground/40"
-              }`}>Talent</span>
-              
-              <h2 className="font-serif text-2xl md:text-3xl font-bold mb-4 mt-4">
-                This won't be 'normal'
-              </h2>
-              
-              <p className="text-foreground/70 leading-relaxed mb-3">
-                We're building something brand new with intention and energy. We need help. But not the help of folks rooted in the past or obsessed with polish or internal perfection.
-              </p>
-              
-              <p className="text-foreground/70 leading-relaxed">
-                Also, we're having a blast and will do all we can to be sure you do too.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative px-4 md:px-8 lg:px-16 py-12 md:py-20">
-        <motion.div 
-          className="max-w-2xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
+        <section className="pb-24 md:pb-32">
           {isSubmitted ? (
             <motion.div
-              className="text-center py-16"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                <Send className="w-7 h-7 text-primary" />
-              </div>
-              <h3 className="font-serif text-3xl font-bold mb-4">Message sent.</h3>
-              <p className="text-foreground/60 text-lg">
-                We'll be in touch soon.
-              </p>
+              <p className="font-serif text-2xl">Sent.</p>
             </motion.div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6" data-testid="form-contact">
+            <motion.form 
+              onSubmit={handleSubmit} 
+              className="space-y-6"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              data-testid="form-contact"
+            >
               <div>
                 <input
                   type="text"
@@ -185,7 +128,7 @@ export default function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="w-full bg-foreground/5 border border-foreground/10 rounded-lg px-5 py-4 text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-primary/50 transition-colors"
+                  className="w-full bg-transparent border-b border-foreground/15 py-3 text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-foreground/40 transition-colors"
                   data-testid="input-name"
                 />
               </div>
@@ -197,70 +140,89 @@ export default function ContactPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full bg-foreground/5 border border-foreground/10 rounded-lg px-5 py-4 text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-primary/50 transition-colors"
+                  className="w-full bg-transparent border-b border-foreground/15 py-3 text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-foreground/40 transition-colors"
                   data-testid="input-email"
                 />
               </div>
 
               <div>
                 <textarea
-                  placeholder="What's on your mind?"
+                  placeholder="Message"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   required
-                  rows={5}
-                  className="w-full bg-foreground/5 border border-foreground/10 rounded-lg px-5 py-4 text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-primary/50 transition-colors resize-none"
+                  rows={4}
+                  className="w-full bg-transparent border-b border-foreground/15 py-3 text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-foreground/40 transition-colors resize-none"
                   data-testid="input-message"
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={`w-full py-4 rounded-lg font-bold text-lg transition-all duration-300 ${
-                  contactType === "brand"
-                    ? "bg-gradient-to-r from-primary to-primary/80 text-background hover:shadow-[0_0_30px_rgba(78,205,196,0.4)]"
-                    : "bg-gradient-to-r from-accent to-accent/80 text-background hover:shadow-[0_0_30px_rgba(232,132,107,0.4)]"
-                } disabled:opacity-50 disabled:cursor-not-allowed`}
-                data-testid="button-submit"
-              >
-                {isSubmitting ? "Sending..." : "Send it"}
-              </button>
-            </form>
+              <div className="pt-4">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="text-foreground/60 hover:text-foreground transition-colors disabled:opacity-40"
+                  data-testid="button-submit"
+                >
+                  {isSubmitting ? "Sending..." : "Send"}
+                </button>
+              </div>
+            </motion.form>
           )}
-        </motion.div>
-      </section>
+        </section>
 
-      <section className="relative px-4 md:px-8 lg:px-16 py-16 md:py-24">
-        <motion.div 
-          className="max-w-2xl mx-auto text-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-foreground/40 text-lg leading-relaxed">
-            We respond to everyone.<br />
-            Usually within 48 hours.<br />
-            <span className="text-foreground/60">Sometimes faster if there are dog stories.</span>
-          </p>
-        </motion.div>
-      </section>
+        <section className="pb-32 md:pb-40">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="text-xs text-foreground/30 uppercase tracking-wider mb-4">Signal Flare</p>
+            
+            {signalSubmitted ? (
+              <p className="text-sm text-foreground/40">Noted.</p>
+            ) : (
+              <>
+                <p className="text-sm text-foreground/40 mb-6 leading-relaxed">
+                  Selective, almost reluctant pings when an industry or agency signal breaks through the noise.
+                </p>
+                <form onSubmit={handleSignalSubmit} className="flex gap-4" data-testid="form-signal-flare">
+                  <input
+                    type="email"
+                    placeholder="Email"
+                    value={signalEmail}
+                    onChange={(e) => setSignalEmail(e.target.value)}
+                    required
+                    className="flex-1 bg-transparent border-b border-foreground/10 py-2 text-sm text-foreground placeholder:text-foreground/25 focus:outline-none focus:border-foreground/30 transition-colors"
+                    data-testid="input-signal-email"
+                  />
+                  <button
+                    type="submit"
+                    className="text-sm text-foreground/40 hover:text-foreground/60 transition-colors"
+                    data-testid="button-signal-submit"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+              </>
+            )}
+          </motion.div>
+        </section>
+      </main>
 
-      <footer className="px-4 md:px-8 lg:px-16 py-12 border-t border-foreground/10">
+      <footer className="px-4 md:px-8 lg:px-16 py-12 border-t border-foreground/5">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-foreground/50" data-testid="text-copyright">
-            © 2026 Wild Signal. All rights reserved.
+          <p className="text-xs text-foreground/30" data-testid="text-copyright">
+            © 2026 Wild Signal
           </p>
           <div className="flex gap-6">
-            <Link href="/" className="text-sm text-foreground/50 hover:text-primary transition-colors" data-testid="link-footer-home">Home</Link>
-            <Link href="/dispatches" className="text-sm text-foreground/50 hover:text-primary transition-colors" data-testid="link-footer-dispatches">Dispatches</Link>
-            <Link href="/jobs" className="text-sm text-foreground/50 hover:text-primary transition-colors" data-testid="link-footer-jobs">Jobs</Link>
+            <Link href="/" className="text-xs text-foreground/30 hover:text-foreground/50 transition-colors" data-testid="link-footer-home">Home</Link>
+            <Link href="/dispatches" className="text-xs text-foreground/30 hover:text-foreground/50 transition-colors" data-testid="link-footer-dispatches">Dispatches</Link>
+            <Link href="/jobs" className="text-xs text-foreground/30 hover:text-foreground/50 transition-colors" data-testid="link-footer-jobs">Jobs</Link>
           </div>
         </div>
       </footer>
-
-      <BackToTop />
     </div>
   );
 }
