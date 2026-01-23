@@ -71,7 +71,7 @@ function HamburgerMenu() {
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
-    { label: "Wayfinder", href: "#wayfinder", isAnchor: true },
+    { label: "Contact", href: "/contact", isAnchor: false },
     { label: "Dispatches", href: "/dispatches", isAnchor: false },
     { label: "Jobs", href: "/jobs", isAnchor: false },
   ];

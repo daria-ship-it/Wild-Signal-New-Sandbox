@@ -9,6 +9,7 @@ import Dispatches from "@/pages/Dispatches";
 import BlogPost from "@/pages/BlogPost";
 import Jobs from "@/pages/Jobs";
 import JobDetail from "@/pages/JobDetail";
+import Contact from "@/pages/Contact";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/blog/:slug" component={BlogPost} />
       <Route path="/jobs" component={Jobs} />
       <Route path="/jobs/:slug" component={JobDetail} />
+      <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -17,6 +17,7 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
 - `/blog/:slug` - Individual blog post
 - `/jobs` - Careers page with company philosophy
 - `/jobs/:slug` - Individual job details (strategist, intern-strategy-research)
+- `/contact` - Contact page for brands and talent inquiries
 
 ## Design System
 - **Primary Font (Headlines)**: STIX Two Text - serif, editorial feel
