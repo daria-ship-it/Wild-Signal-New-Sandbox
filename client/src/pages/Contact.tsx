@@ -84,7 +84,7 @@ export default function ContactPage() {
             Let's talk.
           </h1>
           <p className="text-lg md:text-xl text-foreground/50 font-light" data-testid="text-page-subtitle">
-            We're selective, but we're listening.
+            In search of mutualism.
           </p>
         </motion.div>
       </section>
@@ -123,7 +123,7 @@ export default function ContactPage() {
               </p>
               
               <p className="text-foreground/70 leading-relaxed mb-6">
-                If you're thinking about GEO, AI search, or communications that actually compound—let's find out if we're a fit.
+                If you're thinking about GEO, data backed creative, or communications that compound, swipe right.
               </p>
               
               <button
@@ -162,15 +162,16 @@ export default function ContactPage() {
                 <span className="text-sm font-medium text-foreground/60 uppercase tracking-wider">Talent</span>
               </div>
               
-              <h2 className="font-serif text-2xl md:text-3xl font-bold mb-2">
-                You're not looking for a job.
+              <h2 className="font-serif text-2xl md:text-3xl font-bold mb-6">
+                This won't be 'normal'
               </h2>
-              <p className="font-serif text-2xl md:text-3xl font-bold text-accent mb-6">
-                You're looking for a reason to care again.
+              
+              <p className="text-foreground/70 leading-relaxed mb-4">
+                We're building something brand new with intention and energy. We need help. But not the help of folks rooted in the past or obsessed with polish or internal perfection.
               </p>
               
               <p className="text-foreground/70 leading-relaxed mb-6">
-                We're small, fast, and building something that matters. If that sounds like oxygen, say hi.
+                Also, we're having a blast and will do all we can to be sure you do too.
               </p>
               
               <button
@@ -180,9 +181,9 @@ export default function ContactPage() {
                     ? "bg-accent text-background"
                     : "border border-accent/50 text-accent hover:bg-accent/10"
                 }`}
-                data-testid="button-introduce-yourself"
+                data-testid="button-say-hi"
               >
-                Introduce Yourself
+                Say Hi
               </button>
             </motion.div>
           </div>
