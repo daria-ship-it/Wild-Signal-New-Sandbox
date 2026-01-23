@@ -224,6 +224,37 @@
   }
 }
 
+/* ========== MOBILE TYPOGRAPHY ========== */
+@media (max-width: 767px) {
+  /* Editorial mobile: readable, flowing like butter */
+  body {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  
+  h1, .text-5xl, .text-6xl, .text-7xl, .text-8xl, [class*="text-[10rem]"] {
+    font-size: clamp(2rem, 8vw, 2.5rem) !important;
+    line-height: 1.1 !important;
+  }
+  
+  h2, .text-4xl {
+    font-size: clamp(1.4rem, 6vw, 1.8rem) !important;
+    line-height: 1.15 !important;
+  }
+  
+  h3, .text-2xl, .text-3xl {
+    font-size: clamp(1.2rem, 5vw, 1.5rem) !important;
+    line-height: 1.2 !important;
+  }
+  
+  /* Fix gradient text rendering on mobile */
+  .animated-gradient-text {
+    -webkit-text-stroke: 0;
+    text-rendering: optimizeLegibility;
+    letter-spacing: 0;
+  }
+}
+
 /* ========== SIZZLE EFFECTS ========== */
 
 /* Animated Gradient Text */

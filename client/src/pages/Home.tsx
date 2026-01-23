@@ -79,7 +79,7 @@ function HamburgerMenu() {
     <>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-6 left-6 z-50 w-12 h-12 flex items-center justify-center text-foreground/80 hover:text-foreground transition-colors"
+        className="fixed top-4 left-4 md:top-6 md:left-6 z-50 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-foreground/50 md:text-foreground/80 hover:text-foreground transition-all duration-300"
         data-testid="button-hamburger-menu"
         aria-label="Toggle menu"
       >
@@ -92,7 +92,7 @@ function HamburgerMenu() {
               exit={{ opacity: 0, rotate: 90 }}
               transition={{ duration: 0.2 }}
             >
-              <X size={28} strokeWidth={1.5} />
+              <X className="w-6 h-6 md:w-7 md:h-7" strokeWidth={1.5} />
             </motion.div>
           ) : (
             <motion.div
@@ -102,7 +102,7 @@ function HamburgerMenu() {
               exit={{ opacity: 0, rotate: -90 }}
               transition={{ duration: 0.2 }}
             >
-              <Menu size={28} strokeWidth={1.5} />
+              <Menu className="w-6 h-6 md:w-7 md:h-7" strokeWidth={1.5} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -405,7 +405,7 @@ function Hero() {
   return (
     <section className="relative" data-testid="section-hero">
       {/* Opening - The Hook */}
-      <div className="min-h-screen flex flex-col justify-center py-16 px-6 relative">
+      <div className="min-h-[auto] md:min-h-screen flex flex-col justify-center py-16 md:py-16 px-6 relative">
         <motion.div 
           className="max-w-[1200px] mx-auto w-full"
           initial="initial"
@@ -475,7 +475,7 @@ function Hero() {
       </div>
 
       {/* The Critique */}
-      <div className="min-h-[70vh] flex items-center py-24 md:py-32 px-6">
+      <div className="min-h-[auto] md:min-h-[70vh] flex items-center py-16 md:py-32 px-6">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-muted-foreground">
@@ -486,7 +486,7 @@ function Hero() {
       </div>
 
       {/* The Revelation */}
-      <div className="min-h-[80vh] flex items-center py-24 md:py-32 px-6">
+      <div className="min-h-[auto] md:min-h-[80vh] flex items-center py-16 md:py-32 px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
@@ -503,7 +503,7 @@ function Hero() {
       </div>
 
       {/* The Dismissal + What Matters */}
-      <div className="min-h-[80vh] flex items-center py-24 md:py-32 px-6">
+      <div className="min-h-[auto] md:min-h-[80vh] flex items-center py-16 md:py-32 px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground">
@@ -525,7 +525,7 @@ function Hero() {
       </div>
 
       {/* AI POV */}
-      <div className="min-h-[60vh] flex items-center py-24 md:py-32 px-6">
+      <div className="min-h-[auto] md:min-h-[60vh] flex items-center py-16 md:py-32 px-6">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90">
@@ -537,7 +537,7 @@ function Hero() {
       </div>
 
       {/* The Resolution */}
-      <div className="min-h-[90vh] flex items-center py-24 md:py-32 px-6">
+      <div className="min-h-[auto] md:min-h-[90vh] flex items-center py-16 md:py-32 px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
@@ -556,7 +556,7 @@ function Hero() {
       </div>
 
       {/* The Punchline */}
-      <div className="min-h-[80vh] flex flex-col items-center justify-center py-24 md:py-32 px-6 text-center">
+      <div className="min-h-[auto] md:min-h-[80vh] flex flex-col items-center justify-center py-16 md:py-32 px-6 text-center">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.04em] leading-[0.9] animated-gradient-text">
@@ -574,7 +574,7 @@ function Hero() {
 
 function TheMirror() {
   return (
-    <section id="mirror" className="py-32 md:py-40 px-6" data-testid="section-mirror">
+    <section id="mirror" className="py-16 md:py-40 px-6" data-testid="section-mirror">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -647,7 +647,7 @@ function TheMethod() {
   ];
 
   return (
-    <section id="method" className="py-32" data-testid="section-method">
+    <section id="method" className="py-16 md:py-32" data-testid="section-method">
       {/* Section intro */}
       <motion.div 
         className="max-w-[1200px] mx-auto px-6 mb-24"
@@ -721,7 +721,7 @@ function Wayfinder() {
   ];
 
   return (
-    <section className="py-32 md:py-40 px-6" data-testid="section-wayfinder">
+    <section className="py-16 md:py-40 px-6" data-testid="section-wayfinder">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -798,7 +798,7 @@ function SignalOS() {
   ];
 
   return (
-    <section className="py-32 md:py-40 px-6" data-testid="section-signal-os">
+    <section className="py-16 md:py-40 px-6" data-testid="section-signal-os">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -871,7 +871,7 @@ function Who() {
   ];
 
   return (
-    <section className="py-32 px-6" data-testid="section-who">
+    <section className="py-16 md:py-32 px-6" data-testid="section-who">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -917,7 +917,7 @@ function Who() {
 
 function Close() {
   return (
-    <section id="contact" className="py-32 md:py-48 px-6" data-testid="section-close">
+    <section id="contact" className="py-16 md:py-48 px-6" data-testid="section-close">
       <motion.div 
         className="max-w-[1200px] mx-auto text-center"
         initial={{ opacity: 0, y: 40 }}
@@ -1018,7 +1018,7 @@ function MarginIndex() {
   
   return (
     <div 
-      className="fixed left-4 md:left-6 top-1/2 -translate-y-1/2 flex flex-col gap-4 pointer-events-none z-10"
+      className="fixed left-4 md:left-6 top-1/2 -translate-y-1/2 hidden md:flex flex-col gap-4 pointer-events-none z-10"
       aria-hidden="true"
     >
       {sections.map((_, index) => {
