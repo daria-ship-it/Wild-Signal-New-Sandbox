@@ -307,16 +307,66 @@ function CTAButton({ children, href, variant = "primary" }: { children: React.Re
   );
 }
 
+function SignalTuningText({ 
+  children, 
+  className = "",
+  startLocked = false
+}: { 
+  children: React.ReactNode; 
+  className?: string;
+  startLocked?: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isLocked, setIsLocked] = useState(startLocked);
+  
+  useEffect(() => {
+    if (startLocked) return;
+    
+    const element = ref.current;
+    if (!element) return;
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+            setTimeout(() => setIsLocked(true), 200);
+          } else if (!entry.isIntersecting) {
+            setIsLocked(false);
+          }
+        });
+      },
+      {
+        threshold: [0, 0.5, 1],
+        rootMargin: '-10% 0px -10% 0px'
+      }
+    );
+    
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [startLocked]);
+  
+  return (
+    <div 
+      ref={ref}
+      className={`signal-text ${isLocked ? 'signal-locked' : ''} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
 function ManifestoBlock({ 
   children, 
   className = "",
-  delay = 0
+  delay = 0,
+  tuning = false
 }: { 
   children: React.ReactNode; 
   className?: string;
   delay?: number;
+  tuning?: boolean;
 }) {
-  return (
+  const content = (
     <motion.div
       className={className}
       initial={{ opacity: 0, y: 60 }}
@@ -327,6 +377,12 @@ function ManifestoBlock({
       {children}
     </motion.div>
   );
+  
+  if (tuning) {
+    return <SignalTuningText>{content}</SignalTuningText>;
+  }
+  
+  return content;
 }
 
 function Hero() {
@@ -405,7 +461,7 @@ function Hero() {
       {/* The Critique */}
       <div className="min-h-[70vh] flex items-center py-24 md:py-32 px-6">
         <div className="max-w-[1000px] mx-auto w-full">
-          <ManifestoBlock>
+          <ManifestoBlock tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-muted-foreground">
               While much of the industry gave in to vanity metrics, lazy briefs, and outdated business models, something else was happening.
             </p>
@@ -416,13 +472,13 @@ function Hero() {
       {/* The Revelation */}
       <div className="min-h-[80vh] flex items-center py-24 md:py-32 px-6">
         <div className="max-w-[1200px] mx-auto w-full">
-          <ManifestoBlock>
+          <ManifestoBlock tuning>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
               A new <SignalText>signal</SignalText>,<br />
               <span className="text-muted-foreground">hiding in plain sight.</span>
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.2} className="mt-12 md:mt-16">
+          <ManifestoBlock delay={0.2} className="mt-12 md:mt-16" tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90 max-w-3xl">
               A cheat code to precision, accountability, and resonance.
             </p>
@@ -433,18 +489,18 @@ function Hero() {
       {/* The Dismissal + What Matters */}
       <div className="min-h-[80vh] flex items-center py-24 md:py-32 px-6">
         <div className="max-w-[1200px] mx-auto w-full">
-          <ManifestoBlock>
+          <ManifestoBlock tuning>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground">
               Call it GEO. AEO. SEO.<br />
               <span className="italic">Who cares.</span>
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.3} className="mt-12 md:mt-20">
+          <ManifestoBlock delay={0.3} className="mt-12 md:mt-20" tuning>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1]">
               What matters is <span className="animated-gradient-text">the shift:</span>
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.5} className="mt-8 md:mt-12">
+          <ManifestoBlock delay={0.5} className="mt-8 md:mt-12" tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90 max-w-4xl">
               a new intelligence layer that finally serves as the foundation for the best briefs we've ever built.
             </p>
@@ -455,7 +511,7 @@ function Hero() {
       {/* AI POV */}
       <div className="min-h-[60vh] flex items-center py-24 md:py-32 px-6">
         <div className="max-w-[1000px] mx-auto w-full">
-          <ManifestoBlock>
+          <ManifestoBlock tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90">
               And a clear point of view on AI <EasterEggDash /><br />
               <span className="text-primary">not as output, but as leverage.</span>
@@ -467,14 +523,14 @@ function Hero() {
       {/* The Resolution */}
       <div className="min-h-[90vh] flex items-center py-24 md:py-32 px-6">
         <div className="max-w-[1200px] mx-auto w-full">
-          <ManifestoBlock>
+          <ManifestoBlock tuning>
             <p className="font-serif text-3xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
               Add it up and you get<br />
               <span className="animated-gradient-text">a new operating system</span><br />
               for communications.
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.3} className="mt-12 md:mt-16">
+          <ManifestoBlock delay={0.3} className="mt-12 md:mt-16" tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-muted-foreground max-w-3xl">
               A new standard, arriving just in time.<br />
               Built for the now, the near, and what comes next.
@@ -486,7 +542,7 @@ function Hero() {
       {/* The Punchline */}
       <div className="min-h-[80vh] flex flex-col items-center justify-center py-24 md:py-32 px-6 text-center">
         <div className="max-w-[1200px] mx-auto w-full">
-          <ManifestoBlock>
+          <ManifestoBlock tuning>
             <p className="font-serif text-5xl md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.04em] leading-[0.9] animated-gradient-text">
               Truth over<br />tradition.
             </p>
