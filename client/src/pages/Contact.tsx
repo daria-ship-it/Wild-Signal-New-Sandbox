@@ -73,7 +73,7 @@ export default function ContactPage() {
         </Link>
       </header>
 
-      <section className="relative min-h-screen flex items-center justify-center px-4 md:px-8 lg:px-16 py-16 md:py-24">
+      <section className="relative min-h-[50vh] flex items-center justify-center px-4 md:px-8 lg:px-16 pt-16 md:pt-24 pb-8">
         <motion.div
           className="text-center max-w-3xl mx-auto"
           initial={{ opacity: 0, y: 30 }}
@@ -89,7 +89,7 @@ export default function ContactPage() {
         </motion.div>
       </section>
 
-      <section className="relative px-4 md:px-8 lg:px-16 py-12 md:py-20">
+      <section className="relative px-4 md:px-8 lg:px-16 pt-4 pb-12 md:pb-20">
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-20">
             <motion.div
