@@ -317,6 +317,8 @@ function SignalTuningText({
   startLocked?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isIntersectingRef = useRef(false);
   const [isLocked, setIsLocked] = useState(startLocked);
   
   useEffect(() => {
@@ -328,9 +330,20 @@ function SignalTuningText({
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
-            setTimeout(() => setIsLocked(true), 200);
-          } else if (!entry.isIntersecting) {
+          isIntersectingRef.current = entry.isIntersecting && entry.intersectionRatio > 0.5;
+          
+          if (isIntersectingRef.current) {
+            if (timeoutRef.current) clearTimeout(timeoutRef.current);
+            timeoutRef.current = setTimeout(() => {
+              if (isIntersectingRef.current) {
+                setIsLocked(true);
+              }
+            }, 200);
+          } else {
+            if (timeoutRef.current) {
+              clearTimeout(timeoutRef.current);
+              timeoutRef.current = null;
+            }
             setIsLocked(false);
           }
         });
@@ -342,7 +355,10 @@ function SignalTuningText({
     );
     
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
   }, [startLocked]);
   
   return (
