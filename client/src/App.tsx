@@ -28,7 +28,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <CustomCursor style="crosshairs" />
+        <CustomCursor style="gradient-dot" />
         <Toaster />
         <Router />
       </TooltipProvider>
