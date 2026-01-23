@@ -104,7 +104,7 @@ export default function JobsPage() {
             transition={{ duration: 0.6 }}
           >
             This is{" "}
-            <span className="gradient-text">
+            <span className="animated-gradient-text">
               different.
             </span>
           </motion.h1>
@@ -144,7 +144,7 @@ export default function JobsPage() {
       <section className="relative px-4 md:px-8 lg:px-16 py-16 z-10">
         <div className="max-w-6xl mx-auto">
           <h2 className="font-serif text-2xl md:text-4xl font-bold text-center mb-12">
-            <span className="gradient-text">Everyone's a Strategist.</span>{" "}
+            <span className="animated-gradient-text">Everyone's a Strategist.</span>{" "}
             <span className="text-primary">Everyone's a Maker.</span>
           </h2>
           

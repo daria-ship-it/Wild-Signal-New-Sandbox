@@ -145,7 +145,7 @@ export default function DispatchesPage() {
           transition={{ duration: 0.6 }}
           className="max-w-4xl"
         >
-          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-6 gradient-text" data-testid="text-page-title">
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animated-gradient-text" data-testid="text-page-title">
             Dispatches
           </h1>
           <p className="text-lg md:text-xl text-foreground/70 max-w-2xl leading-relaxed" data-testid="text-page-description">
