@@ -9,6 +9,7 @@ interface CustomCursorProps {
 
 export function CustomCursor({ style = "gradient-dot" }: CustomCursorProps) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [trailPositions, setTrailPositions] = useState<{ x: number; y: number }[]>([]);
   const [isVisible, setIsVisible] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -31,7 +32,8 @@ export function CustomCursor({ style = "gradient-dot" }: CustomCursorProps) {
       setIsVisible(true);
       
       if (style === "trail") {
-        trailRef.current = [{ x: e.clientX, y: e.clientY }, ...trailRef.current.slice(0, 5)];
+        trailRef.current = [{ x: e.clientX, y: e.clientY }, ...trailRef.current.slice(0, 7)];
+        setTrailPositions([...trailRef.current]);
       }
     };
 
@@ -213,28 +215,25 @@ export function CustomCursor({ style = "gradient-dot" }: CustomCursorProps) {
 
     "trail": (
       <>
-        {/* Trail dots */}
-        {[...Array(6)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="fixed pointer-events-none z-[9998] rounded-full"
-            style={{
-              width: `${8 - i}px`,
-              height: `${8 - i}px`,
-              background: `linear-gradient(135deg, hsl(var(--primary) / ${1 - i * 0.15}), hsl(var(--accent) / ${1 - i * 0.15}))`,
-              transform: `translate(${position.x}px, ${position.y}px)`,
-            }}
-            animate={{
-              x: -4 + 3,
-              y: -4 + 3,
-              opacity: 1 - i * 0.15,
-            }}
-            transition={{
-              duration: 0.1 + i * 0.03,
-              ease: "easeOut",
-            }}
-          />
-        ))}
+        {/* Trail dots - render from oldest to newest so main cursor is on top */}
+        {trailPositions.slice(1).reverse().map((pos, i) => {
+          const reverseIndex = trailPositions.length - 2 - i;
+          const size = Math.max(3, 10 - reverseIndex * 1.2);
+          const opacity = Math.max(0.1, 0.7 - reverseIndex * 0.1);
+          return (
+            <div
+              key={i}
+              className="fixed pointer-events-none z-[9998] rounded-full"
+              style={{
+                width: `${size}px`,
+                height: `${size}px`,
+                background: `linear-gradient(135deg, hsl(var(--primary) / ${opacity}), hsl(var(--accent) / ${opacity}))`,
+                transform: `translate(${pos.x - size/2}px, ${pos.y - size/2}px)`,
+                boxShadow: `0 0 ${size}px hsl(var(--primary) / ${opacity * 0.5})`,
+              }}
+            />
+          );
+        })}
         {/* Main cursor */}
         <motion.div
           className="fixed pointer-events-none z-[9999]"
@@ -245,15 +244,15 @@ export function CustomCursor({ style = "gradient-dot" }: CustomCursorProps) {
           <motion.div
             className="relative -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
-              width: "10px",
-              height: "10px",
+              width: "12px",
+              height: "12px",
               background: "linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)))",
             }}
             animate={{
               scale: isHovering ? 1.4 : 1,
               boxShadow: isHovering 
-                ? "0 0 16px hsl(var(--primary) / 0.7)" 
-                : "0 0 8px hsl(var(--primary) / 0.4)",
+                ? "0 0 20px hsl(var(--primary) / 0.8)" 
+                : "0 0 10px hsl(var(--primary) / 0.5)",
             }}
             transition={{ duration: 0.15 }}
           />
