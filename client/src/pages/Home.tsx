@@ -913,8 +913,8 @@ function Who() {
     {
       name: "Daria Dubois",
       role: "Strategy & Intelligence",
-      shortBio: "In the weeds before it was trendy.",
-      bio: "Former Innovation Leader at Weber Shandwick. Deep expertise in data systems — and how AI models actually retrieve and cite information. In the weeds before it was trendy."
+      shortBio: "Deep expertise in data systems and AI.",
+      bio: "Former innovation leader at Weber Shandwick. Deep expertise in data systems — and how AI models retrieve and cite information."
     }
   ];
 
