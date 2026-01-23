@@ -71,7 +71,7 @@ export default function ContactPage() {
       <div className="scanlines" />
 
       <header className="px-4 md:px-8 lg:px-16 pt-8 pb-4">
-        <Link href="/" className="inline-flex items-center gap-2 text-foreground/40 hover:text-foreground/60 transition-colors group" data-testid="link-back-home">
+        <Link href="/" className="inline-flex items-center gap-2 text-foreground/50 hover:text-foreground/70 transition-colors group" data-testid="link-back-home">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           <span className="text-sm">Back</span>
         </Link>
@@ -85,15 +85,15 @@ export default function ContactPage() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-4" data-testid="text-page-title">
-              Let's talk.
+              Let's <span className="signal-tuning animated-gradient-text">talk</span>.
             </h1>
-            <p className="text-lg text-foreground/50 font-light" data-testid="text-page-subtitle">
+            <p className="text-lg text-foreground/60 font-light" data-testid="text-page-subtitle">
               In search of{" "}
               <a 
                 href="https://en.wikipedia.org/wiki/Mutualism_(biology)" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-foreground/50 hover:text-foreground/70 transition-colors"
+                className="text-foreground/60 hover:text-foreground/80 transition-colors"
                 data-testid="link-mutualism"
               >
                 mutualism
@@ -128,7 +128,7 @@ export default function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="w-full bg-transparent border-b border-foreground/15 py-3 text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-foreground/40 transition-colors"
+                  className="w-full bg-transparent border-b border-foreground/20 py-3 text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-foreground/50 transition-colors"
                   data-testid="input-name"
                 />
               </div>
@@ -140,7 +140,7 @@ export default function ContactPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full bg-transparent border-b border-foreground/15 py-3 text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-foreground/40 transition-colors"
+                  className="w-full bg-transparent border-b border-foreground/20 py-3 text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-foreground/50 transition-colors"
                   data-testid="input-email"
                 />
               </div>
@@ -152,7 +152,7 @@ export default function ContactPage() {
                   onChange={(e) => setMessage(e.target.value)}
                   required
                   rows={4}
-                  className="w-full bg-transparent border-b border-foreground/15 py-3 text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-foreground/40 transition-colors resize-none"
+                  className="w-full bg-transparent border-b border-foreground/20 py-3 text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-foreground/50 transition-colors resize-none"
                   data-testid="input-message"
                 />
               </div>
@@ -161,7 +161,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="text-foreground/60 hover:text-foreground transition-colors disabled:opacity-40"
+                  className="text-foreground/70 hover:text-foreground transition-colors disabled:opacity-50"
                   data-testid="button-submit"
                 >
                   {isSubmitting ? "Sending..." : "Send"}
@@ -178,13 +178,13 @@ export default function ContactPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-xs text-foreground/30 uppercase tracking-wider mb-4">Signal Flare</p>
+            <p className="text-xs text-foreground/40 uppercase tracking-wider mb-4">Signal Flare</p>
             
             {signalSubmitted ? (
-              <p className="text-sm text-foreground/40">Noted.</p>
+              <p className="text-sm text-foreground/50">Noted.</p>
             ) : (
               <>
-                <p className="text-sm text-foreground/40 mb-6 leading-relaxed">
+                <p className="text-sm text-foreground/50 mb-6 leading-relaxed">
                   Selective, almost reluctant pings when an industry or agency signal breaks through the noise.
                 </p>
                 <form onSubmit={handleSignalSubmit} className="flex gap-4" data-testid="form-signal-flare">
@@ -194,12 +194,12 @@ export default function ContactPage() {
                     value={signalEmail}
                     onChange={(e) => setSignalEmail(e.target.value)}
                     required
-                    className="flex-1 bg-transparent border-b border-foreground/10 py-2 text-sm text-foreground placeholder:text-foreground/25 focus:outline-none focus:border-foreground/30 transition-colors"
+                    className="flex-1 bg-transparent border-b border-foreground/15 py-2 text-sm text-foreground placeholder:text-foreground/35 focus:outline-none focus:border-foreground/40 transition-colors"
                     data-testid="input-signal-email"
                   />
                   <button
                     type="submit"
-                    className="text-sm text-foreground/40 hover:text-foreground/60 transition-colors"
+                    className="text-sm text-foreground/50 hover:text-foreground/70 transition-colors"
                     data-testid="button-signal-submit"
                   >
                     Subscribe
@@ -211,15 +211,15 @@ export default function ContactPage() {
         </section>
       </main>
 
-      <footer className="px-4 md:px-8 lg:px-16 py-12 border-t border-foreground/5">
+      <footer className="px-4 md:px-8 lg:px-16 py-12 border-t border-foreground/10">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-foreground/30" data-testid="text-copyright">
+          <p className="text-xs text-foreground/40" data-testid="text-copyright">
             © 2026 Wild Signal
           </p>
           <div className="flex gap-6">
-            <Link href="/" className="text-xs text-foreground/30 hover:text-foreground/50 transition-colors" data-testid="link-footer-home">Home</Link>
-            <Link href="/dispatches" className="text-xs text-foreground/30 hover:text-foreground/50 transition-colors" data-testid="link-footer-dispatches">Dispatches</Link>
-            <Link href="/jobs" className="text-xs text-foreground/30 hover:text-foreground/50 transition-colors" data-testid="link-footer-jobs">Jobs</Link>
+            <Link href="/" className="text-xs text-foreground/40 hover:text-foreground/60 transition-colors" data-testid="link-footer-home">Home</Link>
+            <Link href="/dispatches" className="text-xs text-foreground/40 hover:text-foreground/60 transition-colors" data-testid="link-footer-dispatches">Dispatches</Link>
+            <Link href="/jobs" className="text-xs text-foreground/40 hover:text-foreground/60 transition-colors" data-testid="link-footer-jobs">Jobs</Link>
           </div>
         </div>
       </footer>
