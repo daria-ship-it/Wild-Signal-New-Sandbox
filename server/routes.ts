@@ -2,6 +2,9 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { getAllBlogPosts, getBlogPostBySlug, getFullBlogPosts } from "./blogRepository";
+import { db } from "./db";
+import { newsletterSubscriptions } from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -47,9 +50,21 @@ export async function registerRoutes(
     }
     
     try {
-      // For now, just acknowledge - could store in database later
-      res.json({ message: "Successfully subscribed!" });
+      // Check if already subscribed
+      const existing = await db.select().from(newsletterSubscriptions).where(eq(newsletterSubscriptions.email, email.toLowerCase()));
+      
+      if (existing.length > 0) {
+        return res.json({ success: true, message: "Already subscribed!" });
+      }
+      
+      // Store in database
+      await db.insert(newsletterSubscriptions).values({
+        email: email.toLowerCase(),
+      });
+      
+      res.json({ success: true, message: "Successfully subscribed!" });
     } catch (error) {
+      console.error("Subscription error:", error);
       res.status(500).json({ message: "Failed to subscribe. Please try again." });
     }
   });

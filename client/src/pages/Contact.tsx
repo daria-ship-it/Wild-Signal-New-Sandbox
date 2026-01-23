@@ -60,9 +60,19 @@ export default function ContactPage() {
 
   const handleSignalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await new Promise(resolve => setTimeout(resolve, 500));
-    setSignalSubmitted(true);
-    setSignalEmail("");
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: signalEmail }),
+      });
+      if (response.ok) {
+        setSignalSubmitted(true);
+        setSignalEmail("");
+      }
+    } catch (error) {
+      console.error('Subscription error:', error);
+    }
   };
 
   return (
