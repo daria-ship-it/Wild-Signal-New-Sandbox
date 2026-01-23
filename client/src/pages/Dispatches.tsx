@@ -180,7 +180,7 @@ export default function DispatchesPage() {
       <footer className="px-4 md:px-8 lg:px-16 py-12 border-t border-foreground/10">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-foreground/50" data-testid="text-copyright">
-            © 2025 Wild Signal. All rights reserved.
+            © 2026 Wild Signal. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link href="/" className="text-sm text-foreground/50 hover:text-primary transition-colors" data-testid="link-footer-home">Home</Link>
