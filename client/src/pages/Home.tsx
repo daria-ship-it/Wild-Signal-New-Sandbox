@@ -575,8 +575,8 @@ function Hero() {
         </div>
       </div>
 
-      {/* AI POV */}
-      <div className="flex items-center py-10 md:py-32 md:min-h-[60vh] px-6">
+      {/* AI POV - Desktop only */}
+      <div className="hidden md:flex items-center py-32 min-h-[60vh] px-6">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90">
