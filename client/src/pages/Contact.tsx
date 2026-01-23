@@ -91,13 +91,13 @@ export default function ContactPage() {
             <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-4" data-testid="text-page-title">
               Let's <span className="signal-tuning animated-gradient-text">talk</span>.
             </h1>
-            <p className="text-lg text-foreground/90 font-light" data-testid="text-page-subtitle">
+            <p className="text-lg text-foreground font-light" data-testid="text-page-subtitle">
               In search of{" "}
               <a 
                 href="https://en.wikipedia.org/wiki/Mutualism_(biology)" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-foreground/90 border-b border-dashed border-foreground/40 hover:border-primary hover:text-primary transition-all duration-300 pb-0.5"
+                className="text-foreground border-b border-dashed border-foreground/40 hover:border-primary hover:text-primary transition-all duration-300 pb-0.5"
                 data-testid="link-mutualism"
               >
                 mutualism
@@ -188,7 +188,7 @@ export default function ContactPage() {
               <p className="text-sm text-foreground/80">See you soon-ish.</p>
             ) : (
               <>
-                <p className="text-sm text-foreground/80 mb-6 leading-relaxed">
+                <p className="text-sm text-foreground/90 mb-6 leading-relaxed">
                   Selective, almost reluctant pings when an industry or agency signal breaks through the noise.
                 </p>
                 <form onSubmit={handleSignalSubmit} className="flex gap-4" data-testid="form-signal-flare">
