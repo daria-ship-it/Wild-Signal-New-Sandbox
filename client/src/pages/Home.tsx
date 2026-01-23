@@ -1012,7 +1012,7 @@ function Close() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.7 }}
         >
-          <CTAButton href="mailto:hello@wildsignal.co" variant="primary">Let's talk</CTAButton>
+          <CTAButton href="/contact" variant="primary">Let's talk</CTAButton>
         </motion.div>
       </motion.div>
     </section>
