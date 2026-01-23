@@ -614,9 +614,6 @@ function Hero() {
               Truth over<br />tradition.
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.4} className="mt-12 md:mt-24">
-            <CTAButton href="#mirror">Enter the Signal</CTAButton>
-          </ManifestoBlock>
         </div>
       </div>
     </section>
