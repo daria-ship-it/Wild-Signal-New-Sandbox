@@ -87,13 +87,13 @@ export default function ContactPage() {
             <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-4" data-testid="text-page-title">
               Let's <span className="signal-tuning animated-gradient-text">talk</span>.
             </h1>
-            <p className="text-lg text-foreground/60 font-light" data-testid="text-page-subtitle">
+            <p className="text-lg text-foreground/65 font-light" data-testid="text-page-subtitle">
               In search of{" "}
               <a 
                 href="https://en.wikipedia.org/wiki/Mutualism_(biology)" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-foreground/60 hover:text-foreground/80 transition-colors"
+                className="text-foreground/65 hover:text-foreground/85 transition-colors"
                 data-testid="link-mutualism"
               >
                 mutualism
@@ -128,7 +128,7 @@ export default function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="w-full bg-transparent border-b border-foreground/20 py-3 text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-foreground/50 transition-colors"
+                  className="w-full bg-transparent border-b border-foreground/20 py-3 text-foreground placeholder:text-foreground/60 focus:outline-none focus:border-foreground/50 transition-colors"
                   data-testid="input-name"
                 />
               </div>
@@ -140,7 +140,7 @@ export default function ContactPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full bg-transparent border-b border-foreground/20 py-3 text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-foreground/50 transition-colors"
+                  className="w-full bg-transparent border-b border-foreground/20 py-3 text-foreground placeholder:text-foreground/60 focus:outline-none focus:border-foreground/50 transition-colors"
                   data-testid="input-email"
                 />
               </div>
@@ -152,7 +152,7 @@ export default function ContactPage() {
                   onChange={(e) => setMessage(e.target.value)}
                   required
                   rows={4}
-                  className="w-full bg-transparent border-b border-foreground/20 py-3 text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-foreground/50 transition-colors resize-none"
+                  className="w-full bg-transparent border-b border-foreground/20 py-3 text-foreground placeholder:text-foreground/60 focus:outline-none focus:border-foreground/50 transition-colors resize-none"
                   data-testid="input-message"
                 />
               </div>
@@ -178,13 +178,13 @@ export default function ContactPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-xs text-foreground/40 uppercase tracking-wider mb-4">Signal Flare</p>
+            <p className="text-xs text-foreground/55 uppercase tracking-wider mb-4">Signal Flare</p>
             
             {signalSubmitted ? (
-              <p className="text-sm text-foreground/50">Noted.</p>
+              <p className="text-sm text-foreground/60">Noted.</p>
             ) : (
               <>
-                <p className="text-sm text-foreground/50 mb-6 leading-relaxed">
+                <p className="text-sm text-foreground/60 mb-6 leading-relaxed">
                   Selective, almost reluctant pings when an industry or agency signal breaks through the noise.
                 </p>
                 <form onSubmit={handleSignalSubmit} className="flex gap-4" data-testid="form-signal-flare">
@@ -194,12 +194,12 @@ export default function ContactPage() {
                     value={signalEmail}
                     onChange={(e) => setSignalEmail(e.target.value)}
                     required
-                    className="flex-1 bg-transparent border-b border-foreground/15 py-2 text-sm text-foreground placeholder:text-foreground/35 focus:outline-none focus:border-foreground/40 transition-colors"
+                    className="flex-1 bg-transparent border-b border-foreground/20 py-2 text-sm text-foreground placeholder:text-foreground/55 focus:outline-none focus:border-foreground/45 transition-colors"
                     data-testid="input-signal-email"
                   />
                   <button
                     type="submit"
-                    className="text-sm text-foreground/50 hover:text-foreground/70 transition-colors"
+                    className="text-sm text-foreground/60 hover:text-foreground/80 transition-colors"
                     data-testid="button-signal-submit"
                   >
                     Subscribe
