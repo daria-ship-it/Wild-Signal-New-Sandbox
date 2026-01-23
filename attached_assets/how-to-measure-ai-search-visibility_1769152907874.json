@@ -1,0 +1,74 @@
+{
+  "slug": "how-to-measure-ai-search-visibility",
+  "title": "How to Measure AI Search Visibility",
+  "excerpt": "Measuring AI search visibility requires fundamentally different approaches than traditional SEO. There are no rankings or impressions to count. Visibility is measured through mention rates, citation frequency, positioning within answers, sentiment, and consistency across AI platforms.",
+  "publishedAt": "2025-01-06",
+  "author": "Wild Signal Team",
+  "category": "GEO Field Guide",
+  "tags": ["AI visibility metrics", "GEO measurement", "AI analytics", "visibility tracking", "competitive benchmarking"],
+  "readTime": "9 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "How to Measure AI Search Visibility | GEO Analytics Guide",
+  "seoDescription": "Learn how to measure AI search visibility with mention rates, citation frequency, positioning, and cross-platform analysis. Traditional SEO metrics don't apply.",
+  "keywords": ["AI visibility measurement", "GEO metrics", "AI mention rate", "AI citation rate", "AI search analytics", "AI visibility tracking"],
+  "alternativeHeadline": "Beyond Rankings: Measuring What Matters in AI Search",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.wildsignal.agency/research/how-to-measure-ai-search-visibility",
+        "headline": "How to Measure AI Search Visibility",
+        "description": "AI visibility requires new metrics: mention rates, citation frequency, positioning, sentiment, and cross-platform consistency.",
+        "author": {"@type": "Organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
+        "datePublished": "2025-01-06"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why don't traditional SEO metrics apply to AI search?",
+            "acceptedAnswer": {"@type": "Answer", "text": "SEO measurement was built around rankings, clicks, and impressions. AI search has none of these—there is one answer, not rank 1-10, and no click-through rates since users often get what they need without clicking. Brands need new metrics and frameworks."}
+          },
+          {
+            "@type": "Question",
+            "name": "What are the key metrics for AI visibility?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Key metrics include mention rate (how often you appear), citation rate (how often AI cites your content), position (where in the answer you appear), sentiment (how positively described), consistency (stability across queries), and share of voice (presence relative to competitors)."}
+          },
+          {
+            "@type": "Question",
+            "name": "Why is cross-platform testing important?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Different AI platforms produce different answers. ChatGPT, Claude, Gemini, and Perplexity each have their own training data and response patterns. A brand visible in one may be invisible in another. Comprehensive measurement tests the same prompts across multiple platforms."}
+          },
+          {
+            "@type": "Question",
+            "name": "What are common AI visibility measurement mistakes?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Common mistakes include testing too few prompts to capture variability, measuring only one AI platform, ignoring sentiment and focusing only on mentions, treating measurement as a one-time project, and failing to include competitive benchmarks."}
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Measure AI Search Visibility",
+        "step": [
+          {"@type": "HowToStep", "text": "Build a comprehensive prompt library reflecting natural language queries"},
+          {"@type": "HowToStep", "text": "Test the same prompts across multiple AI platforms"},
+          {"@type": "HowToStep", "text": "Track mention rate, citation rate, position, and sentiment"},
+          {"@type": "HowToStep", "text": "Conduct competitive benchmarking for context"},
+          {"@type": "HowToStep", "text": "Perform qualitative analysis of how you are described"},
+          {"@type": "HowToStep", "text": "Implement ongoing temporal tracking to detect changes"}
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "hasDefinedTerm": [
+          {"@type": "DefinedTerm", "name": "Mention Rate", "description": "The percentage of relevant queries where a brand appears in AI-generated answers."},
+          {"@type": "DefinedTerm", "name": "Citation Rate", "description": "The frequency with which AI systems explicitly attribute information to a brand's content."},
+          {"@type": "DefinedTerm", "name": "Share of Voice", "description": "A brand's AI visibility presence relative to competitors in the same category."}
+        ]
+      }
+    ]
+  }
+}

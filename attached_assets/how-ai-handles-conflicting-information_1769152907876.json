@@ -1,0 +1,62 @@
+{
+  "slug": "how-ai-handles-conflicting-information",
+  "title": "How AI Handles Conflicting Information",
+  "excerpt": "When AI systems encounter conflicting information, they weigh source authority, recency, consensus, and internal consistency. Conflicts create uncertainty, leading to hedged answers, omissions, or avoidance. Consistent messaging is how you win the arbitration AI performs every time it generates an answer.",
+  "publishedAt": "2025-01-06",
+  "author": "Wild Signal Team",
+  "category": "GEO Field Guide",
+  "tags": ["AI conflict resolution", "information consistency", "source authority", "AI arbitration", "brand narrative"],
+  "readTime": "8 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "How AI Handles Conflicting Information | Managing AI Perception",
+  "seoDescription": "Learn how AI systems resolve conflicting information through source authority, recency, and consensus. Consistent brand messaging wins AI arbitration.",
+  "keywords": ["AI conflicting information", "AI conflict resolution", "source authority AI", "AI consensus", "brand narrative AI", "information consistency"],
+  "alternativeHeadline": "AI Arbitration: How Models Resolve Contradictory Sources",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.wildsignal.agency/research/how-ai-handles-conflicting-information",
+        "headline": "How AI Handles Conflicting Information",
+        "description": "AI systems weigh source authority, recency, consensus, and consistency when resolving conflicting information.",
+        "author": {"@type": "Organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
+        "datePublished": "2025-01-06"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do AI systems resolve conflicting information?",
+            "acceptedAnswer": {"@type": "Answer", "text": "AI systems implicitly rank sources by trustworthiness. Established publications, academic sources, and official documentation carry more weight than anonymous forums or outdated blogs. When sources conflict, the more authoritative source typically wins."}
+          },
+          {
+            "@type": "Question",
+            "name": "How does recency affect AI conflict resolution?",
+            "acceptedAnswer": {"@type": "Answer", "text": "For time-sensitive information, AI systems often favor recent sources. If older content says one thing and newer content says another, newer information may be weighted more heavily—assuming the source is credible."}
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when AI cannot resolve conflicts?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Uncertainty manifests as hedged language ('Some sources suggest...'), presenting multiple perspectives without endorsing one, omitting the topic entirely, or defaulting to a competitor with clearer positioning."}
+          },
+          {
+            "@type": "Question",
+            "name": "How do brands create their own conflicts?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Brands often create internal conflicts when marketing says one thing, PR says another, the website says something else, and customer reviews contradict all three. If your own sources conflict, AI cannot confidently represent you."}
+          }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "hasDefinedTerm": [
+          {"@type": "DefinedTerm", "name": "AI Arbitration", "description": "The process by which AI systems evaluate and resolve conflicting information from multiple sources."},
+          {"@type": "DefinedTerm", "name": "Source Authority Hierarchy", "description": "The implicit ranking AI systems use to weight sources by trustworthiness when resolving conflicts."},
+          {"@type": "DefinedTerm", "name": "Consensus Building", "description": "The strategy of reinforcing consistent messaging across multiple authoritative sources to overcome conflicting signals."}
+        ]
+      }
+    ]
+  }
+}
