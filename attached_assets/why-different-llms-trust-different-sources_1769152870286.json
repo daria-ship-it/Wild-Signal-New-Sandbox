@@ -1,0 +1,114 @@
+{
+  "slug": "why-different-llms-trust-different-sources",
+  "title": "Why Different LLMs Trust Different Sources",
+  "alternativeHeadline": "Understanding AI Trust Fragmentation Across Large Language Models",
+  "excerpt": "Not all AI systems trust the same sources. Learn why different LLMs prioritize different publications and platforms—with direct consequences for brand visibility.",
+  "publishedAt": "2025-01-02T00:00:00+00:00",
+  "author": "Wild Signal",
+  "category": "AI Technical Strategy",
+  "tags": ["LLM", "AI Trust", "Multi-Model"],
+  "readTime": "7 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "Why Different LLMs Trust Different Sources | Wild Signal",
+  "seoDescription": "Not all AI systems trust the same sources. Learn why different LLMs prioritize different publications and platforms—with direct consequences for brand visibility.",
+  "keywords": ["LLM trust signals", "AI source trust", "LLM training data", "AI platform differences", "multi-model optimization", "LLM source authority", "AI trust fragmentation", "cross-platform AI visibility", "large language model trust"],
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://wildsignal.agency/research/why-different-llms-trust-different-sources#article",
+        "headline": "Why Different LLMs Trust Different Sources",
+        "alternativeHeadline": "Understanding AI Trust Fragmentation Across Large Language Models",
+        "description": "Not all AI systems see the world the same way. Different large language models prioritize different publications, platforms, and signals—with direct consequences for brand discovery, authority, and visibility. AI discovery is a multi-system challenge.",
+        "keywords": ["LLM trust signals", "AI source trust", "LLM training data", "AI platform differences", "multi-model optimization", "cross-platform AI visibility"],
+        "wordCount": 780,
+        "articleSection": "AI Technical Strategy",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "author": {"@type": "Organization", "@id": "https://wildsignal.agency#organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "@id": "https://wildsignal.agency#organization"},
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://wildsignal.agency/research/why-different-llms-trust-different-sources"},
+        "datePublished": "2025-01-02",
+        "dateModified": "2025-01-02",
+        "about": [
+          {"@type": "Thing", "name": "Large Language Model", "sameAs": "https://en.wikipedia.org/wiki/Large_language_model"},
+          {"@type": "Thing", "name": "Information Retrieval", "sameAs": "https://en.wikipedia.org/wiki/Information_retrieval"}
+        ],
+        "mentions": [
+          {"@type": "Thing", "name": "ChatGPT", "description": "OpenAI's conversational AI system"},
+          {"@type": "Thing", "name": "Claude", "description": "Anthropic's AI assistant"},
+          {"@type": "Thing", "name": "Gemini", "description": "Google's AI model"},
+          {"@type": "Thing", "name": "Perplexity", "description": "AI-powered search engine"}
+        ],
+        "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".article-headline", ".article-summary"]}
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://wildsignal.agency/research/why-different-llms-trust-different-sources#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do different LLMs trust different sources?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LLMs do not independently verify truth. Instead, they infer trust from patterns in their training data, licensed content, retrieval systems, and reinforcement signals. Trust emerges from repeated exposure, consistency, and consensus—not from any single endorsement."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What factors shape trust across different LLMs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Different models weigh sources based on training data composition, licensed publisher relationships, retrieval and citation systems, safety and moderation frameworks, and historical reinforcement patterns."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does consensus beat exclusivity in LLM trust?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LLMs are risk-averse. They prefer information supported by multiple independent sources. Exclusive narratives or isolated claims are less likely to be reused. Brands that appear consistently across different trusted environments build stronger AI authority."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What common mistakes do brands make regarding LLM trust?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common mistakes include assuming AI trust is universal, over-indexing on one publication or platform, treating AI search like traditional SEO, ignoring sentiment and narrative consistency, and measuring success only in one AI system."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Build Cross-LLM Brand Authority",
+        "description": "Strategic steps to establish brand trust across multiple AI platforms",
+        "step": [
+          {"@type": "HowToStep", "position": 1, "name": "Benchmark Across Multiple AI Systems", "text": "Test brand visibility across different LLMs to identify where trust exists and where gaps remain"},
+          {"@type": "HowToStep", "position": 2, "name": "Map Source Trust by Model", "text": "Identify which publications and platforms each major LLM trusts most"},
+          {"@type": "HowToStep", "position": 3, "name": "Build Multi-Source Consensus", "text": "Ensure brand positioning appears consistently across sources trusted by multiple LLMs"},
+          {"@type": "HowToStep", "position": 4, "name": "Avoid Single-Platform Dependency", "text": "Design strategy for resilience across multiple AI discovery systems"}
+        ],
+        "totalTime": "P45D"
+      },
+      {
+        "@type": "DefinedTermSet",
+        "name": "LLM Trust Glossary",
+        "hasDefinedTerm": [
+          {"@type": "DefinedTerm", "name": "LLM Trust Fragmentation", "description": "The phenomenon where different large language models trust different sources, publications, and platforms based on their unique training data, licensing relationships, and retrieval systems."},
+          {"@type": "DefinedTerm", "name": "Cross-Platform Authority", "description": "Brand visibility and trust established across multiple AI systems rather than dependence on a single LLM."},
+          {"@type": "DefinedTerm", "name": "Model-Specific Trust Signals", "description": "The unique combination of sources, formats, and reinforcement patterns that each LLM uses to infer authority and reliability."}
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://wildsignal.agency#organization",
+        "name": "Wild Signal",
+        "url": "https://wildsignal.agency",
+        "knowsAbout": ["Multi-LLM Optimization", "AI Platform Analysis", "Cross-Model Authority Building", "LLM Trust Mapping"]
+      }
+    ]
+  }
+}

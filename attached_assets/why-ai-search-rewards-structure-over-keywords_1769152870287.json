@@ -1,0 +1,62 @@
+{
+  "slug": "why-ai-search-rewards-structure-over-keywords",
+  "title": "Why AI Search Rewards Structure Over Keywords",
+  "excerpt": "Keywords told search engines what a page was about. Structure tells AI systems how to think about it. AI models extract meaning from patterns, hierarchies, and relationships—not term frequency. Structure is not a style choice—it is an optimization strategy.",
+  "publishedAt": "2025-01-06",
+  "author": "Wild Signal Team",
+  "category": "GEO Field Guide",
+  "tags": ["content structure", "AI search", "keyword optimization", "semantic hierarchy", "GEO"],
+  "readTime": "8 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "Why AI Search Rewards Structure Over Keywords | GEO Strategy",
+  "seoDescription": "AI search rewards structured content over keyword density. Learn how logical organization, explicit labels, and consistent formatting improve AI comprehension and citation.",
+  "keywords": ["content structure AI", "AI search structure", "keywords vs structure", "semantic hierarchy", "AI content organization", "structured content optimization"],
+  "alternativeHeadline": "From Keywords to Comprehension: How AI Parses Content",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.wildsignal.agency/research/why-ai-search-rewards-structure-over-keywords",
+        "headline": "Why AI Search Rewards Structure Over Keywords",
+        "description": "AI models extract meaning from patterns, hierarchies, and relationships—not term frequency. Structure is an optimization strategy.",
+        "author": {"@type": "Organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
+        "datePublished": "2025-01-06"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why don't keywords work for AI search?",
+            "acceptedAnswer": {"@type": "Answer", "text": "AI search engines operate on fundamentally different logic than traditional search. They do not match keywords—they interpret meaning. A page can contain every relevant keyword and still be ignored if the underlying structure is unclear or the meaning is ambiguous."}
+          },
+          {
+            "@type": "Question",
+            "name": "How do AI systems parse content?",
+            "acceptedAnswer": {"@type": "Answer", "text": "AI language models are trained on patterns. They learn that certain structures signal certain types of information: lists contain options or steps, headings indicate topic shifts, paragraphs following questions contain answers. Predictable, logical structures enable reliable extraction."}
+          },
+          {
+            "@type": "Question",
+            "name": "Why does structure signal trust to AI?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Structured content implies expertise. Authors who organize information clearly demonstrate command of their subject. AI systems prioritize trustworthy sources, and structure is one of the implicit signals they use to assess trust."}
+          },
+          {
+            "@type": "Question",
+            "name": "Do keywords still matter in AI search?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Keywords have not become irrelevant—they have become contextual. A keyword in a heading carries more weight than one buried in a paragraph. AI evaluates keywords within structural context rather than counting term frequency."}
+          }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "hasDefinedTerm": [
+          {"@type": "DefinedTerm", "name": "Semantic Hierarchy", "description": "The logical organization of content where main ideas appear first, supporting details follow, and subsections address specific aspects."},
+          {"@type": "DefinedTerm", "name": "Extractability", "description": "The ease with which AI systems can pull specific, self-contained information from content without losing context."},
+          {"@type": "DefinedTerm", "name": "Formatting Conventions", "description": "Standard content formatting patterns (bold, lists, quotes) that carry semantic meaning AI systems recognize."}
+        ]
+      }
+    ]
+  }
+}

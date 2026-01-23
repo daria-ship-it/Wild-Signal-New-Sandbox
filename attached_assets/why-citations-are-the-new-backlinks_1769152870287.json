@@ -1,0 +1,62 @@
+{
+  "slug": "why-citations-are-the-new-backlinks",
+  "title": "Why Citations Are the New Backlinks",
+  "excerpt": "Backlinks built authority in traditional search by signaling trust through links. AI search has an equivalent: citations. When AI systems cite your content, they signal trust in your authority. Just as backlinks compounded to build rankings, citations compound to build AI authority.",
+  "publishedAt": "2025-01-06",
+  "author": "Wild Signal Team",
+  "category": "GEO Field Guide",
+  "tags": ["AI citations", "backlinks", "SEO evolution", "authority building", "citation strategy"],
+  "readTime": "8 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "Why Citations Are the New Backlinks | From SEO to GEO",
+  "seoDescription": "Citations are the AI-era equivalent of backlinks. Learn how citation authority compounds, what earns citations, and how to build citation presence.",
+  "keywords": ["citations vs backlinks", "AI citations", "citation authority", "SEO to GEO", "citation strategy", "AI trust signals"],
+  "alternativeHeadline": "From Links to Citations: How Trust Signals Evolved",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.wildsignal.agency/research/why-citations-are-the-new-backlinks",
+        "headline": "Why Citations Are the New Backlinks",
+        "description": "Citations function in AI search as backlinks did in traditional search—signaling trust that compounds into authority.",
+        "author": {"@type": "Organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
+        "datePublished": "2025-01-06"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How did backlinks work in traditional search?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Backlinks represented trust signals. When a website linked to your content, it implicitly endorsed your authority. Search engines aggregated these endorsements to determine which sources deserved visibility. Authority attracted links, links built authority."}
+          },
+          {
+            "@type": "Question",
+            "name": "How do citations function similarly to backlinks?",
+            "acceptedAnswer": {"@type": "Answer", "text": "When AI systems cite your content as a source, they signal your information is trustworthy enough to attribute. This attribution builds authority in AI systems. Backlinks were third-party endorsements; citations are third-party attributions AI systems recognize and weight."}
+          },
+          {
+            "@type": "Question",
+            "name": "What earns AI citations?",
+            "acceptedAnswer": {"@type": "Answer", "text": "AI systems cite content providing clear value: original data and research, definitive explanations, expert perspectives with clear attribution, factual verifiable claims, well-structured extractable content, and consistent messaging that reduces uncertainty."}
+          },
+          {
+            "@type": "Question",
+            "name": "How do citations differ from backlinks?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Backlinks were explicit—a website chose to link. Citations are algorithmic—AI decides what to cite based on training and retrieval. You cannot request citations like backlinks; you can only create content worthy of citation and build authority signals."}
+          }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "hasDefinedTerm": [
+          {"@type": "DefinedTerm", "name": "Citation Authority", "description": "The accumulated trust AI systems assign to sources based on consistent, high-quality content that earns citations."},
+          {"@type": "DefinedTerm", "name": "Citation Compounding", "description": "The virtuous cycle where cited content builds authority, making future citations more likely."},
+          {"@type": "DefinedTerm", "name": "Citation-Worthy Content", "description": "Content specifically designed for citability: original research, definitive guides, expert analysis, and data-backed claims."}
+        ]
+      }
+    ]
+  }
+}

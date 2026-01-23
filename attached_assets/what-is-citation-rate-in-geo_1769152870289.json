@@ -1,0 +1,62 @@
+{
+  "slug": "what-is-citation-rate-in-geo",
+  "title": "What Is Citation Rate in GEO?",
+  "excerpt": "Citation rate measures how often AI systems reference your content as a source when generating answers. Unlike mentions, citations track when AI explicitly attributes information to your content. Citation rate is one of the most important metrics in GEO because it measures source authority, not just visibility.",
+  "publishedAt": "2025-01-06",
+  "author": "Wild Signal Team",
+  "category": "GEO Field Guide",
+  "tags": ["citation rate", "GEO metrics", "AI citations", "source authority", "content attribution"],
+  "readTime": "9 min read",
+  "visibility": "metadata-only",
+  "seoTitle": "What Is Citation Rate in GEO? | AI Citation Metrics Explained",
+  "seoDescription": "Citation rate measures AI source trust. Learn how citation differs from mentions, what drives high citation rates, and how to improve your AI citation presence.",
+  "keywords": ["citation rate GEO", "AI citation rate", "GEO citation metrics", "AI source attribution", "citation vs mentions", "AI content trust"],
+  "alternativeHeadline": "Citation Rate: The Trust Metric That Defines GEO Success",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.wildsignal.agency/research/what-is-citation-rate-in-geo",
+        "headline": "What Is Citation Rate in GEO?",
+        "description": "Citation rate measures whether AI trusts your content enough to attribute information to it. High citation rates build compounding authority.",
+        "author": {"@type": "Organization", "name": "Wild Signal"},
+        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
+        "datePublished": "2025-01-06"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between citations and mentions?",
+            "acceptedAnswer": {"@type": "Answer", "text": "A mention is when AI includes your brand name in an answer. A citation is when AI references your content as the source of information. You can be mentioned without being cited, or cited without being prominently mentioned. Citations indicate higher trust."}
+          },
+          {
+            "@type": "Question",
+            "name": "Why does citation rate matter?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Citation rate indicates trust. When AI cites your content, it signals the system found your information reliable enough to attribute. High citation rates drive compounding visibility—cited content reinforces authority, making future citations more likely."}
+          },
+          {
+            "@type": "Question",
+            "name": "What drives high citation rates?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Factors include content clarity and structure that enables extraction, factual verifiable claims, original data or insights not available elsewhere, source authority and domain reputation, content accessibility, and consistency with other trusted sources."}
+          },
+          {
+            "@type": "Question",
+            "name": "How does citation relate to recommendation?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Citation and recommendation are connected but distinct. AI might cite your content while recommending a competitor. However, high citation rates correlate with stronger recommendation presence over time—cited sources build authority that eventually translates into preference."}
+          }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "hasDefinedTerm": [
+          {"@type": "DefinedTerm", "name": "Citation Rate", "description": "The percentage of relevant queries where AI systems explicitly reference a brand's content as a source."},
+          {"@type": "DefinedTerm", "name": "Source Attribution", "description": "When AI systems explicitly credit a specific source for information included in generated answers."},
+          {"@type": "DefinedTerm", "name": "Citation Compounding", "description": "The virtuous cycle where cited content builds source authority, making future citations more likely."}
+        ]
+      }
+    ]
+  }
+}
