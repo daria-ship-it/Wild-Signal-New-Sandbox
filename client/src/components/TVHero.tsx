@@ -1,273 +1,287 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useRef, useEffect } from "react";
-import tvImage from "@/assets/tv-dark-web.jpg";
+import { useState, useEffect, useCallback } from 'react';
+import tvImage from '../assets/tv-dark-web.jpg';
 
 const CHANNELS = [
-  { text: "Our industry doesn't need another rebrand." },
-  { text: "It needs a <span class='text-[#E8846B]'>correction</span>." },
-  { text: "We gave in to vanity metrics, lazy briefs, and outdated business models." },
-  { text: "There's a new signal, hiding in plain sight." },
-  { text: "Call it GEO. AEO. SEO. <span class='opacity-50'>Who cares.</span>" },
-  { text: "It's a cheat code for precision and resonance." },
-  { text: "The inciting incident for what comes next." },
-  { text: "<span class='text-[#E8846B]'>Truth</span> over <span class='text-[#4ECDC4]'>tradition</span>." },
+  "Our industry doesn't need another rebrand.",
+  "It needs a correction.",
+  "We gave in to vanity metrics, lazy briefs, and outdated business models.",
+  "There's a new signal, hiding in plain sight.",
+  "Call it GEO. AEO. SEO. Who cares.",
+  "It's a cheat code for precision and resonance.",
+  "The inciting incident for what comes next.",
+  "Truth over tradition.",
 ];
 
-const SCREEN_POSITION = {
-  top: "36%",
-  left: "25%",
-  width: "38%",
-  height: "38%",
-  borderRadius: "4px",
+const DEBUG = true;
+
+const SCREEN = {
+  top: '18%',
+  left: '8%',
+  width: '53%',
+  height: '52%',
+  borderRadius: '6px',
 };
 
-const ZOOM_START = 1;
-const ZOOM_END = 1;
-const ZOOM_DURATION = 0.6;
+interface TVHeroProps {
+  onEnter?: () => void;
+}
 
-export function TVHero({ onEnter }: { onEnter?: () => void }) {
+export default function TVHero({ onEnter }: TVHeroProps) {
   const [currentChannel, setCurrentChannel] = useState(0);
-  const [hasEntered, setHasEntered] = useState(false);
-  const [isInitialLoad, setIsInitialLoad] = useState(true);
-  const containerRef = useRef<HTMLDivElement>(null);
-  
-  const zoomProgress = currentChannel / (CHANNELS.length - 1);
-  const currentZoom = ZOOM_START + (ZOOM_END - ZOOM_START) * zoomProgress;
+  const [isGlitching, setIsGlitching] = useState(false);
+  const [showStatic, setShowStatic] = useState(false);
 
-  const prefersReducedMotion = 
-    typeof window !== 'undefined' && 
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tuneChannel = useCallback((direction: 'up' | 'down') => {
+    setShowStatic(true);
+    setIsGlitching(true);
+    
+    setTimeout(() => {
+      setCurrentChannel((prev) => {
+        if (direction === 'up') {
+          return prev < CHANNELS.length - 1 ? prev + 1 : 0;
+        }
+        return prev > 0 ? prev - 1 : CHANNELS.length - 1;
+      });
+      setShowStatic(false);
+    }, 150);
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsInitialLoad(false), 100);
-    return () => clearTimeout(timer);
+    setTimeout(() => {
+      setIsGlitching(false);
+    }, 300);
   }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (hasEntered) return;
-      
-      switch (e.key) {
-        case 'ArrowRight':
-        case 'ArrowDown':
-          tuneNext();
-          break;
-        case 'ArrowLeft':
-        case 'ArrowUp':
-          tunePrev();
-          break;
-        case 'Enter':
-          handleEnter();
-          break;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+        tuneChannel('up');
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+        tuneChannel('down');
+      } else if (e.key === 'Enter' && onEnter) {
+        onEnter();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentChannel, hasEntered]);
-
-  const tuneNext = () => {
-    if (hasEntered) return;
-    setCurrentChannel((prev) => (prev + 1) % CHANNELS.length);
-  };
-
-  const tunePrev = () => {
-    if (hasEntered) return;
-    setCurrentChannel((prev) => (prev - 1 + CHANNELS.length) % CHANNELS.length);
-  };
-
-  const handleEnter = () => {
-    if (hasEntered) return;
-    setHasEntered(true);
-    setCurrentChannel(CHANNELS.length - 1);
-    setTimeout(() => {
-      onEnter?.();
-    }, 800);
-  };
-
-  const [touchStart, setTouchStart] = useState(0);
-  
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.changedTouches[0].screenX);
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (hasEntered) return;
-    const diff = touchStart - e.changedTouches[0].screenX;
-    if (Math.abs(diff) > 50) {
-      diff > 0 ? tuneNext() : tunePrev();
-    }
-  };
+  }, [tuneChannel, onEnter]);
 
   return (
-    <section 
-      ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden cursor-default"
-      style={{ backgroundColor: '#0a0908' }}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      data-testid="tv-hero"
-    >
-      <motion.div
-        className="relative"
-        initial={{ scale: ZOOM_START, opacity: 0, y: 20 }}
-        animate={{ 
-          scale: hasEntered ? ZOOM_END * 1.2 : currentZoom,
-          opacity: hasEntered ? 0 : 1,
-          y: hasEntered ? -100 : 0,
-        }}
-        transition={{ 
-          duration: prefersReducedMotion ? 0.1 : ZOOM_DURATION,
-          ease: [0.25, 0.4, 0.25, 1],
-        }}
-        style={{ width: 'min(95vw, 1100px)' }}
-      >
-        <img
-          src={tvImage}
-          alt="Vintage television"
-          className="w-full h-auto block"
+    <div style={styles.container}>
+      <div style={styles.tvWrapper}>
+        <img 
+          src={tvImage} 
+          alt="Vintage CRT Television" 
+          style={styles.tvImage}
         />
+        
+        <div style={{
+          ...styles.screenArea,
+          ...(DEBUG ? { border: '2px solid red' } : {}),
+        }}>
+          <div style={styles.screenBackground} />
+          <div style={styles.scanlines} />
+          <div style={styles.vignette} />
+          
+          {showStatic && <div style={styles.static} />}
 
-        <div
-          className="absolute overflow-hidden"
-          style={{
-            top: SCREEN_POSITION.top,
-            left: SCREEN_POSITION.left,
-            width: SCREEN_POSITION.width,
-            height: SCREEN_POSITION.height,
-            borderRadius: SCREEN_POSITION.borderRadius,
-            background: 'rgba(10, 15, 12, 0.85)',
-          }}
-        >
-          <div 
-            className="absolute inset-0 pointer-events-none z-30"
-            style={{
-              background: 'repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.15) 4px)',
-            }}
-          />
+          <div style={{
+            ...styles.textContainer,
+            ...(isGlitching ? { animation: 'glitch 0.3s ease-in-out' } : {}),
+          }}>
+            <p style={styles.manifestoText}>
+              {CHANNELS[currentChannel]}
+            </p>
+          </div>
 
-          <div 
-            className="absolute inset-0 pointer-events-none z-20"
-            style={{
-              background: 'radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%)',
-            }}
-          />
-
-          <motion.div 
-            className="absolute inset-0 pointer-events-none z-10 opacity-[0.03]"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-            }}
-            animate={prefersReducedMotion ? {} : {
-              x: [0, -0.5, 0.5, 0],
-              y: [0, 0.5, -0.5, 0],
-            }}
-            transition={{
-              duration: 0.12,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-
-
-          <div className="absolute inset-0 flex items-center justify-center p-[10%] z-10">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentChannel}
-                initial={isInitialLoad ? { opacity: 1 } : { 
-                  opacity: 0.3, 
-                  x: -4,
-                  scaleY: 1.05,
-                  filter: 'blur(2px)',
-                }}
-                animate={{ 
-                  opacity: 1, 
-                  x: 0,
-                  scaleY: 1,
-                  filter: 'blur(0px)',
-                }}
-                exit={{ 
-                  opacity: 0,
-                  x: 4,
-                  filter: 'blur(1px)',
-                }}
-                transition={{ 
-                  duration: prefersReducedMotion ? 0.1 : 0.3,
-                  ease: [0.25, 0.4, 0.25, 1],
-                }}
-                className="text-center leading-[1.4]"
-                style={{
-                  fontFamily: "'STIX Two Text', serif",
-                  fontSize: 'clamp(0.75rem, 1.8vw, 1.25rem)',
-                  color: 'rgba(180, 220, 210, 0.9)',
-                  textShadow: `
-                    0 0 5px rgba(180, 230, 220, 1),
-                    0 0 10px rgba(91, 191, 179, 0.8),
-                    0 0 20px rgba(91, 191, 179, 0.6),
-                    0 0 40px rgba(91, 191, 179, 0.4)
-                  `,
-                }}
-                dangerouslySetInnerHTML={{ __html: CHANNELS[currentChannel].text }}
-              />
-            </AnimatePresence>
+          <div style={styles.channelIndicator}>
+            CH {String(currentChannel + 1).padStart(2, '0')}
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="mt-8 text-center font-mono text-sm tracking-[0.15em]"
-        style={{ color: 'rgba(232, 228, 220, 0.3)' }}
-        animate={{ opacity: hasEntered ? 0 : 1 }}
-        transition={{ duration: 0.3 }}
-      >
-        CH {String(currentChannel + 1).padStart(2, '0')}
-      </motion.div>
+      <p style={styles.channelNumber}>CH {String(currentChannel + 1).padStart(2, '0')}</p>
 
-      <motion.div
-        className="mt-6 flex gap-4 flex-wrap justify-center"
-        animate={{ 
-          opacity: hasEntered ? 0 : 1,
-          y: hasEntered ? 20 : 0,
-        }}
-        transition={{ duration: 0.3 }}
-      >
+      <div style={styles.controls}>
         <button
-          onClick={tuneNext}
-          className="px-6 py-3 font-mono text-sm tracking-[0.1em] uppercase border rounded bg-transparent transition-all"
-          style={{ 
-            borderColor: 'rgba(232, 224, 213, 0.2)',
-            color: 'rgba(232, 224, 213, 0.9)',
-          }}
-          disabled={hasEntered}
-          data-testid="button-tune"
+          onClick={() => tuneChannel('down')}
+          style={styles.tuneButton}
+          data-testid="button-tune-down"
         >
-          ◀ Tune ▶
+          ◀ TUNE ▶
         </button>
+        
         <button
-          onClick={handleEnter}
-          className="px-6 py-3 font-mono text-sm tracking-[0.1em] uppercase rounded transition-all"
-          style={{ 
-            backgroundColor: '#4ECDC4',
-            color: '#0a0908',
-          }}
-          disabled={hasEntered}
+          onClick={onEnter}
+          style={styles.enterButton}
           data-testid="button-enter-signal"
         >
-          Enter the Signal →
+          ENTER THE SIGNAL →
         </button>
-      </motion.div>
+      </div>
 
-      <motion.button
-        onClick={handleEnter}
-        className="absolute bottom-8 font-mono text-xs tracking-[0.05em] transition-colors"
-        style={{ color: 'rgba(232, 224, 213, 0.25)' }}
-        animate={{ opacity: hasEntered ? 0 : 1 }}
-        data-testid="button-skip-intro"
-      >
-        Skip intro
-      </motion.button>
-    </section>
+      <p style={styles.instructions}>
+        ↑ ↓ to tune
+      </p>
+    </div>
   );
 }
 
-export default TVHero;
+const styles: Record<string, React.CSSProperties> = {
+  container: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: '100vh',
+    backgroundColor: '#0a0908',
+    padding: '2rem',
+  },
+
+  tvWrapper: {
+    position: 'relative',
+    display: 'inline-block',
+  },
+
+  tvImage: {
+    display: 'block',
+    maxWidth: '100%',
+    width: '800px',
+    height: 'auto',
+  },
+
+  screenArea: {
+    position: 'absolute',
+    top: SCREEN.top,
+    left: SCREEN.left,
+    width: SCREEN.width,
+    height: SCREEN.height,
+    borderRadius: SCREEN.borderRadius,
+    overflow: 'hidden',
+  },
+
+  screenBackground: {
+    position: 'absolute',
+    inset: 0,
+    backgroundColor: 'rgba(0, 8, 12, 0.9)',
+    zIndex: 1,
+  },
+
+  scanlines: {
+    position: 'absolute',
+    inset: 0,
+    background: `repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.35) 2px,
+      rgba(0, 0, 0, 0.35) 4px
+    )`,
+    pointerEvents: 'none',
+    zIndex: 10,
+  },
+
+  vignette: {
+    position: 'absolute',
+    inset: 0,
+    background: `radial-gradient(
+      ellipse at center,
+      transparent 30%,
+      rgba(0, 0, 0, 0.5) 70%,
+      rgba(0, 0, 0, 0.85) 100%
+    )`,
+    pointerEvents: 'none',
+    zIndex: 11,
+  },
+
+  static: {
+    position: 'absolute',
+    inset: 0,
+    backgroundColor: '#1a1a1a',
+    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+    opacity: 0.9,
+    zIndex: 20,
+  },
+
+  textContainer: {
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '8%',
+    zIndex: 5,
+  },
+
+  manifestoText: {
+    fontFamily: "'VT323', 'Courier New', monospace",
+    fontSize: 'clamp(1rem, 2.5vw, 1.75rem)',
+    fontWeight: 400,
+    color: '#c0f4c0',
+    textAlign: 'center',
+    lineHeight: 1.5,
+    margin: 0,
+    textShadow: `
+      0 0 4px #c0f4c0,
+      0 0 8px #c0f4c0,
+      0 0 16px #4ade80,
+      0 0 32px #22c55e,
+      0 0 48px rgba(34, 197, 94, 0.4)
+    `,
+  },
+
+  channelIndicator: {
+    position: 'absolute',
+    top: '6%',
+    right: '6%',
+    fontFamily: "'VT323', 'Courier New', monospace",
+    fontSize: 'clamp(0.7rem, 1.5vw, 1rem)',
+    color: '#c0f4c0',
+    textShadow: '0 0 4px #c0f4c0, 0 0 8px #4ade80',
+    zIndex: 15,
+    opacity: 0.85,
+  },
+
+  channelNumber: {
+    marginTop: '1.5rem',
+    fontFamily: "'Space Mono', monospace",
+    fontSize: '0.9rem',
+    color: '#e8e0d5',
+    letterSpacing: '0.15em',
+  },
+
+  controls: {
+    display: 'flex',
+    gap: '1rem',
+    marginTop: '1rem',
+  },
+
+  tuneButton: {
+    fontFamily: "'Space Mono', monospace",
+    fontSize: '0.85rem',
+    letterSpacing: '0.1em',
+    padding: '0.75rem 1.5rem',
+    border: '1px solid #e8e0d5',
+    backgroundColor: 'transparent',
+    color: '#e8e0d5',
+    cursor: 'pointer',
+  },
+
+  enterButton: {
+    fontFamily: "'Space Mono', monospace",
+    fontSize: '0.85rem',
+    letterSpacing: '0.1em',
+    padding: '0.75rem 1.5rem',
+    border: '1px solid #4ECDC4',
+    backgroundColor: '#4ECDC4',
+    color: '#0a0908',
+    cursor: 'pointer',
+  },
+
+  instructions: {
+    marginTop: '1.5rem',
+    fontFamily: "'Space Mono', monospace",
+    fontSize: '0.8rem',
+    color: '#555',
+    letterSpacing: '0.1em',
+  },
+};
