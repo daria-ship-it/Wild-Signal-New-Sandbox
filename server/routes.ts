@@ -5,6 +5,8 @@ import { getAllBlogPosts, getBlogPostBySlug, getFullBlogPosts } from "./blogRepo
 import { db } from "./db";
 import { newsletterSubscriptions } from "@shared/schema";
 import { eq } from "drizzle-orm";
+import fs from "fs";
+import path from "path";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -66,6 +68,29 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Subscription error:", error);
       res.status(500).json({ message: "Failed to subscribe. Please try again." });
+    }
+  });
+
+  // Download routes for exporting files
+  app.get("/api/download/home", (req, res) => {
+    const filePath = path.resolve(process.cwd(), "export", "Home.tsx");
+    if (fs.existsSync(filePath)) {
+      res.setHeader("Content-Type", "text/plain");
+      res.setHeader("Content-Disposition", "attachment; filename=Home.tsx");
+      res.sendFile(filePath);
+    } else {
+      res.status(404).send("File not found");
+    }
+  });
+
+  app.get("/api/download/styles", (req, res) => {
+    const filePath = path.resolve(process.cwd(), "export", "styles.css");
+    if (fs.existsSync(filePath)) {
+      res.setHeader("Content-Type", "text/css");
+      res.setHeader("Content-Disposition", "attachment; filename=styles.css");
+      res.sendFile(filePath);
+    } else {
+      res.status(404).send("File not found");
     }
   });
 
