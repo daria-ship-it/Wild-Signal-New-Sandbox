@@ -26,7 +26,7 @@ interface TVHeroProps {
   onEnter?: () => void;
 }
 
-export default function TVHero({ onEnter }: TVHeroProps) {
+export function TVHero({ onEnter }: TVHeroProps) {
   const [currentChannel, setCurrentChannel] = useState(0);
   const [isGlitching, setIsGlitching] = useState(false);
   const [showStatic, setShowStatic] = useState(false);
