@@ -14,11 +14,13 @@ const CHANNELS = [
 ];
 
 const SCREEN_POSITION = {
-  top: "32%",
-  left: "16%",
-  width: "52%",
-  height: "42%",
-  borderRadius: "12px",
+  top: "33%",
+  left: "24%",
+  width: "42%",
+  height: "48%",
+  borderRadius: "6px",
+  rotateY: "-3deg",
+  skewY: "0.5deg",
 };
 
 const ZOOM_START = 1;
@@ -120,7 +122,7 @@ export function TVHero({ onEnter }: { onEnter?: () => void }) {
           duration: prefersReducedMotion ? 0.1 : ZOOM_DURATION,
           ease: [0.25, 0.4, 0.25, 1],
         }}
-        style={{ width: 'min(92vw, 950px)' }}
+        style={{ width: 'min(95vw, 1100px)' }}
       >
         <img
           src={tvImage}
@@ -136,6 +138,7 @@ export function TVHero({ onEnter }: { onEnter?: () => void }) {
             width: SCREEN_POSITION.width,
             height: SCREEN_POSITION.height,
             borderRadius: SCREEN_POSITION.borderRadius,
+            transform: `rotateY(${SCREEN_POSITION.rotateY}) skewY(${SCREEN_POSITION.skewY})`,
             background: '#0c0e0d',
           }}
         >
