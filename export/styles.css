@@ -1,0 +1,683 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LIGHT MODE - Wild Signal uses dark mode by default */
+:root {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+
+  /* Automatic computation of border around primary / danger buttons */
+  --opaque-button-border-intensity: 9; /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 15 11% 4%;
+
+  --foreground: 41 39% 87%;
+
+  --border: 15 8% 18%;
+
+  --card: 15 10% 8%;
+
+  --card-foreground: 41 39% 87%;
+
+  --card-border: 15 8% 15%;
+
+  --sidebar: 15 10% 6%;
+
+  --sidebar-foreground: 41 39% 87%;
+
+  --sidebar-border: 15 8% 15%;
+
+  --sidebar-primary: 174 58% 55%;
+
+  --sidebar-primary-foreground: 15 11% 4%;
+
+  --sidebar-accent: 15 10% 12%;
+
+  --sidebar-accent-foreground: 41 39% 87%;
+
+  --sidebar-ring: 174 58% 55%;
+
+  --popover: 15 10% 8%;
+
+  --popover-foreground: 41 39% 87%;
+
+  --popover-border: 15 8% 15%;
+
+  --primary: 174 58% 55%;
+
+  --primary-foreground: 15 11% 4%;
+
+  --secondary: 13 73% 66%;
+
+  --secondary-foreground: 15 11% 4%;
+
+  --muted: 15 8% 18%;
+
+  --muted-foreground: 25 6% 55%;
+
+  --accent: 174 58% 55%;
+
+  --accent-foreground: 15 11% 4%;
+
+  --destructive: 0 84% 60%;
+
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 15 8% 20%;
+  --ring: 174 58% 55%;
+  --chart-1: 174 58% 55%;
+  --chart-2: 13 73% 66%;
+  --chart-3: 23 51% 63%;
+  --chart-4: 41 39% 87%;
+  --chart-5: 15 8% 30%;
+
+  --font-sans: 'Lora', Georgia, serif;
+  --font-serif: 'STIX Two Text', Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: .5rem; /* 8px */
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00); /*replace with H S L */
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00); /*replace with H S L */
+  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+.dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+
+  --opaque-button-border-intensity: 9;
+
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 15 11% 4%;
+
+  --foreground: 41 39% 87%;
+
+  --border: 15 8% 18%;
+
+  --card: 15 10% 8%;
+
+  --card-foreground: 41 39% 87%;
+
+  --card-border: 15 8% 15%;
+
+  --sidebar: 15 10% 6%;
+
+  --sidebar-foreground: 41 39% 87%;
+
+  --sidebar-border: 15 8% 15%;
+
+  --sidebar-primary: 174 58% 55%;
+
+  --sidebar-primary-foreground: 15 11% 4%;
+
+  --sidebar-accent: 15 10% 12%;
+
+  --sidebar-accent-foreground: 41 39% 87%;
+
+  --sidebar-ring: 174 58% 55%;
+
+  --popover: 15 10% 8%;
+
+  --popover-foreground: 41 39% 87%;
+
+  --popover-border: 15 8% 15%;
+
+  --primary: 174 58% 55%;
+
+  --primary-foreground: 15 11% 4%;
+
+  --secondary: 13 73% 66%;
+
+  --secondary-foreground: 15 11% 4%;
+
+  --muted: 15 8% 18%;
+
+  --muted-foreground: 25 6% 55%;
+
+  --accent: 174 58% 55%;
+
+  --accent-foreground: 15 11% 4%;
+
+  --destructive: 0 84% 60%;
+
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 15 8% 20%;
+  --ring: 174 58% 55%;
+  --chart-1: 174 58% 55%;
+  --chart-2: 13 73% 66%;
+  --chart-3: 23 51% 63%;
+  --chart-4: 41 39% 87%;
+  --chart-5: 15 8% 30%;
+
+  --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(0 0% 0% / 0.00), 0px 1px 2px -1px hsl(0 0% 0% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(0 0% 0% / 0.00), 0px 1px 2px -1px hsl(0 0% 0% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(0 0% 0% / 0.00), 0px 2px 4px -1px hsl(0 0% 0% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(0 0% 0% / 0.00), 0px 4px 6px -1px hsl(0 0% 0% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(0 0% 0% / 0.00), 0px 8px 10px -1px hsl(0 0% 0% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-weight: 300;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.2);
+    color: hsl(var(--primary));
+  }
+}
+
+/* ========== MOBILE TYPOGRAPHY ========== */
+@media (max-width: 767px) {
+  /* Editorial mobile: readable, flowing like butter */
+  body {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  
+  h1, .text-5xl, .text-6xl, .text-7xl, .text-8xl, [class*="text-[10rem]"] {
+    font-size: clamp(2rem, 8vw, 2.5rem) !important;
+    line-height: 1.1 !important;
+  }
+  
+  h2, .text-4xl {
+    font-size: clamp(1.4rem, 6vw, 1.8rem) !important;
+    line-height: 1.15 !important;
+  }
+  
+  h3, .text-2xl, .text-3xl {
+    font-size: clamp(1.2rem, 5vw, 1.5rem) !important;
+    line-height: 1.2 !important;
+  }
+  
+  /* Fix gradient text rendering on mobile */
+  .animated-gradient-text {
+    -webkit-text-stroke: 0;
+    text-rendering: optimizeLegibility;
+    letter-spacing: 0;
+  }
+}
+
+/* ========== SIZZLE EFFECTS ========== */
+
+/* Animated Gradient Text */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animated-gradient-text {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--primary)) 0%,
+    hsl(var(--secondary)) 25%,
+    hsl(var(--primary)) 50%,
+    hsl(var(--secondary)) 75%,
+    hsl(var(--primary)) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+/* Logo Glow Pulse */
+@keyframes glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.4)) drop-shadow(0 0 20px hsl(var(--primary) / 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px hsl(var(--primary) / 0.6)) drop-shadow(0 0 40px hsl(var(--primary) / 0.3));
+  }
+}
+
+.logo-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Gradient Section Divider */
+.gradient-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--primary) / 0.3) 20%,
+    hsl(var(--secondary) / 0.5) 50%,
+    hsl(var(--primary) / 0.3) 80%,
+    transparent 100%
+  );
+}
+
+/* VHS Signal Tuning Effect */
+@keyframes signal-tune {
+  0% {
+    opacity: 0.4;
+    transform: translateX(-2px) skewX(-0.5deg);
+    filter: blur(1px);
+    text-shadow: 
+      2px 0 0 hsl(var(--secondary) / 0.8),
+      -2px 0 0 hsl(var(--primary) / 0.8);
+  }
+  15% {
+    opacity: 0.7;
+    transform: translateX(1px) skewX(0.3deg);
+    filter: blur(0.5px);
+    text-shadow: 
+      1px 0 0 hsl(var(--secondary) / 0.5),
+      -1px 0 0 hsl(var(--primary) / 0.5);
+  }
+  30% {
+    opacity: 0.5;
+    transform: translateX(-1px) skewX(-0.2deg);
+    filter: blur(0.8px);
+    text-shadow: 
+      1.5px 0 0 hsl(var(--secondary) / 0.6),
+      -1.5px 0 0 hsl(var(--primary) / 0.6);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(0.5px) skewX(0.1deg);
+    filter: blur(0.2px);
+    text-shadow: 
+      0.5px 0 0 hsl(var(--secondary) / 0.3),
+      -0.5px 0 0 hsl(var(--primary) / 0.3);
+  }
+  70% {
+    opacity: 0.95;
+    transform: translateX(0) skewX(0);
+    filter: blur(0);
+    text-shadow: 
+      0.3px 0 0 hsl(var(--secondary) / 0.2),
+      -0.3px 0 0 hsl(var(--primary) / 0.2);
+  }
+  85%, 100% {
+    opacity: 1;
+    transform: translateX(0) skewX(0);
+    filter: blur(0);
+    text-shadow: none;
+  }
+}
+
+@keyframes signal-glitch {
+  0%, 95%, 100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  96% {
+    transform: translateX(-3px) skewX(-1deg);
+    opacity: 0.8;
+    text-shadow: 
+      2px 0 0 hsl(var(--secondary) / 0.7),
+      -2px 0 0 hsl(var(--primary) / 0.7);
+  }
+  97% {
+    transform: translateX(2px) skewX(0.5deg);
+    opacity: 0.9;
+  }
+  98% {
+    transform: translateX(-1px);
+    opacity: 0.85;
+  }
+}
+
+.signal-tune {
+  display: inline-block;
+  animation: signal-tune 1.5s ease-out forwards;
+  cursor: default;
+}
+
+.signal-tune.tuned {
+  animation: signal-glitch 8s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+.signal-tune:hover {
+  animation: signal-glitch 0.4s ease-out 3;
+}
+
+/* Film Grain Overlay */
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+.film-grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E") repeat;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grain 8s steps(10) infinite;
+}
+
+/* Theatrical Section Reveal */
+@keyframes section-reveal {
+  0% {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.theatrical-reveal {
+  animation: section-reveal 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* Signal Tuning Scroll Effect */
+@keyframes signal-search {
+  0%, 100% { transform: translateX(0) skewX(0deg); }
+  20% { transform: translateX(-2px) skewX(-0.3deg); }
+  40% { transform: translateX(1.5px) skewX(0.2deg); }
+  60% { transform: translateX(-1px) skewX(-0.15deg); }
+  80% { transform: translateX(2px) skewX(0.25deg); }
+}
+
+.signal-text {
+  filter: blur(0.8px);
+  animation: signal-search 0.15s ease-in-out infinite;
+  text-shadow: 
+    -1.5px 0 rgba(78, 205, 196, 0.25),
+    1.5px 0 rgba(232, 132, 107, 0.25);
+  transition: filter 0.5s ease-out, text-shadow 0.5s ease-out, transform 0.5s ease-out;
+  will-change: transform, filter;
+}
+
+.signal-text.signal-locked {
+  filter: blur(0);
+  animation: none;
+  transform: translateX(0) skewX(0deg);
+  text-shadow: none;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .signal-text {
+    animation: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+    transition: none !important;
+  }
+}
+
+/* Subtle Scanline Overlay */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.01),
+    rgba(0, 0, 0, 0.01) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  z-index: 9998;
+  opacity: 0.2;
+}
+
+/* Horizontal Scroll Container */
+.horizontal-scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.horizontal-scroll-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Interactive Team Card */
+.team-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card-content {
+  transition: transform 0.5s cubic-bezier(0.25, 0.4, 0.25, 1);
+}
+
+.team-card:hover .team-card-content {
+  transform: translateY(-8px);
+}
+
+.team-card-reveal {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.25, 0.4, 0.25, 1);
+  background: hsl(var(--card));
+}
+
+.team-card:hover .team-card-reveal {
+  transform: translateY(0);
+}
+
+/* Massive Typography */
+.hero-massive {
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+/* Full Bleed Section */
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+
+/**
+ * Using the elevate system.
+ * Automatic contrast adjustment.
+ *
+ * <element className="hover-elevate" />
+ * <element className="active-elevate-2" />
+ *
+ * // Using the tailwind utility when a data attribute is "on"
+ * <element className="toggle-elevate data-[state=on]:toggle-elevated" />
+ * // Or manually controlling the toggle state
+ * <element className="toggle-elevate toggle-elevated" />
+ *
+ * Elevation systems have to handle many states.
+ * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
+ * - toggled or not
+ * - focused or not (this is not handled with these utilities)
+ *
+ * Even without handling focused or not, this is six possible combinations that
+ * need to be distinguished from eachother visually.
+ */
+@layer utilities {
+
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Prevent browser autofill from overriding our dark theme */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: hsl(var(--foreground));
+    -webkit-box-shadow: 0 0 0px 1000px hsl(var(--background)) inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  /* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of
+   * buttons/badges can remove the automatic brightness adjustment on interactions
+   * and program their own. */
+  .no-default-hover-elevate {}
+
+  .no-default-active-elevate {}
+
+
+  /**
+   * Toggleable backgrounds go behind the content. Hoverable/active goes on top.
+   * This way they can stack/compound. Both will overlap the parent's borders!
+   * So borders will be automatically adjusted both on toggle, and hover/active,
+   * and they will be compounded.
+   */
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: -1;
+    /* sits behind content but above backdrop */
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  /* Does not work on elements with overflow:hidden! */
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: 999;
+    /* sits in front of content */
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+}
