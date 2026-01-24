@@ -14,11 +14,11 @@ const CHANNELS = [
 ];
 
 const SCREEN_POSITION = {
-  top: "28%",
-  left: "14%",
-  width: "54%",
-  height: "52%",
-  borderRadius: "8px",
+  top: "36%",
+  left: "25%",
+  width: "38%",
+  height: "38%",
+  borderRadius: "4px",
 };
 
 const ZOOM_START = 1;
