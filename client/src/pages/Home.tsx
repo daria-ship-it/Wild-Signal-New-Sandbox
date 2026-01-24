@@ -1106,6 +1106,17 @@ export default function Home() {
     setShowIntro(false);
   };
 
+  useEffect(() => {
+    if (!showIntro) {
+      setTimeout(() => {
+        const mirrorSection = document.getElementById('mirror');
+        if (mirrorSection) {
+          mirrorSection.scrollIntoView({ behavior: 'instant' });
+        }
+      }, 100);
+    }
+  }, [showIntro]);
+
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary overflow-x-hidden">
       <AnimatePresence mode="wait">
