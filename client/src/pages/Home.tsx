@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useRef, useEffect, useState } from "react";
 import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
+import { TVHero } from "@/components/TVHero";
 
 function EasterEggDash() {
   const [isHovered, setIsHovered] = useState(false);
@@ -1099,26 +1100,53 @@ function MarginIndex() {
 }
 
 export default function Home() {
+  const [showIntro, setShowIntro] = useState(true);
+
+  const handleEnterSignal = () => {
+    setShowIntro(false);
+  };
+
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary overflow-x-hidden scanlines">
-      <FilmGrain />
-      <MarginIndex />
-      <HamburgerMenu />
-      <CompanionOrb />
-      <Hero />
-      <GradientDivider />
-      <TheMirror />
-      <GradientDivider />
-      <TheMethod />
-      <GradientDivider />
-      <Wayfinder />
-      <GradientDivider />
-      <SignalOS />
-      <GradientDivider />
-      <Who />
-      <GradientDivider />
-      <Close />
-      <Footer />
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary overflow-x-hidden">
+      <AnimatePresence mode="wait">
+        {showIntro ? (
+          <motion.div
+            key="tv-hero"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+          >
+            <TVHero onEnter={handleEnterSignal} />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="main-content"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+            className="scanlines"
+          >
+            <FilmGrain />
+            <MarginIndex />
+            <HamburgerMenu />
+            <CompanionOrb />
+            <Hero />
+            <GradientDivider />
+            <TheMirror />
+            <GradientDivider />
+            <TheMethod />
+            <GradientDivider />
+            <Wayfinder />
+            <GradientDivider />
+            <SignalOS />
+            <GradientDivider />
+            <Who />
+            <GradientDivider />
+            <Close />
+            <Footer />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -36,6 +36,10 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
 - Gradient text animations
 
 ## Key Home Sections
+0. **TV Hero (Intro)** - Vintage CRT television entry point with manifesto broadcast
+   - 8 channel messages users can tune through
+   - "Enter the Signal" button fades out TV and reveals main content
+   - Uses tv-dark-web.jpg as TV image
 1. **Hero** - Main headline and CTA
 2. **The Mirror (01)** - GEO philosophy
 3. **The Method (02)** - Better inputs, better outcomes
@@ -75,3 +79,9 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
   - Leadership/Who section hidden on mobile (display: none for < 768px)
   - Poetic intro consolidated into 2 sections on mobile (vs 4 on desktop)
   - Reduced section padding to 40px (py-10) on mobile for tighter scroll
+- **TV Hero Integration** (Jan 2026):
+  - Added TVHero component as homepage entry point
+  - Vintage CRT TV with manifesto text inside screen
+  - 8 tunable channels with zoom effect
+  - "Enter the Signal" fades out TV and reveals main homepage
+  - Keyboard navigation (arrows, Enter) and touch/swipe support
