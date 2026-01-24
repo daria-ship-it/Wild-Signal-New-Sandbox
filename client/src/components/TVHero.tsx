@@ -104,7 +104,7 @@ export function TVHero({ onEnter }: { onEnter?: () => void }) {
   return (
     <section 
       ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden cursor-default"
       style={{ backgroundColor: '#0a0908' }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -139,7 +139,6 @@ export function TVHero({ onEnter }: { onEnter?: () => void }) {
             height: SCREEN_POSITION.height,
             borderRadius: SCREEN_POSITION.borderRadius,
             transform: `rotateY(${SCREEN_POSITION.rotateY}) skewY(${SCREEN_POSITION.skewY})`,
-            background: '#0c0e0d',
           }}
         >
           <div 
