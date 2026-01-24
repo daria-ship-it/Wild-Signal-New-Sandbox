@@ -24,7 +24,7 @@ const SCREEN_POSITION = {
 };
 
 const ZOOM_START = 1;
-const ZOOM_END = 1.8;
+const ZOOM_END = 1;
 const ZOOM_DURATION = 0.6;
 
 export function TVHero({ onEnter }: { onEnter?: () => void }) {
@@ -143,16 +143,16 @@ export function TVHero({ onEnter }: { onEnter?: () => void }) {
           }}
         >
           <div 
-            className="absolute inset-0 pointer-events-none z-20"
+            className="absolute inset-0 pointer-events-none z-30"
             style={{
-              background: 'radial-gradient(ellipse 70% 60% at 50% 50%, transparent 0%, transparent 50%, rgba(0,0,0,0.5) 100%)',
+              background: 'repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.15) 4px)',
             }}
           />
 
           <div 
-            className="absolute inset-0 pointer-events-none z-10"
+            className="absolute inset-0 pointer-events-none z-20"
             style={{
-              background: 'repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px)',
+              background: 'radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%)',
             }}
           />
 
@@ -172,18 +172,6 @@ export function TVHero({ onEnter }: { onEnter?: () => void }) {
             }}
           />
 
-          <div 
-            className="absolute pointer-events-none z-30"
-            style={{
-              top: '3%',
-              left: '8%',
-              width: '50%',
-              height: '20%',
-              background: 'linear-gradient(160deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 40%, transparent 70%)',
-              borderRadius: '50%',
-              filter: 'blur(4px)',
-            }}
-          />
 
           <div className="absolute inset-0 flex items-center justify-center p-[10%] z-10">
             <AnimatePresence mode="wait">
@@ -216,11 +204,10 @@ export function TVHero({ onEnter }: { onEnter?: () => void }) {
                   fontSize: 'clamp(0.75rem, 1.8vw, 1.25rem)',
                   color: 'rgba(180, 220, 210, 0.9)',
                   textShadow: `
-                    0 0 2px rgba(200, 235, 230, 1),
-                    0 0 5px rgba(150, 210, 200, 0.9),
-                    0 0 10px rgba(91, 191, 179, 0.7),
-                    0 0 20px rgba(91, 191, 179, 0.5),
-                    0 0 30px rgba(91, 191, 179, 0.35)
+                    0 0 5px rgba(180, 230, 220, 1),
+                    0 0 10px rgba(91, 191, 179, 0.8),
+                    0 0 20px rgba(91, 191, 179, 0.6),
+                    0 0 40px rgba(91, 191, 179, 0.4)
                   `,
                 }}
                 dangerouslySetInnerHTML={{ __html: CHANNELS[currentChannel].text }}
