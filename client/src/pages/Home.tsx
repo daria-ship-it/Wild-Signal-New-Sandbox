@@ -1103,14 +1103,16 @@ export default function Home() {
   // Skip TV experience on mobile - straight to the manifesto
   const isMobile = () => typeof window !== 'undefined' && window.innerWidth < 768;
   const [showIntro, setShowIntro] = useState(() => !isMobile());
+  const [cameFromTV, setCameFromTV] = useState(false);
 
   const handleEnterSignal = () => {
+    setCameFromTV(true);
     setShowIntro(false);
   };
 
   useEffect(() => {
-    if (!showIntro) {
-      // Wait for the TV exit animation (800ms) plus buffer before scrolling
+    // Only scroll to truth if user came from TV experience (desktop)
+    if (!showIntro && cameFromTV) {
       setTimeout(() => {
         const truthSection = document.getElementById('truth');
         if (truthSection) {
@@ -1118,7 +1120,7 @@ export default function Home() {
         }
       }, 900);
     }
-  }, [showIntro]);
+  }, [showIntro, cameFromTV]);
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary overflow-x-hidden">
