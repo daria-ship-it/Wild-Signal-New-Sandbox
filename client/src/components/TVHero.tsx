@@ -190,8 +190,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
           backgroundPosition: 'center',
           position: 'relative',
           marginTop: '-18vh',
-          maskImage: 'radial-gradient(circle at 50% 40%, black 30%, transparent 85%)',
-          WebkitMaskImage: 'radial-gradient(circle at 50% 40%, black 30%, transparent 85%)',
+          maskImage: 'radial-gradient(ellipse 80% 70% at 50% 45%, black 30%, transparent 75%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 70% at 50% 45%, black 30%, transparent 75%)',
         }}
       >
         <div
