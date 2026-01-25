@@ -709,46 +709,32 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         /* Antenna shimmer - metallic glint traveling up the rabbit ears */
         .antenna-shimmer {
           position: absolute;
-          top: 0;
+          top: 5%;
           left: 50%;
           transform: translateX(-50%);
-          width: 40%;
-          height: 35%;
+          width: 35%;
+          height: 25%;
           pointer-events: none;
           z-index: 5;
-          background: linear-gradient(
-            135deg,
-            transparent 0%,
-            transparent 40%,
-            rgba(255, 255, 255, 0.08) 45%,
-            rgba(255, 255, 255, 0.15) 50%,
-            rgba(255, 255, 255, 0.08) 55%,
-            transparent 60%,
-            transparent 100%
+          background: radial-gradient(
+            ellipse 60% 80% at 50% 50%,
+            rgba(255, 255, 255, 0.12) 0%,
+            rgba(255, 255, 255, 0.06) 30%,
+            transparent 70%
           );
-          background-size: 200% 200%;
-          animation: antennaGlint 4s ease-in-out infinite;
+          animation: antennaGlint 6s ease-in-out infinite;
           opacity: 0;
+          filter: blur(8px);
         }
         
         @keyframes antennaGlint {
           0%, 100% {
-            background-position: 200% 200%;
             opacity: 0;
+            transform: translateX(-50%) translateY(0);
           }
-          20% {
-            opacity: 0;
-          }
-          40% {
-            background-position: 100% 100%;
-            opacity: 1;
-          }
-          60% {
-            background-position: 0% 0%;
-            opacity: 1;
-          }
-          80% {
-            opacity: 0;
+          45%, 55% {
+            opacity: 0.7;
+            transform: translateX(-50%) translateY(-5%);
           }
         }
 
