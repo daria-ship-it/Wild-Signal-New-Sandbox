@@ -887,20 +887,17 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
 
         /* FLICKER - "vanity metrics", "lazy briefs" - unstable, unreliable */
         .accent-flicker {
-          animation: accentFlicker 0.8s infinite;
+          animation: accentFlicker 1.5s infinite;
           display: inline;
         }
         @keyframes accentFlicker {
-          0%, 100% { opacity: 1; }
-          10% { opacity: 0.4; }
-          20% { opacity: 0.9; }
-          30% { opacity: 0.5; }
-          40% { opacity: 1; }
-          50% { opacity: 0.3; }
-          60% { opacity: 0.8; }
-          70% { opacity: 1; }
-          80% { opacity: 0.6; }
-          90% { opacity: 0.9; }
+          0%, 100% { opacity: 1; filter: brightness(1); }
+          15% { opacity: 0.85; filter: brightness(0.9); }
+          30% { opacity: 1; filter: brightness(1.1); }
+          45% { opacity: 0.75; filter: brightness(0.85); }
+          55% { opacity: 0.9; filter: brightness(1); }
+          70% { opacity: 1; filter: brightness(1.15); }
+          85% { opacity: 0.8; filter: brightness(0.95); }
         }
 
         /* GLOW - "signal" - the brand, warm and inviting */
