@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { Link } from 'wouter';
 import tvImage from '../assets/tv-hero-flat.jpg';
 import tuneSound from '../assets/tv-static.mp3';
+import logoImage from '../assets/WS_Dot-Sea_1768946693964.png';
 
 const EDITOR_MODE = false; // Set to TRUE to re-enable position editor
 const KNOB_DEBUG = false; // Set to TRUE to see the knob click zone
@@ -452,6 +453,16 @@ export function TVHero({ onEnter }: TVHeroProps) {
 
       </div>
 
+      {/* Logo - upper right, pulsing moon presence */}
+      <div className="tv-logo-container">
+        <img 
+          src={logoImage} 
+          alt="Wild Signal" 
+          className="tv-logo"
+          data-testid="logo-tv-hero"
+        />
+      </div>
+
       {/* Skip link - upper right */}
       <div className="skip-link" onClick={onEnter} data-testid="skip-link">
         skip the show
@@ -711,9 +722,49 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           }
         }
 
+        /* Logo - upper right moon presence */
+        .tv-logo-container {
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          z-index: 150;
+        }
+        
+        .tv-logo {
+          width: 48px;
+          height: 48px;
+          object-fit: contain;
+          animation: moonPulse 4s ease-in-out infinite;
+          filter: drop-shadow(0 0 12px rgba(78, 205, 196, 0.4));
+        }
+        
+        @keyframes moonPulse {
+          0%, 100% {
+            opacity: 0.7;
+            filter: drop-shadow(0 0 12px rgba(78, 205, 196, 0.3)) drop-shadow(0 0 24px rgba(78, 205, 196, 0.15));
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.9;
+            filter: drop-shadow(0 0 20px rgba(78, 205, 196, 0.5)) drop-shadow(0 0 40px rgba(78, 205, 196, 0.25));
+            transform: scale(1.02);
+          }
+        }
+        
+        @media (min-width: 768px) {
+          .tv-logo-container {
+            top: 28px;
+            right: 28px;
+          }
+          .tv-logo {
+            width: 56px;
+            height: 56px;
+          }
+        }
+
         .skip-link {
           position: fixed;
-          top: 24px;
+          top: 76px;
           right: 24px;
           font-family: 'Courier New', monospace;
           font-size: 11px;
@@ -727,6 +778,13 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
 
         .skip-link:hover {
           color: rgba(232, 224, 213, 0.8);
+        }
+        
+        @media (min-width: 768px) {
+          .skip-link {
+            top: 92px;
+            right: 28px;
+          }
         }
 
         .menu-toggle {
