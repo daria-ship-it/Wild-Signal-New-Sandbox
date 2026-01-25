@@ -206,9 +206,6 @@ export function TVHero({ onEnter }: TVHeroProps) {
             <p className="crt-text">{CHANNELS[currentChannel]}</p>
           </div>
 
-          <div className="channel-badge">
-            CH {String(currentChannel + 1).padStart(2, '0')}
-          </div>
         </div>
       </div>
 
@@ -407,18 +404,6 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           text-shadow: 0 0 5px #5cdb5c, 0 0 10px #00ff41;
           filter: blur(0.5px) contrast(1.2);
           mix-blend-mode: screen;
-        }
-
-        .channel-badge {
-          position: absolute;
-          top: 8%;
-          right: 8%;
-          font-family: 'VT323', monospace;
-          font-size: clamp(0.5rem, 0.9vw, 0.75rem);
-          color: #a5ffa5;
-          text-shadow: 0 0 4px #5cdb5c;
-          z-index: 15;
-          opacity: 0.75;
         }
 
         .controls {
