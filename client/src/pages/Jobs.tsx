@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, MapPin, DollarSign, Sparkles, Layers, ChevronDown } from "lucide-react";
+import { MapPin, Sparkles, Layers } from "lucide-react";
 import { BackToTop } from "@/components/BackToTop";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
 import { useEffect } from "react";
@@ -38,9 +38,9 @@ function updateSeoTags() {
   document.title = "Careers - Join Wild Signal | AI-Native Agency";
   
   const metaUpdates: Record<string, string> = {
-    'description': 'Join Wild Signal, the first AI-native agency built for the citation economy. View open positions for Strategists and Interns in Chicago, NYC, or remote.',
-    'og:title': 'Careers - Join Wild Signal | AI-Native Agency',
-    'og:description': 'Join the first AI-native agency built for the citation economy. We need builders.',
+    'description': 'Wild Signal is an AI-native agency built for the citation economy. Learn about our culture, career levels, and what we look for in team members.',
+    'og:title': 'Careers - Wild Signal | GEO Intelligence Agency',
+    'og:description': 'An AI-native agency built for the citation economy. No open roles right now, but we love curious, rascally folks.',
     'og:type': 'website',
     'og:url': 'https://wildsignal.agency/jobs',
     'og:image': 'https://wildsignal.agency/og-image.png',
@@ -68,10 +68,6 @@ export default function JobsPage() {
   useEffect(() => {
     updateSeoTags();
   }, []);
-
-  const scrollToRoles = () => {
-    document.getElementById('open-roles')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
@@ -123,14 +119,6 @@ export default function JobsPage() {
               No vanity titles. No lanes. Just <span className="text-foreground font-semibold">Creative</span> and <span className="text-foreground font-semibold">Connections</span> strategists solving problems.
             </p>
             
-            <button
-              onClick={scrollToRoles}
-              className="group inline-flex items-center gap-3 bg-gradient-to-r from-orange-500 to-orange-400 text-background font-bold px-8 py-4 rounded-md hover:shadow-[0_0_40px_rgba(249,115,22,0.5)] transition-all duration-300 hover:scale-105 flex-shrink-0"
-              data-testid="button-view-roles"
-            >
-              View Roles
-              <ChevronDown className="w-5 h-5 group-hover:translate-y-1 transition-transform" />
-            </button>
           </motion.div>
         </div>
       </section>
@@ -233,49 +221,47 @@ export default function JobsPage() {
         </div>
       </section>
 
-      {/* Open Roles Section */}
+      {/* Roles Section */}
       <section id="open-roles" className="relative px-4 md:px-8 lg:px-16 pb-32 z-10">
         <div className="max-w-5xl mx-auto">
           <div className="flex items-center gap-4 mb-10">
             <div className="h-px bg-gradient-to-r from-transparent via-foreground/20 to-transparent flex-1" />
-            <h2 className="text-2xl font-bold uppercase tracking-tight">Open Positions</h2>
+            <h2 className="text-2xl font-bold uppercase tracking-tight">Positions</h2>
             <div className="h-px bg-gradient-to-r from-transparent via-foreground/20 to-transparent flex-1" />
           </div>
 
           <div className="grid grid-cols-1 gap-6" data-testid="grid-jobs">
             {jobs.map((job) => (
-              <motion.div
+              <div
                 key={job.slug}
-                className="group relative bg-foreground/5 border border-foreground/10 hover:border-orange-500/50 rounded-lg p-8 md:p-10 transition-all duration-300 hover:shadow-[0_0_30px_-10px_rgba(249,115,22,0.15)]"
-                whileHover={{ y: -4 }}
+                className="relative bg-foreground/5 border border-foreground/10 rounded-lg p-8 md:p-10 opacity-40"
                 data-testid={`card-job-${job.slug}`}
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                   <div className="space-y-3">
-                    <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-orange-500 transition-colors" data-testid={`text-job-title-${job.slug}`}>
-                      {job.title}
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-foreground/50">
-                      <span className="flex items-center gap-2" data-testid={`text-job-location-${job.slug}`}><MapPin className="w-4 h-4" /> {job.location}</span>
-                      <span className="w-1 h-1 bg-foreground/30 rounded-full" />
-                      <span className="flex items-center gap-2 text-primary" data-testid={`text-job-salary-${job.slug}`}><DollarSign className="w-4 h-4" /> {job.salary}</span>
+                    <div className="flex items-center gap-3">
+                      <h3 className="text-xl md:text-2xl font-bold text-foreground/60" data-testid={`text-job-title-${job.slug}`}>
+                        {job.title}
+                      </h3>
+                      <span className="text-xs font-bold uppercase tracking-wider text-foreground/40 border border-foreground/20 px-2 py-1 rounded">Filled</span>
                     </div>
-                    <p className="text-foreground/70 max-w-2xl pt-2" data-testid={`text-job-description-${job.slug}`}>
-                      {job.description}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-4 text-sm text-foreground/30">
+                      <span className="flex items-center gap-2" data-testid={`text-job-location-${job.slug}`}><MapPin className="w-4 h-4" /> {job.location}</span>
+                    </div>
                   </div>
-                  
-                  <Link 
-                    href={`/jobs/${job.slug}`}
-                    className="flex items-center gap-2 text-orange-500 hover:text-orange-400 font-bold transition-colors shrink-0"
-                    data-testid={`link-job-${job.slug}`}
-                  >
-                    View Details
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
                 </div>
-              </motion.div>
+              </div>
             ))}
+          </div>
+
+          {/* No openings message */}
+          <div className="text-center mt-12">
+            <p className="text-lg text-foreground/70 leading-relaxed max-w-xl mx-auto">
+              We're all set for now — but always excited to hear from curious, rascally folks.{" "}
+              <Link href="/contact" className="text-orange-500 hover:text-orange-400 font-semibold transition-colors">
+                Drop us a line.
+              </Link>
+            </p>
           </div>
         </div>
       </section>
