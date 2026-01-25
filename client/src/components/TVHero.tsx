@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import tvImage from '../assets/tv-dark-web.jpg';
+import tvImage from '../assets/tv-hero-flat.jpg';
 
 const CHANNELS = [
   "Our industry doesn't need another rebrand.",
@@ -14,10 +14,10 @@ const CHANNELS = [
 
 const DEBUG = true;
 
-const SCREEN_TOP = 22;
-const SCREEN_LEFT = 28;
-const SCREEN_WIDTH = 24;
-const SCREEN_HEIGHT = 40;
+const SCREEN_TOP = 28;
+const SCREEN_LEFT = 12;
+const SCREEN_WIDTH = 52;
+const SCREEN_HEIGHT = 48;
 const TV_ASPECT_RATIO = 1.35;
 
 interface TVHeroProps {
@@ -81,9 +81,6 @@ export function TVHero({ onEnter }: TVHeroProps) {
             borderRadius: '3px',
             overflow: 'hidden',
             border: DEBUG ? '2px solid red' : 'none',
-            transformStyle: 'preserve-3d',
-            transform: 'perspective(800px) rotateY(12deg) rotateX(2deg)',
-            zIndex: 10,
           }}
         >
           <div className="screen-bg" />
