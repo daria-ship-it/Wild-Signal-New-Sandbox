@@ -91,3 +91,10 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
   - 8 tunable channels with zoom effect
   - "Enter the Signal" fades out TV and reveals main homepage
   - Keyboard navigation (arrows, Enter) and touch/swipe support
+- **Mobile Accordion Refactor** (Jan 2026):
+  - Created RetroAccordion component with accessible [+]/[-] toggle pattern
+  - Mobile sections 01 (Mirror), 02 (Method), 04 (Signal OS) collapsed into accordions
+  - Section 03 (Wayfinder) remains always visible as main product CTA
+  - Desktop sections unchanged - full content visible
+  - Mobile page now shows clean "Table of Contents" style navigation
+  - Jobs page hover states updated to orange theme

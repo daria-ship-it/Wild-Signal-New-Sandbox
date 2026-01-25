@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useRef, useEffect, useState } from "react";
 import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
 import { TVHero } from "@/components/TVHero";
+import { RetroAccordion } from "@/components/RetroAccordion";
 
 function EasterEggDash() {
   const [isHovered, setIsHovered] = useState(false);
@@ -281,10 +282,10 @@ function SectionNumber({ number }: { number: string }) {
   );
 }
 
-function GradientDivider() {
+function GradientDivider({ className = "" }: { className?: string }) {
   return (
     <motion.div 
-      className="gradient-divider max-w-[800px] mx-auto"
+      className={`gradient-divider max-w-[800px] mx-auto ${className}`}
       initial={{ opacity: 0, scaleX: 0 }}
       whileInView={{ opacity: 1, scaleX: 1 }}
       viewport={{ once: true }}
@@ -621,9 +622,92 @@ function Hero() {
   );
 }
 
+function MobileAccordionSections() {
+  return (
+    <div className="md:hidden px-4 py-8" data-testid="mobile-accordion-sections">
+      <div className="max-w-[1000px] mx-auto border-t border-foreground/10">
+        <RetroAccordion sectionNumber="01" title="The Mirror">
+          <div className="space-y-6 text-base font-light leading-[1.6] text-foreground/90">
+            <h3 className="font-serif text-2xl leading-tight mb-4">
+              GEO is not a tactic.<br />
+              <span className="animated-gradient-text">It's a mirror.</span>
+            </h3>
+            <p>
+              When an LLM answers a question about your brand, it isn't guessing. It's pulling from your earned media, your community sentiment, your historic messaging.
+            </p>
+            <p className="text-muted-foreground">
+              It's the most brutal, honest audit of your brand's reality that has ever existed.
+            </p>
+            <p>
+              We use that signal as the starting line. Not to rank — to know.
+            </p>
+          </div>
+        </RetroAccordion>
+
+        <RetroAccordion sectionNumber="02" title="The Method">
+          <div className="space-y-6 text-base font-light leading-[1.6] text-foreground/90">
+            <h3 className="font-serif text-2xl leading-tight mb-4">
+              Better inputs.<br />
+              <span className="animated-gradient-text">Better outcomes.</span>
+            </h3>
+            <p>
+              Most agencies start with a brainstorm based on vibes. We start with thousands of answers — the world's most important focus group.
+            </p>
+            <div className="grid grid-cols-2 gap-3 mt-4">
+              <div className="p-3 rounded bg-card/50 border border-border/50">
+                <span className="text-xs text-primary uppercase tracking-wider">Earned</span>
+                <p className="text-sm mt-1 text-foreground/70">Which outlets are driving authority</p>
+              </div>
+              <div className="p-3 rounded bg-card/50 border border-border/50">
+                <span className="text-xs text-primary uppercase tracking-wider">Creative</span>
+                <p className="text-sm mt-1 text-foreground/70">Where white space lives</p>
+              </div>
+              <div className="p-3 rounded bg-card/50 border border-border/50">
+                <span className="text-xs text-primary uppercase tracking-wider">Community</span>
+                <p className="text-sm mt-1 text-foreground/70">Where trust is being built</p>
+              </div>
+              <div className="p-3 rounded bg-card/50 border border-border/50">
+                <span className="text-xs text-primary uppercase tracking-wider">Owned</span>
+                <p className="text-sm mt-1 text-foreground/70">Leverage your domain authority</p>
+              </div>
+            </div>
+          </div>
+        </RetroAccordion>
+
+        <RetroAccordion sectionNumber="04" title="Signal OS">
+          <div className="space-y-6 text-base font-light leading-[1.6] text-foreground/90">
+            <h3 className="font-serif text-2xl leading-tight mb-4">
+              Modern comms.<br />
+              <span className="animated-gradient-text">Built from the bottom up.</span>
+            </h3>
+            <p className="text-secondary italic">Spring 2026</p>
+            <p>
+              We kept the best parts of the industry. We shed the parts that expired.
+            </p>
+            <div className="space-y-3 mt-4">
+              <div className="p-3 rounded bg-card/50 border border-border/50">
+                <span className="text-sm text-primary font-medium">Total Field Vision</span>
+                <p className="text-sm mt-1 text-foreground/70">If it builds authority, we do it.</p>
+              </div>
+              <div className="p-3 rounded bg-card/50 border border-border/50">
+                <span className="text-sm text-primary font-medium">The End of Vanity</span>
+                <p className="text-sm mt-1 text-foreground/70">We report on impact, not eyeballs.</p>
+              </div>
+              <div className="p-3 rounded bg-card/50 border border-border/50">
+                <span className="text-sm text-primary font-medium">Purpose-Built</span>
+                <p className="text-sm mt-1 text-foreground/70">Signal OS understands the citation economy.</p>
+              </div>
+            </div>
+          </div>
+        </RetroAccordion>
+      </div>
+    </div>
+  );
+}
+
 function TheMirror() {
   return (
-    <section id="mirror" className="py-10 md:py-40 px-6" data-testid="section-mirror">
+    <section id="mirror" className="hidden md:block py-10 md:py-40 px-6" data-testid="section-mirror">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -696,7 +780,7 @@ function TheMethod() {
   ];
 
   return (
-    <section id="method" className="py-10 md:py-32" data-testid="section-method">
+    <section id="method" className="hidden md:block py-10 md:py-32" data-testid="section-method">
       {/* Section intro */}
       <motion.div 
         className="max-w-[1200px] mx-auto px-6 mb-24"
@@ -843,7 +927,7 @@ function SignalOS() {
   ];
 
   return (
-    <section className="py-10 md:py-40 px-6" data-testid="section-signal-os">
+    <section className="hidden md:block py-10 md:py-40 px-6" data-testid="section-signal-os">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -1141,10 +1225,11 @@ export default function Home() {
             <CompanionOrb />
             <Hero />
             <GradientDivider />
+            <MobileAccordionSections />
             <TheMirror />
-            <GradientDivider />
+            <GradientDivider className="hidden md:block" />
             <TheMethod />
-            <GradientDivider />
+            <GradientDivider className="hidden md:block" />
             <Wayfinder />
             <GradientDivider />
             <SignalOS />
