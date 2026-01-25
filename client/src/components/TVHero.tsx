@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import tvImage from '../assets/tv-hero-flat.jpg';
 
 const EDITOR_MODE = false; // Set to TRUE to re-enable position editor
-const KNOB_DEBUG = true; // Set to TRUE to see the knob click zone
+const KNOB_DEBUG = false; // Set to TRUE to see the knob click zone
 
 const CHANNELS = [
   "Our industry doesn't need another rebrand.",
