@@ -126,9 +126,8 @@ export default function JobsPage() {
       {/* The Methodology */}
       <section className="relative px-4 md:px-8 lg:px-16 py-16 z-10">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-serif text-2xl md:text-4xl font-bold text-center mb-12">
-            <span className="animated-gradient-text">Everyone's a Strategist.</span>{" "}
-            <span className="text-primary">Everyone's a Maker.</span>
+          <h2 className="font-serif text-2xl md:text-4xl font-bold text-center mb-12 text-foreground/90">
+            Everyone's a Strategist. Everyone's a Maker.
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8">
@@ -140,7 +139,7 @@ export default function JobsPage() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-transparent opacity-50 group-hover:opacity-100 transition-opacity rounded-t-lg" />
               <div className="flex items-center gap-3 mb-4">
                 <Sparkles className="w-5 h-5 text-orange-500" />
-                <h3 className="text-lg font-bold text-foreground">Creative Strategist</h3>
+                <h3 className="text-lg font-bold text-foreground">Creative</h3>
               </div>
               <p className="text-foreground/70 mb-4 text-sm">You own the visual craft. You design, concept, and build the output.</p>
               <ul className="space-y-2 text-sm text-foreground/50">
@@ -157,7 +156,7 @@ export default function JobsPage() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-transparent opacity-50 group-hover:opacity-100 transition-opacity rounded-t-lg" />
               <div className="flex items-center gap-3 mb-4">
                 <Layers className="w-5 h-5 text-orange-500" />
-                <h3 className="text-lg font-bold text-foreground">Connections Strategist</h3>
+                <h3 className="text-lg font-bold text-foreground">Connections</h3>
               </div>
               <p className="text-foreground/70 mb-4 text-sm">You own the operation. You manage the client, the media, and the metrics.</p>
               <ul className="space-y-2 text-sm text-foreground/50">
@@ -190,7 +189,7 @@ export default function JobsPage() {
             <h2 className="text-xl md:text-2xl font-bold uppercase tracking-wide text-foreground mb-8 text-center">Foundational Mandates</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {commonSkills.map((skill) => (
-                <span key={skill} className="px-4 py-3 rounded-full border border-foreground/10 bg-foreground/5 text-sm font-medium hover:bg-foreground/10 hover:border-foreground/20 transition-colors cursor-default text-center">
+                <span key={skill} className="px-4 py-3 rounded-full border border-foreground/10 bg-foreground/5 text-sm font-medium hover:bg-orange-500/10 hover:border-orange-500/50 hover:text-orange-500 hover:shadow-[0_0_20px_rgba(249,115,22,0.3)] transition-all duration-300 cursor-default text-center">
                   {skill}
                 </span>
               ))}
