@@ -14,10 +14,10 @@ const CHANNELS = [
 
 const DEBUG = false;
 
-const SCREEN_TOP = 32;
-const SCREEN_LEFT = 33.5;
-const SCREEN_WIDTH = 33;
-const SCREEN_HEIGHT = 40;
+const SCREEN_TOP = 34;
+const SCREEN_LEFT = 36;
+const SCREEN_WIDTH = 28;
+const SCREEN_HEIGHT = 33;
 const TV_ASPECT_RATIO = 1.35;
 
 interface TVHeroProps {
@@ -79,7 +79,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
             width: `${SCREEN_WIDTH}%`,
             height: `${SCREEN_HEIGHT}%`,
             borderRadius: '5%',
-            backgroundColor: '#0a0a0a',
+            backgroundColor: 'transparent',
+            boxShadow: 'inset 0 0 40px rgba(0,0,0,0.9)',
             overflow: 'hidden',
             border: DEBUG ? '2px solid red' : 'none',
           }}
@@ -136,7 +137,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
         .screen-bg {
           position: absolute;
           inset: 0;
-          background-color: rgba(5, 10, 8, 0.95);
+          background-color: transparent;
           z-index: 1;
         }
 
