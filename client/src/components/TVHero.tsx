@@ -393,7 +393,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
           maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
           WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
           opacity: imageLoaded ? 1 : 0,
-          transition: 'opacity 0.5s ease-in',
+          transform: imageLoaded ? 'scale(1)' : 'scale(0.4)',
+          transition: 'opacity 1.2s ease-out, transform 1.8s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
         <div
