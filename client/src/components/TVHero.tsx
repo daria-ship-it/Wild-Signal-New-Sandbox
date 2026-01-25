@@ -59,8 +59,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
       <div 
         className="tv-unit"
         style={{
-          width: '100%',
-          maxWidth: '700px',
+          width: '100vw',
+          maxWidth: '1400px',
           aspectRatio: TV_ASPECT_RATIO,
           backgroundImage: `url(${tvImage})`,
           backgroundSize: 'contain',
@@ -68,6 +68,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
           backgroundPosition: 'center',
           position: 'relative',
           margin: '0 auto',
+          maskImage: 'radial-gradient(circle at center, black 40%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(circle at center, black 40%, transparent 100%)',
         }}
       >
         <div
@@ -130,8 +132,10 @@ export function TVHero({ onEnter }: TVHeroProps) {
           align-items: center;
           justify-content: center;
           min-height: 100vh;
-          background: #0a0908;
+          background: #020202;
           padding: 2rem;
+          padding-bottom: 5vh;
+          overflow: hidden;
         }
 
         .screen-bg {
@@ -156,7 +160,11 @@ export function TVHero({ onEnter }: TVHeroProps) {
         .vignette {
           position: absolute;
           inset: 0;
-          box-shadow: inset 0 0 60px rgba(0,0,0,0.8);
+          background: radial-gradient(
+            circle, 
+            rgba(0,0,0,0) 40%, 
+            rgba(0,0,0,0.9) 95%
+          );
           pointer-events: none;
           z-index: 11;
         }
