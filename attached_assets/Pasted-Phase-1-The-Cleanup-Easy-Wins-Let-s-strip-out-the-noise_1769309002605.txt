@@ -1,0 +1,65 @@
+Phase 1: The Cleanup (Easy Wins)
+Let's strip out the noise so we can focus.
+
+1. Kill the Zoom You mentioned setting ZOOM_START and ZOOM_END to 1. This prevents the dizzying movement.
+
+Action: Find these constants at the top of your file and lock them.
+
+TypeScript
+
+// inside TVHero.tsx
+const ZOOM_START = 1;
+const ZOOM_END = 1;
+2. Remove the Teal Dot That dot is likely a div intended to be a "power light" or a "particle."
+
+Action: Look in your JSX (the HTML part of the React file) for a div that might look like <div className="particle" ... /> or <div style={{ position: 'absolute', background: 'teal'... }} />. Delete it.
+
+Phase 2: The "CRT Atmosphere" (The Visuals)
+We need to turn your clean web text into "broadcast signal." We will do this using a ScreenContainer that holds the styling, and ScreenText that handles the glow.
+
+Copy and paste these Styled Components (or CSS classes) into your file. I have tuned these specifically for that "Matrix/Retro" look.
+
+CSS
+
+/* THE TV SCREEN CONTAINER 
+   This handles the "Glass" feel, the Vignette (dark corners), 
+   and the Scanlines. 
+*/
+.crt-screen {
+  /* Positioning will be handled in Phase 3 */
+  background-color: transparent;
+  overflow: hidden; 
+  
+  /* VIGNETTE: Darkens the corners to look like curved glass */
+  box-shadow: inset 0 0 80px rgba(0,0,0,0.7);
+  
+  /* SCANLINES: A repeating pattern overlay */
+  /* This uses a pseudo-element trick usually, but we can do it with background gradients */
+  background: 
+    /* The scanline lines */
+    linear-gradient(
+      rgba(18, 16, 16, 0) 50%, 
+      rgba(0, 0, 0, 0.25) 50%
+    ),
+    /* A subtle flicker noise (optional, requires a noise image, skipping for now) */
+    linear-gradient(90deg, rgba(255,0,0,0.06), rgba(0,255,0,0.02), rgba(0,0,255,0.06));
+    
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none; /* Let clicks pass through if needed */
+}
+
+/* THE TEXT ITSELF 
+   This handles the "Phosphor Glow"
+*/
+.crt-text {
+  font-family: 'Courier New', Courier, monospace; /* Or your retro font */
+  color: #a5ffa5; /* A pale green, not pure green */
+  
+  /* THE GLOW: Multiple shadows create the bloom effect */
+  text-shadow: 
+    0 0 2px #5cdb5c, 
+    0 0 8px #5cdb5c, 
+    0 0 20px #00ff41; 
+    
+  opacity: 0.9;
+}

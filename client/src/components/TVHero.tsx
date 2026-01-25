@@ -12,13 +12,12 @@ const CHANNELS = [
   "Truth over tradition.",
 ];
 
-const DEBUG = true;
+const DEBUG = false;
 
 const SCREEN_TOP = 20;
 const SCREEN_LEFT = 27;
 const SCREEN_WIDTH = 25;
 const SCREEN_HEIGHT = 43;
-
 const TV_ASPECT_RATIO = 1.35;
 
 interface TVHeroProps {
@@ -56,18 +55,9 @@ export function TVHero({ onEnter }: TVHeroProps) {
   }, [tuneChannel, onEnter]);
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: '100vh',
-        background: '#0a0908',
-        padding: '2rem',
-      }}
-    >
-      <div
+    <div className="tv-hero-container">
+      <div 
+        className="tv-unit"
         style={{
           width: '100%',
           maxWidth: '700px',
@@ -81,144 +71,40 @@ export function TVHero({ onEnter }: TVHeroProps) {
         }}
       >
         <div
+          className="crt-screen"
           style={{
             position: 'absolute',
             top: `${SCREEN_TOP}%`,
             left: `${SCREEN_LEFT}%`,
             width: `${SCREEN_WIDTH}%`,
             height: `${SCREEN_HEIGHT}%`,
-            borderRadius: '4px',
+            borderRadius: '3px',
             overflow: 'hidden',
             border: DEBUG ? '2px solid red' : 'none',
           }}
         >
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              backgroundColor: 'rgba(0, 10, 15, 0.92)',
-              zIndex: 1,
-            }}
-          />
+          <div className="screen-bg" />
+          <div className="scanlines" />
+          <div className="vignette" />
+          
+          {showStatic && <div className="static-noise" />}
 
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: `repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 2px,
-                rgba(0, 0, 0, 0.4) 2px,
-                rgba(0, 0, 0, 0.4) 4px
-              )`,
-              pointerEvents: 'none',
-              zIndex: 10,
-            }}
-          />
-
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: `radial-gradient(
-                ellipse at center,
-                transparent 25%,
-                rgba(0, 0, 0, 0.5) 65%,
-                rgba(0, 0, 0, 0.9) 100%
-              )`,
-              pointerEvents: 'none',
-              zIndex: 11,
-            }}
-          />
-
-          {showStatic && (
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                backgroundColor: '#222',
-                opacity: 0.85,
-                zIndex: 20,
-              }}
-            />
-          )}
-
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '10%',
-              zIndex: 5,
-              animation: isGlitching ? 'tvGlitch 0.3s ease-in-out' : 'none',
-            }}
-          >
-            <p
-              style={{
-                fontFamily: "'VT323', 'Courier New', monospace",
-                fontSize: 'clamp(0.85rem, 2vw, 1.5rem)',
-                fontWeight: 400,
-                color: '#b8f4b8',
-                textAlign: 'center',
-                lineHeight: 1.5,
-                margin: 0,
-                textShadow: `
-                  0 0 4px #b8f4b8,
-                  0 0 8px #b8f4b8,
-                  0 0 15px #4ade80,
-                  0 0 30px #22c55e,
-                  0 0 45px rgba(34, 197, 94, 0.4)
-                `,
-              }}
-            >
-              {CHANNELS[currentChannel]}
-            </p>
+          <div className={`text-wrapper ${isGlitching ? 'glitch' : ''}`}>
+            <p className="crt-text">{CHANNELS[currentChannel]}</p>
           </div>
 
-          <div
-            style={{
-              position: 'absolute',
-              top: '6%',
-              right: '6%',
-              fontFamily: "'VT323', monospace",
-              fontSize: 'clamp(0.6rem, 1vw, 0.85rem)',
-              color: '#b8f4b8',
-              textShadow: '0 0 4px #b8f4b8, 0 0 8px #4ade80',
-              zIndex: 15,
-              opacity: 0.8,
-            }}
-          >
+          <div className="channel-badge">
             CH {String(currentChannel + 1).padStart(2, '0')}
           </div>
         </div>
       </div>
 
-      <p style={{
-        marginTop: '1.5rem',
-        fontFamily: "'Space Mono', monospace",
-        fontSize: '0.9rem',
-        color: '#e8e0d5',
-        letterSpacing: '0.15em',
-      }}>
-        CH {String(currentChannel + 1).padStart(2, '0')}
-      </p>
+      <p className="channel-display">CH {String(currentChannel + 1).padStart(2, '0')}</p>
 
-      <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
+      <div className="controls">
         <button
           onClick={() => tuneChannel('down')}
-          style={{
-            fontFamily: "'Space Mono', monospace",
-            fontSize: '0.85rem',
-            letterSpacing: '0.1em',
-            padding: '0.75rem 1.5rem',
-            border: '1px solid #e8e0d5',
-            background: 'transparent',
-            color: '#e8e0d5',
-            cursor: 'pointer',
-          }}
+          className="tune-btn"
           data-testid="button-tune"
         >
           ◀ TUNE ▶
@@ -226,33 +112,156 @@ export function TVHero({ onEnter }: TVHeroProps) {
         
         <button
           onClick={onEnter}
-          style={{
-            fontFamily: "'Space Mono', monospace",
-            fontSize: '0.85rem',
-            letterSpacing: '0.1em',
-            padding: '0.75rem 1.5rem',
-            border: '1px solid #4ECDC4',
-            background: '#4ECDC4',
-            color: '#0a0908',
-            cursor: 'pointer',
-          }}
+          className="enter-btn"
           data-testid="button-enter-signal"
         >
           ENTER THE SIGNAL →
         </button>
       </div>
 
-      <p style={{
-        marginTop: '1.5rem',
-        fontFamily: "'Space Mono', monospace",
-        fontSize: '0.75rem',
-        color: '#444',
-        letterSpacing: '0.1em',
-      }}>
-        ↑ ↓ to tune
-      </p>
+      <p className="hint">↑ ↓ to tune</p>
 
       <style>{`
+        .tv-hero-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          min-height: 100vh;
+          background: #0a0908;
+          padding: 2rem;
+        }
+
+        .screen-bg {
+          position: absolute;
+          inset: 0;
+          background-color: rgba(5, 10, 8, 0.95);
+          z-index: 1;
+        }
+
+        .scanlines {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            rgba(18, 16, 16, 0) 50%, 
+            rgba(0, 0, 0, 0.25) 50%
+          );
+          background-size: 100% 3px;
+          pointer-events: none;
+          z-index: 10;
+        }
+
+        .vignette {
+          position: absolute;
+          inset: 0;
+          box-shadow: inset 0 0 60px rgba(0,0,0,0.8);
+          pointer-events: none;
+          z-index: 11;
+        }
+
+        .static-noise {
+          position: absolute;
+          inset: 0;
+          background: #1a1a1a;
+          opacity: 0.85;
+          z-index: 20;
+        }
+
+        .text-wrapper {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 12%;
+          z-index: 5;
+        }
+
+        .text-wrapper.glitch {
+          animation: tvGlitch 0.3s ease-in-out;
+        }
+
+        .crt-text {
+          font-family: 'VT323', 'Courier New', monospace;
+          font-size: clamp(0.75rem, 1.8vw, 1.3rem);
+          font-weight: 400;
+          color: #a5ffa5;
+          text-align: center;
+          line-height: 1.5;
+          margin: 0;
+          opacity: 0.95;
+          text-shadow: 
+            0 0 2px #5cdb5c, 
+            0 0 8px #5cdb5c, 
+            0 0 20px #00ff41;
+        }
+
+        .channel-badge {
+          position: absolute;
+          top: 8%;
+          right: 8%;
+          font-family: 'VT323', monospace;
+          font-size: clamp(0.5rem, 0.9vw, 0.75rem);
+          color: #a5ffa5;
+          text-shadow: 0 0 4px #5cdb5c;
+          z-index: 15;
+          opacity: 0.75;
+        }
+
+        .channel-display {
+          margin-top: 1.5rem;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.9rem;
+          color: #e8e0d5;
+          letter-spacing: 0.15em;
+        }
+
+        .controls {
+          display: flex;
+          gap: 1rem;
+          margin-top: 1rem;
+        }
+
+        .tune-btn {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.85rem;
+          letter-spacing: 0.1em;
+          padding: 0.75rem 1.5rem;
+          border: 1px solid #e8e0d5;
+          background: transparent;
+          color: #e8e0d5;
+          cursor: pointer;
+          transition: background 0.2s;
+        }
+
+        .tune-btn:hover {
+          background: rgba(232, 224, 213, 0.1);
+        }
+
+        .enter-btn {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.85rem;
+          letter-spacing: 0.1em;
+          padding: 0.75rem 1.5rem;
+          border: 1px solid #4ECDC4;
+          background: #4ECDC4;
+          color: #0a0908;
+          cursor: pointer;
+          transition: opacity 0.2s;
+        }
+
+        .enter-btn:hover {
+          opacity: 0.9;
+        }
+
+        .hint {
+          margin-top: 1.5rem;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.75rem;
+          color: #555;
+          letter-spacing: 0.1em;
+        }
+
         @keyframes tvGlitch {
           0%, 100% { transform: translate(0); }
           20% { transform: translate(-2px, 2px); }
