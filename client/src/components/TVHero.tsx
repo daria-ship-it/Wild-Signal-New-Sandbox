@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import tvImage from '../assets/tv-hero-flat.jpg';
 
-const EDITOR_MODE = true; // Set to FALSE when done!
+const EDITOR_MODE = false; // Set to TRUE to re-enable position editor
 
 const CHANNELS = [
   "Our industry doesn't need another rebrand.",
@@ -16,6 +16,10 @@ const CHANNELS = [
 
 const TV_ASPECT_RATIO = 1.35;
 
+// Locked-in position values
+const SCREEN_POS = { top: 41.7, left: 35.8, width: 23.7, height: 25.8 };
+const SCREEN_TRANSFORM = { x: 4, y: 1.5, p: 570 };
+
 interface TVHeroProps {
   onEnter?: () => void;
 }
@@ -29,10 +33,10 @@ export function TVHero({ onEnter }: TVHeroProps) {
 
   // Editor state - Position
   const containerRef = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ top: 36, left: 37, width: 26, height: 28 });
+  const [pos, setPos] = useState(SCREEN_POS);
   
   // Editor state - Keystone/Perspective
-  const [rot, setRot] = useState({ x: 0, y: 0, p: 800 });
+  const [rot, setRot] = useState(SCREEN_TRANSFORM);
 
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
