@@ -371,7 +371,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
   return (
     <div className="tv-hero-container">
       <div 
-        className="tv-unit"
+        className="tv-unit antenna-sway"
         style={{
           width: '100vw',
           maxWidth: 'none',
@@ -646,6 +646,27 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           cursor: inherit !important;
         }
 
+        /* Bunny ears antenna sway - subtle wobble from the base */
+        .antenna-sway {
+          animation: antennaSway 8s ease-in-out infinite;
+          transform-origin: center 85%;
+        }
+        
+        @keyframes antennaSway {
+          0%, 100% {
+            transform: rotate(0deg);
+          }
+          25% {
+            transform: rotate(0.3deg);
+          }
+          50% {
+            transform: rotate(0deg);
+          }
+          75% {
+            transform: rotate(-0.3deg);
+          }
+        }
+
         .tv-hero-container::before {
           content: '';
           position: absolute;
@@ -734,20 +755,20 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           width: 48px;
           height: 48px;
           object-fit: contain;
-          animation: moonPulse 4s ease-in-out infinite;
-          filter: drop-shadow(0 0 12px rgba(78, 205, 196, 0.4));
+          animation: moonGlow 3s ease-in-out infinite;
+          filter: drop-shadow(0 0 15px rgba(232, 132, 107, 0.6));
         }
         
-        @keyframes moonPulse {
+        @keyframes moonGlow {
           0%, 100% {
-            opacity: 0.7;
-            filter: drop-shadow(0 0 12px rgba(78, 205, 196, 0.3)) drop-shadow(0 0 24px rgba(78, 205, 196, 0.15));
+            opacity: 0.8;
+            filter: drop-shadow(0 0 12px rgba(232, 132, 107, 0.5)) drop-shadow(0 0 25px rgba(232, 132, 107, 0.25));
             transform: scale(1);
           }
           50% {
-            opacity: 0.9;
-            filter: drop-shadow(0 0 20px rgba(78, 205, 196, 0.5)) drop-shadow(0 0 40px rgba(78, 205, 196, 0.25));
-            transform: scale(1.02);
+            opacity: 1;
+            filter: drop-shadow(0 0 25px rgba(232, 132, 107, 0.8)) drop-shadow(0 0 50px rgba(232, 132, 107, 0.4));
+            transform: scale(1.05);
           }
         }
         
