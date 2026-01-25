@@ -438,7 +438,7 @@ function Hero() {
           
           <h1 className="font-serif" data-testid="hero-headline">
             <motion.span 
-              className="block text-6xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95]"
+              className="block text-[2.75rem] md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.9]"
               initial={{ opacity: 0, y: 80, skewY: 2 }}
               animate={{ opacity: 1, y: 0, skewY: 0 }}
               transition={{ duration: 1.2, ease: [0.25, 0.4, 0.25, 1] }}
@@ -446,7 +446,7 @@ function Hero() {
               Our industry doesn't need
             </motion.span>
             <motion.span 
-              className="block text-6xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95]"
+              className="block text-[2.75rem] md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.9]"
               initial={{ opacity: 0, y: 80, skewY: 2 }}
               animate={{ opacity: 1, y: 0, skewY: 0 }}
               transition={{ duration: 1.2, delay: 0.15, ease: [0.25, 0.4, 0.25, 1] }}
@@ -454,7 +454,7 @@ function Hero() {
               another rebrand.
             </motion.span>
             <motion.span 
-              className="block text-6xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95] animated-gradient-text mt-4"
+              className="block text-[2.75rem] md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.9] animated-gradient-text mt-4"
               initial={{ opacity: 0, y: 80, skewY: 2 }}
               animate={{ opacity: 1, y: 0, skewY: 0 }}
               transition={{ duration: 1.2, delay: 0.35, ease: [0.25, 0.4, 0.25, 1] }}
@@ -465,7 +465,7 @@ function Hero() {
           
           <motion.a
             href="#method"
-            className="inline-block mt-12 text-sm text-primary font-medium tracking-wide hover:opacity-70 transition-opacity"
+            className="inline-block mt-8 text-xs text-primary font-medium tracking-wide hover:opacity-70 transition-opacity"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5, duration: 0.8 }}
@@ -496,13 +496,13 @@ function Hero() {
       </div>
 
       {/* Mobile Consolidated Section A - Hidden on desktop */}
-      <div className="md:hidden flex items-center py-20 px-6">
+      <div className="md:hidden flex items-center py-16 px-6">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="text-3xl font-light leading-[1.4] text-muted-foreground mb-12">
+            <p className="text-xl font-light leading-[1.5] text-muted-foreground mb-8">
               While much of the industry gave in to <span className="text-secondary italic">vanity metrics</span>, <span className="text-secondary italic">lazy briefs</span>, and <span className="text-secondary italic">outdated business models</span>, something else was happening.
             </p>
-            <p className="text-3xl font-light leading-[1.4] text-foreground">
+            <p className="text-xl font-light leading-[1.5] text-foreground">
               <span className="text-primary font-medium">The gap is widening.</span> Brands that see it are building authority. Brands that don't are <span className="text-muted-foreground/50 line-through">disappearing</span>.
             </p>
           </ManifestoBlock>
