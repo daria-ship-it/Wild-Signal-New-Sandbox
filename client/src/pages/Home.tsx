@@ -674,7 +674,7 @@ function MobileAccordionSections() {
           </div>
         </RetroAccordion>
 
-        <RetroAccordion sectionNumber="04" title="Signal OS">
+        <RetroAccordion sectionNumber="03" title="Signal OS">
           <div className="space-y-6 text-base font-light leading-[1.6] text-foreground/90">
             <h3 className="font-serif text-2xl leading-tight mb-4">
               Modern comms.<br />
@@ -862,7 +862,7 @@ function Wayfinder() {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.8 }}
       >
-        <SectionNumber number="03 / Wayfinder" />
+        <SectionNumber number="04 / Wayfinder" />
         
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 mb-16">
           <div>
@@ -935,7 +935,7 @@ function SignalOS() {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.8 }}
       >
-        <SectionNumber number="04 / Signal OS" />
+        <SectionNumber number="03 / Signal OS" />
         
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 mb-16">
           <div>
