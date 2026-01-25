@@ -164,9 +164,15 @@ export function TVHero({ onEnter }: TVHeroProps) {
         .static-noise {
           position: absolute;
           inset: 0;
-          background: #1a1a1a;
-          opacity: 0.85;
+          background-image: repeating-radial-gradient(circle, rgba(255,255,255,0.2) 0, transparent 2px);
+          background-size: 4px 4px;
+          animation: noise 0.1s infinite;
           z-index: 20;
+        }
+
+        @keyframes noise {
+          0% { background-position: 0 0; }
+          100% { background-position: 4px 4px; }
         }
 
         .text-wrapper {
@@ -184,18 +190,19 @@ export function TVHero({ onEnter }: TVHeroProps) {
         }
 
         .crt-text {
-          font-family: 'VT323', 'Courier New', monospace;
-          font-size: clamp(0.75rem, 1.8vw, 1.3rem);
-          font-weight: 400;
-          color: #a5ffa5;
-          text-align: center;
+          font-family: 'Courier New', Courier, monospace;
+          font-weight: bold;
+          font-size: clamp(10px, 1.8vw, 20px);
           line-height: 1.5;
+          text-align: center;
           margin: 0;
-          opacity: 0.95;
+          color: #e0ffe0;
           text-shadow: 
             0 0 2px #5cdb5c, 
-            0 0 8px #5cdb5c, 
+            0 0 10px #5cdb5c, 
             0 0 20px #00ff41;
+          filter: blur(0.6px) contrast(1.2);
+          mix-blend-mode: screen;
         }
 
         .channel-badge {
