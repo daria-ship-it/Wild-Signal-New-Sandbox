@@ -706,35 +706,31 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           animation: antennaSway 8s ease-in-out infinite;
         }
         
-        /* Antenna shimmer - metallic glint traveling up the rabbit ears */
+        /* Antenna glow - subtle ambient light that breathes */
         .antenna-shimmer {
           position: absolute;
-          top: 5%;
+          top: 0;
           left: 50%;
           transform: translateX(-50%);
-          width: 35%;
-          height: 25%;
+          width: 50%;
+          height: 30%;
           pointer-events: none;
           z-index: 5;
           background: radial-gradient(
-            ellipse 60% 80% at 50% 50%,
-            rgba(255, 255, 255, 0.12) 0%,
-            rgba(255, 255, 255, 0.06) 30%,
-            transparent 70%
+            ellipse 40% 60% at 50% 70%,
+            rgba(255, 255, 255, 0.06) 0%,
+            transparent 60%
           );
-          animation: antennaGlint 6s ease-in-out infinite;
-          opacity: 0;
-          filter: blur(8px);
+          animation: antennaBreathe 8s ease-in-out infinite;
+          filter: blur(20px);
         }
         
-        @keyframes antennaGlint {
+        @keyframes antennaBreathe {
           0%, 100% {
-            opacity: 0;
-            transform: translateX(-50%) translateY(0);
+            opacity: 0.3;
           }
-          45%, 55% {
-            opacity: 0.7;
-            transform: translateX(-50%) translateY(-5%);
+          50% {
+            opacity: 0.8;
           }
         }
 
