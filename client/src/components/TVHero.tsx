@@ -37,7 +37,7 @@ const CHANNELS = [
   },
   { 
     text: "Call it GEO, AEO, SEO.\nWho cares.",
-    accents: [{ word: "cares", style: "italic" }],
+    accents: [{ word: "Who cares.", style: "attitude" }],
     transition: { type: 'choppy', staticDuration: 300, textEntrance: 'shake' }
   },
   { 
