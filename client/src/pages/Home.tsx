@@ -480,7 +480,7 @@ function Hero() {
         </motion.div>
         
         <motion.div 
-          className="absolute bottom-8 right-6 md:right-12"
+          className="hidden md:block absolute bottom-8 right-12"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2, duration: 1 }}
