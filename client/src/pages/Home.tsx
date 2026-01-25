@@ -821,10 +821,6 @@ function Wayfinder() {
           ))}
         </div>
         
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <p className="text-primary font-medium text-xl">Available now.</p>
-          <CTAButton href="#contact">Get a Wayfinder Report</CTAButton>
-        </div>
       </motion.div>
     </section>
   );
