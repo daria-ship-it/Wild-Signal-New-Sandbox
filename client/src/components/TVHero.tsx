@@ -871,6 +871,14 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
 
         /* ========== ACCENT STYLES ========== */
         
+        /* Base accent style - inherit gradient from parent */
+        .crt-text span[class^="accent-"] {
+          background: inherit;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        
         /* PULSE - "correction" - throbs with urgency */
         .accent-pulse {
           animation: accentPulse 1.2s ease-in-out infinite;
@@ -903,8 +911,6 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         /* GLOW - "signal" - the brand, warm and inviting */
         .accent-glow {
           animation: accentGlow 2s ease-in-out infinite;
-          color: #4ECDC4;
-          -webkit-text-fill-color: #4ECDC4;
           display: inline;
         }
         @keyframes accentGlow {
@@ -1001,8 +1007,6 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         /* HERO - "Truth" - the star, commanding presence */
         .accent-hero {
           animation: accentHero 3s ease-in-out infinite;
-          color: #4ECDC4;
-          -webkit-text-fill-color: #4ECDC4;
           font-weight: 700;
           display: inline;
         }
