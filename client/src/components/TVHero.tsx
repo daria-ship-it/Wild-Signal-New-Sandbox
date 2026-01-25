@@ -28,10 +28,14 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const [currentChannel, setCurrentChannel] = useState(0);
   const [isGlitching, setIsGlitching] = useState(false);
   const [showStatic, setShowStatic] = useState(false);
+  const [isRolling, setIsRolling] = useState(false);
+  const [showFlash, setShowFlash] = useState(false);
 
   const tuneChannel = useCallback((direction: 'up' | 'down') => {
     setShowStatic(true);
     setIsGlitching(true);
+    setIsRolling(true);
+    setShowFlash(true);
     
     setTimeout(() => {
       setCurrentChannel((prev) => {
@@ -39,9 +43,13 @@ export function TVHero({ onEnter }: TVHeroProps) {
         return prev > 0 ? prev - 1 : CHANNELS.length - 1;
       });
       setShowStatic(false);
+      setIsRolling(false);
     }, 150);
 
-    setTimeout(() => setIsGlitching(false), 300);
+    setTimeout(() => {
+      setIsGlitching(false);
+      setShowFlash(false);
+    }, 300);
   }, []);
 
   useEffect(() => {
@@ -92,8 +100,9 @@ export function TVHero({ onEnter }: TVHeroProps) {
           <div className="vignette" />
           
           {showStatic && <div className="static-noise" />}
+          {showFlash && <div className="white-flash" />}
 
-          <div className={`text-wrapper ${isGlitching ? 'glitch' : ''}`}>
+          <div className={`text-wrapper ${isGlitching ? 'glitch' : ''} ${isRolling ? 'rolling' : ''}`}>
             <p className="crt-text">{CHANNELS[currentChannel]}</p>
           </div>
 
@@ -287,10 +296,34 @@ export function TVHero({ onEnter }: TVHeroProps) {
           80% { transform: translate(2px, -2px); }
         }
 
+        @keyframes verticalRoll {
+          0% { transform: translateY(0); }
+          100% { transform: translateY(-100%); }
+        }
+
+        @keyframes whiteNoiseFlash {
+          0% { opacity: 0; }
+          10% { opacity: 1; }
+          50% { opacity: 0.8; }
+          100% { opacity: 0; }
+        }
+
         @keyframes textGlow {
           0% { text-shadow: 0 0 4px #3f3, 0 0 15px #3f3; opacity: 1; }
           50% { text-shadow: 0 0 2px #2d2, 0 0 8px #2d2; opacity: 0.85; }
           100% { text-shadow: 0 0 4px #3f3, 0 0 15px #3f3; opacity: 1; }
+        }
+
+        .text-wrapper.rolling {
+          animation: verticalRoll 0.15s ease-in;
+        }
+
+        .white-flash {
+          position: absolute;
+          inset: 0;
+          background: white;
+          animation: whiteNoiseFlash 0.2s ease-out forwards;
+          z-index: 25;
         }
 
         .crt-text {
