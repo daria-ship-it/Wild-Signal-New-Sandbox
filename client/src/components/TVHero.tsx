@@ -122,11 +122,16 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const [textEntrance, setTextEntrance] = useState<string>('fade');
   const [isEntering, setIsEntering] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [zoomComplete, setZoomComplete] = useState(false);
 
   // Preload TV image
   useEffect(() => {
     const img = new Image();
-    img.onload = () => setImageLoaded(true);
+    img.onload = () => {
+      setImageLoaded(true);
+      // After zoom animation (2s), enable the antenna sway
+      setTimeout(() => setZoomComplete(true), 2100);
+    };
     img.src = tvImage;
   }, []);
 
@@ -379,34 +384,22 @@ export function TVHero({ onEnter }: TVHeroProps) {
   return (
     <div className="tv-hero-container">
       <div 
+        className={`tv-unit ${imageLoaded ? 'zoom-in' : ''} ${zoomComplete ? 'sway-enabled' : ''}`}
         style={{
-          perspective: '1200px',
-          perspectiveOrigin: '50% 50%',
-          width: '100%',
-          display: 'flex',
-          justifyContent: 'center',
+          width: '100vw',
+          maxWidth: 'none',
+          aspectRatio: TV_ASPECT_RATIO,
+          backgroundImage: `url(${tvImage})`,
+          backgroundSize: 'contain',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'center',
+          position: 'relative',
+          marginTop: '-18vh',
+          maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
+          opacity: imageLoaded ? 1 : 0,
         }}
       >
-        <div 
-          className="tv-unit antenna-sway"
-          style={{
-            width: '100vw',
-            maxWidth: 'none',
-            aspectRatio: TV_ASPECT_RATIO,
-            backgroundImage: `url(${tvImage})`,
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            position: 'relative',
-            marginTop: '-18vh',
-            maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
-            opacity: imageLoaded ? 1 : 0,
-            transform: imageLoaded ? 'translateZ(0px) scale(1)' : 'translateZ(-800px) scale(0.6)',
-            transition: 'opacity 1s ease-out, transform 2.2s cubic-bezier(0.16, 1, 0.3, 1)',
-            transformStyle: 'preserve-3d',
-          }}
-        >
         <div
           ref={containerRef}
           className="crt-screen"
@@ -472,7 +465,6 @@ export function TVHero({ onEnter }: TVHeroProps) {
           data-testid="knob-hotspot"
         />
 
-      </div>
       </div>
 
       {/* Logo - upper right, pulsing moon presence */}
@@ -687,6 +679,27 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           75% {
             transform: rotate(-0.3deg);
           }
+        }
+
+        /* Dolly zoom on load - starts small and far, zooms to full size */
+        @keyframes dollyZoomIn {
+          0% {
+            transform: scale(0.4);
+            opacity: 0;
+          }
+          100% {
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+
+        .tv-unit.zoom-in {
+          animation: dollyZoomIn 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        /* After zoom completes, enable the subtle antenna sway */
+        .tv-unit.zoom-in.sway-enabled {
+          animation: antennaSway 8s ease-in-out infinite;
         }
 
         .tv-hero-container::before {
