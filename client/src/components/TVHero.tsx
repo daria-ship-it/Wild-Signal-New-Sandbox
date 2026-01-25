@@ -32,25 +32,30 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const [showFlash, setShowFlash] = useState(false);
 
   const tuneChannel = useCallback((direction: 'up' | 'down') => {
+    if (isGlitching) return; // Prevent spam
+    
+    // 1. Start Chaos
     setShowStatic(true);
     setIsGlitching(true);
     setIsRolling(true);
     setShowFlash(true);
     
+    // 2. Change Channel mid-chaos (after 200ms)
     setTimeout(() => {
       setCurrentChannel((prev) => {
         if (direction === 'up') return prev < CHANNELS.length - 1 ? prev + 1 : 0;
         return prev > 0 ? prev - 1 : CHANNELS.length - 1;
       });
+    }, 200);
+
+    // 3. Lock Signal (after 600ms total)
+    setTimeout(() => {
       setShowStatic(false);
       setIsRolling(false);
-    }, 150);
-
-    setTimeout(() => {
       setIsGlitching(false);
       setShowFlash(false);
-    }, 300);
-  }, []);
+    }, 600);
+  }, [isGlitching]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
