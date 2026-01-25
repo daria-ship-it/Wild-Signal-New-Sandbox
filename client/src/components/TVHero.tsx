@@ -372,11 +372,11 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           position: absolute;
           z-index: 100;
           cursor: pointer;
-          /* Position aligned with screen, extended 16px up & down */
-          top: 39.7%;
-          left: 61%;
-          width: 8%;
-          height: 30%;
+          /* Position aligned with screen, moved up 20% and cinched 20% */
+          top: 31.8%;
+          left: 62%;
+          width: 6.4%;
+          height: 24%;
         }
 
         .knob-hotspot:active {
