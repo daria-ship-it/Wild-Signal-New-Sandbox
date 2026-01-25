@@ -39,7 +39,7 @@ const CHANNELS = [
     accents: [{ word: "cheat code", style: "glitch" }]
   },
   { 
-    text: "The inciting incident for what comes next.",
+    text: "An inciting incident for what comes next.",
     accents: [{ word: "inciting incident", style: "surge" }]
   },
   { 
