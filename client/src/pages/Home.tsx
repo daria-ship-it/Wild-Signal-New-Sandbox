@@ -438,7 +438,7 @@ function Hero() {
           
           <h1 className="font-serif" data-testid="hero-headline">
             <motion.span 
-              className="block text-4xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95]"
+              className="block text-6xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95]"
               initial={{ opacity: 0, y: 80, skewY: 2 }}
               animate={{ opacity: 1, y: 0, skewY: 0 }}
               transition={{ duration: 1.2, ease: [0.25, 0.4, 0.25, 1] }}
@@ -446,7 +446,7 @@ function Hero() {
               Our industry doesn't need
             </motion.span>
             <motion.span 
-              className="block text-4xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95]"
+              className="block text-6xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95]"
               initial={{ opacity: 0, y: 80, skewY: 2 }}
               animate={{ opacity: 1, y: 0, skewY: 0 }}
               transition={{ duration: 1.2, delay: 0.15, ease: [0.25, 0.4, 0.25, 1] }}
@@ -454,7 +454,7 @@ function Hero() {
               another rebrand.
             </motion.span>
             <motion.span 
-              className="block text-4xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95] animated-gradient-text mt-4"
+              className="block text-6xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.95] animated-gradient-text mt-4"
               initial={{ opacity: 0, y: 80, skewY: 2 }}
               animate={{ opacity: 1, y: 0, skewY: 0 }}
               transition={{ duration: 1.2, delay: 0.35, ease: [0.25, 0.4, 0.25, 1] }}
@@ -500,10 +500,10 @@ function Hero() {
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="text-3xl font-light leading-[1.4] text-muted-foreground mb-12">
-              While much of the industry gave in to vanity metrics, lazy briefs, and outdated business models, something else was happening.
+              While much of the industry gave in to <span className="text-secondary italic">vanity metrics</span>, <span className="text-secondary italic">lazy briefs</span>, and <span className="text-secondary italic">outdated business models</span>, something else was happening.
             </p>
-            <p className="text-3xl font-light leading-[1.4] text-muted-foreground">
-              The gap is widening. Brands that see it are building authority. Brands that don't are disappearing.
+            <p className="text-3xl font-light leading-[1.4] text-foreground">
+              <span className="text-primary font-medium">The gap is widening.</span> Brands that see it are building authority. Brands that don't are <span className="text-muted-foreground/50 line-through">disappearing</span>.
             </p>
           </ManifestoBlock>
         </div>
@@ -514,7 +514,7 @@ function Hero() {
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl tracking-[-0.03em] leading-[1.1] mb-10">
-              A new <SignalText>signal</SignalText>,<br />
+              A new <span className="animated-gradient-text">signal</span>,<br />
               <span className="text-muted-foreground">hiding in plain sight.</span>
             </p>
           </ManifestoBlock>
@@ -608,10 +608,10 @@ function Hero() {
       </div>
 
       {/* The Punchline */}
-      <div id="truth" className="flex flex-col items-center justify-center py-24 md:py-32 md:min-h-[80vh] px-6 text-center">
+      <div id="truth" className="flex flex-col items-center justify-center py-32 md:py-32 md:min-h-[80vh] px-4 text-center">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="font-serif text-7xl md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.04em] leading-[0.9] animated-gradient-text">
+            <p className="font-serif text-[5rem] md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.05em] leading-[0.85] animated-gradient-text">
               Truth over<br />tradition.
             </p>
           </ManifestoBlock>
