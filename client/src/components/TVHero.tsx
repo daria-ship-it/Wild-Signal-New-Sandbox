@@ -12,12 +12,12 @@ const CHANNELS = [
   "Truth over tradition.",
 ];
 
-const DEBUG = false;
+const DEBUG = true;
 
-const SCREEN_TOP = 20;
-const SCREEN_LEFT = 27;
-const SCREEN_WIDTH = 25;
-const SCREEN_HEIGHT = 43;
+const SCREEN_TOP = 22;
+const SCREEN_LEFT = 28;
+const SCREEN_WIDTH = 24;
+const SCREEN_HEIGHT = 40;
 const TV_ASPECT_RATIO = 1.35;
 
 interface TVHeroProps {
@@ -81,6 +81,9 @@ export function TVHero({ onEnter }: TVHeroProps) {
             borderRadius: '3px',
             overflow: 'hidden',
             border: DEBUG ? '2px solid red' : 'none',
+            transformStyle: 'preserve-3d',
+            transform: 'perspective(800px) rotateY(12deg) rotateX(2deg)',
+            zIndex: 10,
           }}
         >
           <div className="screen-bg" />
