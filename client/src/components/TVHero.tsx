@@ -238,31 +238,12 @@ export function TVHero({ onEnter }: TVHeroProps) {
           data-testid="knob-hotspot"
         />
 
-        {/* Skip link for impatient visitors */}
-        <div className="skip-link" onClick={onEnter} data-testid="skip-link">
-          skip
-        </div>
       </div>
 
-      <div className="controls">
-        <button
-          onClick={() => tuneChannel('down')}
-          className="tune-btn"
-          data-testid="button-tune"
-        >
-          TUNE
-        </button>
-        
-        <button
-          onClick={onEnter}
-          className="enter-btn"
-          data-testid="button-enter-signal"
-        >
-          Enter the Signal
-        </button>
+      {/* Skip link - upper right */}
+      <div className="skip-link" onClick={onEnter} data-testid="skip-link">
+        skip the show
       </div>
-
-      <p className="hint">arrows to tune</p>
 
       {EDITOR_MODE && (
         <div className="editor-panel">
@@ -335,7 +316,6 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           min-height: 100vh;
           background: #000;
           padding: 2rem;
-          padding-bottom: 5vh;
           overflow: hidden;
           position: relative;
           cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18' viewBox='0 0 12 18'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='0' y='3' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='0' y='6' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='3' y='6' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='0' y='9' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='6' y='9' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='0' y='12' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='0' y='15' width='3' height='3' fill='%23E8846B'/%3E%3C/svg%3E") 0 0, auto !important;
@@ -407,16 +387,16 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         }
 
         .skip-link {
-          position: absolute;
-          bottom: 8%;
-          right: 5%;
+          position: fixed;
+          top: 24px;
+          right: 24px;
           font-family: 'Courier New', monospace;
           font-size: 11px;
           letter-spacing: 2px;
           text-transform: lowercase;
           color: rgba(232, 224, 213, 0.4);
           cursor: pointer;
-          z-index: 100;
+          z-index: 200;
           transition: color 0.2s ease;
         }
 
@@ -500,92 +480,6 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           -webkit-text-fill-color: transparent;
           background-clip: text;
           filter: drop-shadow(0 0 8px rgba(78, 205, 196, 0.6)) drop-shadow(0 0 20px rgba(78, 205, 196, 0.3));
-        }
-
-        .controls {
-          position: absolute;
-          bottom: 8%;
-          z-index: 60;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 1.5rem;
-          font-family: 'Courier New', monospace;
-          text-transform: uppercase;
-          letter-spacing: 3px;
-        }
-
-        .tune-btn {
-          background: transparent;
-          border: none;
-          color: #444;
-          font-family: 'Courier New', monospace;
-          font-size: 12px;
-          letter-spacing: 3px;
-          text-transform: uppercase;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .tune-btn::before {
-          content: '<';
-          opacity: 0.5;
-          transition: all 0.3s;
-        }
-
-        .tune-btn::after {
-          content: '>';
-          opacity: 0.5;
-          transition: all 0.3s;
-        }
-
-        .tune-btn:hover {
-          color: #aaffaa;
-          text-shadow: 0 0 8px rgba(51, 255, 51, 0.6);
-        }
-
-        .tune-btn:hover::before {
-          transform: translateX(-5px);
-          opacity: 1;
-          color: #aaffaa;
-        }
-
-        .tune-btn:hover::after {
-          transform: translateX(5px);
-          opacity: 1;
-          color: #aaffaa;
-        }
-
-        .enter-btn {
-          background: transparent;
-          border: none;
-          border-bottom: 1px solid transparent;
-          padding-bottom: 5px;
-          font-family: 'Courier New', monospace;
-          font-size: 14px;
-          letter-spacing: 3px;
-          text-transform: uppercase;
-          color: #666;
-          cursor: pointer;
-          transition: all 0.5s;
-        }
-
-        .enter-btn:hover {
-          color: #fff;
-          border-color: #3f3;
-          text-shadow: 0 0 10px #3f3;
-        }
-
-        .hint {
-          margin-top: 0.5rem;
-          font-family: 'Courier New', monospace;
-          font-size: 10px;
-          color: #333;
-          letter-spacing: 2px;
-          text-transform: uppercase;
         }
 
         @keyframes tvGlitch {
