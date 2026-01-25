@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Calendar, Clock } from "lucide-react";
 import { BackToTop } from "@/components/BackToTop";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
+import { SiteLogo } from "@/components/SiteLogo";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
@@ -131,6 +132,11 @@ export default function DispatchesPage() {
       <div className="scanlines" />
 
       <HamburgerMenu />
+      
+      {/* Site Logo - fixed top left */}
+      <div className="fixed top-6 left-6 z-50">
+        <SiteLogo />
+      </div>
 
       {/* Hero Section */}
       <section className="relative px-4 md:px-8 lg:px-16 pt-20 md:pt-24 pb-16">

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { MapPin, Sparkles, Layers } from "lucide-react";
 import { BackToTop } from "@/components/BackToTop";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
+import { SiteLogo } from "@/components/SiteLogo";
 import { useEffect } from "react";
 
 const jobs = [
@@ -84,6 +85,11 @@ export default function JobsPage() {
       </div>
 
       <HamburgerMenu />
+      
+      {/* Site Logo - fixed top left */}
+      <div className="fixed top-6 left-6 z-50">
+        <SiteLogo />
+      </div>
 
       {/* Hero */}
       <section className="relative px-4 md:px-8 lg:px-16 pt-16 pb-20 z-10">

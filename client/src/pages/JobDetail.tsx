@@ -4,6 +4,7 @@ import { useRef, useEffect } from "react";
 import { MapPin, DollarSign, Mail, Calendar, CheckCircle2, AlertTriangle, Sparkles, BrainCircuit, XCircle, ArrowLeft } from "lucide-react";
 import { BackToTop } from "@/components/BackToTop";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
+import { SiteLogo } from "@/components/SiteLogo";
 
 interface JobData {
   title: string;
@@ -200,6 +201,11 @@ export default function JobDetailPage() {
       </div>
 
       <HamburgerMenu />
+      
+      {/* Site Logo - fixed top left */}
+      <div className="fixed top-6 left-6 z-50">
+        <SiteLogo />
+      </div>
 
       <main className="relative z-10 pt-16">
 

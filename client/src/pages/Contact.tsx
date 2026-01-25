@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
+import { SiteLogo } from "@/components/SiteLogo";
 
 function updateSeoTags() {
   document.title = "Contact | Wild Signal";
@@ -80,6 +81,11 @@ export default function ContactPage() {
       <div className="film-grain" />
       <div className="scanlines" />
       <HamburgerMenu />
+      
+      {/* Site Logo - fixed top left */}
+      <div className="fixed top-6 left-6 z-50">
+        <SiteLogo />
+      </div>
 
       <main className="px-4 md:px-8 max-w-lg mx-auto">
         <section className="pt-24 md:pt-32 pb-20 md:pb-28">
