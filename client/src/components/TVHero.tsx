@@ -1,5 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import tvImage from '../assets/tv-hero-flat.jpg';
+
+const EDITOR_MODE = true; // Set to FALSE when happy with position
 
 const CHANNELS = [
   "Our industry doesn't need another rebrand.",
@@ -12,12 +14,6 @@ const CHANNELS = [
   "Truth over tradition.",
 ];
 
-const DEBUG = false;
-
-const SCREEN_TOP = 37;
-const SCREEN_LEFT = 37.5;
-const SCREEN_WIDTH = 25;
-const SCREEN_HEIGHT = 25;
 const TV_ASPECT_RATIO = 1.35;
 
 interface TVHeroProps {
@@ -31,16 +27,83 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const [isRolling, setIsRolling] = useState(false);
   const [showFlash, setShowFlash] = useState(false);
 
-  const tuneChannel = useCallback((direction: 'up' | 'down') => {
-    if (isGlitching) return; // Prevent spam
+  // Editor state
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ top: 37, left: 37.5, width: 25, height: 25 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [isResizing, setIsResizing] = useState(false);
+  const dragStart = useRef({ x: 0, y: 0, top: 0, left: 0, width: 0, height: 0 });
+
+  const handleMouseDown = (e: React.MouseEvent, type: 'move' | 'resize') => {
+    if (!EDITOR_MODE) return;
+    e.preventDefault();
+    e.stopPropagation();
     
-    // 1. Start Chaos
+    dragStart.current = {
+      x: e.clientX,
+      y: e.clientY,
+      top: pos.top,
+      left: pos.left,
+      width: pos.width,
+      height: pos.height
+    };
+
+    if (type === 'move') setIsDragging(true);
+    if (type === 'resize') setIsResizing(true);
+  };
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isDragging && !isResizing) return;
+      if (!containerRef.current) return;
+
+      const parentRect = containerRef.current.parentElement?.getBoundingClientRect();
+      if (!parentRect) return;
+
+      const deltaX = e.clientX - dragStart.current.x;
+      const deltaY = e.clientY - dragStart.current.y;
+
+      const deltaXPercent = (deltaX / parentRect.width) * 100;
+      const deltaYPercent = (deltaY / parentRect.height) * 100;
+
+      if (isDragging) {
+        setPos(p => ({
+          ...p,
+          top: Number((dragStart.current.top + deltaYPercent).toFixed(1)),
+          left: Number((dragStart.current.left + deltaXPercent).toFixed(1)),
+        }));
+      } else if (isResizing) {
+        setPos(p => ({
+          ...p,
+          width: Number((dragStart.current.width + deltaXPercent).toFixed(1)),
+          height: Number((dragStart.current.height + deltaYPercent).toFixed(1)),
+        }));
+      }
+    };
+
+    const handleMouseUp = () => {
+      setIsDragging(false);
+      setIsResizing(false);
+    };
+
+    if (EDITOR_MODE) {
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseup', handleMouseUp);
+    }
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isDragging, isResizing]);
+
+  const tuneChannel = useCallback((direction: 'up' | 'down') => {
+    if (isGlitching) return;
+    
     setShowStatic(true);
     setIsGlitching(true);
     setIsRolling(true);
     setShowFlash(true);
     
-    // 2. Change Channel mid-chaos (after 200ms)
     setTimeout(() => {
       setCurrentChannel((prev) => {
         if (direction === 'up') return prev < CHANNELS.length - 1 ? prev + 1 : 0;
@@ -48,7 +111,6 @@ export function TVHero({ onEnter }: TVHeroProps) {
       });
     }, 200);
 
-    // 3. Lock Signal (after 600ms total)
     setTimeout(() => {
       setShowStatic(false);
       setIsRolling(false);
@@ -86,20 +148,45 @@ export function TVHero({ onEnter }: TVHeroProps) {
         }}
       >
         <div
+          ref={containerRef}
           className="crt-screen"
           style={{
             position: 'absolute',
-            top: `${SCREEN_TOP}%`,
-            left: `${SCREEN_LEFT}%`,
-            width: `${SCREEN_WIDTH}%`,
-            height: `${SCREEN_HEIGHT}%`,
+            zIndex: 60,
+            top: `${pos.top}%`,
+            left: `${pos.left}%`,
+            width: `${pos.width}%`,
+            height: `${pos.height}%`,
             borderRadius: '5%',
             backgroundColor: 'transparent',
             boxShadow: 'inset 0 0 50px rgba(0,0,0,0.9)',
             overflow: 'hidden',
-            border: DEBUG ? '2px solid red' : 'none',
+            cursor: EDITOR_MODE ? 'grab' : 'default',
+            border: EDITOR_MODE ? '1px dashed #0f0' : 'none',
+            background: EDITOR_MODE ? 'rgba(0, 255, 0, 0.1)' : 'transparent',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
+          onMouseDown={(e) => handleMouseDown(e, 'move')}
         >
+          {EDITOR_MODE && (
+            <div
+              className="resize-handle"
+              onMouseDown={(e) => handleMouseDown(e, 'resize')}
+              style={{
+                position: 'absolute',
+                bottom: 0,
+                right: 0,
+                width: '20px',
+                height: '20px',
+                background: '#0f0',
+                cursor: 'nwse-resize',
+                zIndex: 100,
+              }}
+            />
+          )}
+
           <div className="screen-bg" />
           <div className="scanlines" />
           <div className="vignette" />
@@ -137,7 +224,20 @@ export function TVHero({ onEnter }: TVHeroProps) {
         </button>
       </div>
 
-      <p className="hint">↑ ↓ to tune</p>
+      <p className="hint">arrows to tune</p>
+
+      {EDITOR_MODE && (
+        <div className="editor-panel">
+          <h4>POSITION EDITOR</h4>
+          <p>Drag to move. Corner to resize.</p>
+          <pre>
+{`top: ${pos.top}%;
+left: ${pos.left}%;
+width: ${pos.width}%;
+height: ${pos.height}%;`}
+          </pre>
+        </div>
+      )}
 
       <style>{`
         .tv-hero-container {
@@ -239,6 +339,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
           justify-content: center;
           padding: 12%;
           z-index: 5;
+          user-select: none;
         }
 
         .text-wrapper.glitch {
@@ -402,6 +503,39 @@ export function TVHero({ onEnter }: TVHeroProps) {
 
         .crt-text {
           animation: textGlow 4s infinite;
+        }
+
+        .editor-panel {
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          background: #111;
+          color: #0f0;
+          padding: 20px;
+          border: 1px solid #0f0;
+          z-index: 9999;
+          font-family: monospace;
+          border-radius: 8px;
+        }
+
+        .editor-panel h4 {
+          margin: 0 0 10px 0;
+          color: white;
+        }
+
+        .editor-panel p {
+          margin: 0 0 10px 0;
+          font-size: 11px;
+          color: #888;
+        }
+
+        .editor-panel pre {
+          font-size: 14px;
+          user-select: all;
+          cursor: pointer;
+          background: #222;
+          padding: 10px;
+          margin: 0;
         }
       `}</style>
     </div>
