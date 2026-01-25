@@ -147,7 +147,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'center',
           position: 'relative',
-          marginTop: '-10vh',
+          marginTop: '-18vh',
           maskImage: 'radial-gradient(circle at 50% 40%, black 30%, transparent 85%)',
           WebkitMaskImage: 'radial-gradient(circle at 50% 40%, black 30%, transparent 85%)',
         }}
