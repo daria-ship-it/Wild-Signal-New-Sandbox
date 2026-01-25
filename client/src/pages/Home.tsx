@@ -608,7 +608,7 @@ function Hero() {
       </div>
 
       {/* The Punchline */}
-      <div className="flex flex-col items-center justify-center py-10 md:py-32 md:min-h-[80vh] px-6 text-center">
+      <div id="truth" className="flex flex-col items-center justify-center py-10 md:py-32 md:min-h-[80vh] px-6 text-center">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.04em] leading-[0.9] animated-gradient-text">
@@ -1109,9 +1109,9 @@ export default function Home() {
   useEffect(() => {
     if (!showIntro) {
       setTimeout(() => {
-        const mirrorSection = document.getElementById('mirror');
-        if (mirrorSection) {
-          mirrorSection.scrollIntoView({ behavior: 'instant' });
+        const truthSection = document.getElementById('truth');
+        if (truthSection) {
+          truthSection.scrollIntoView({ behavior: 'instant' });
         }
       }, 100);
     }
