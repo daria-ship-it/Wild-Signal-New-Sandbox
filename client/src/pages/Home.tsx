@@ -991,7 +991,7 @@ function Who() {
       name: "Daria Dubois",
       role: "Strategy & Intelligence",
       shortBio: "Deep expertise in data systems and AI.",
-      bio: "Former innovation leader at Weber Shandwick. Deep expertise in data systems — and how AI models retrieve and cite information."
+      bio: "Deeply curious human, former innovation leader at Weber Shandwick. Daria brings deep expertise in data systems, AI logic and non-stop humanity to the table."
     }
   ];
 
