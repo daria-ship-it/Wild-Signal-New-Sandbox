@@ -46,7 +46,7 @@ const CHANNELS = [
     transition: { type: 'glitchy', staticDuration: 450, textEntrance: 'glitch' }
   },
   { 
-    text: "An inciting incident for what comes next.",
+    text: "An inciting incident for a comms industry ready for change.",
     accents: [{ word: "inciting incident", style: "surge" }],
     transition: { type: 'dramatic', staticDuration: 700, textEntrance: 'surge' }
   },
