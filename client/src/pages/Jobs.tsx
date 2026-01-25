@@ -125,7 +125,7 @@ export default function JobsPage() {
             
             <button
               onClick={scrollToRoles}
-              className="group inline-flex items-center gap-3 bg-gradient-to-r from-accent to-accent/80 text-background font-bold px-8 py-4 rounded-md hover:shadow-[0_0_40px_rgba(232,132,107,0.5)] transition-all duration-300 hover:scale-105 flex-shrink-0"
+              className="group inline-flex items-center gap-3 bg-gradient-to-r from-orange-500 to-orange-400 text-background font-bold px-8 py-4 rounded-md hover:shadow-[0_0_40px_rgba(249,115,22,0.5)] transition-all duration-300 hover:scale-105 flex-shrink-0"
               data-testid="button-view-roles"
             >
               View Roles
@@ -143,38 +143,38 @@ export default function JobsPage() {
             <span className="text-primary">Everyone's a Maker.</span>
           </h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8">
             {/* Creative Card */}
             <motion.div 
-              className="group relative bg-foreground/5 border border-foreground/10 hover:border-accent/50 rounded-lg p-8 transition-all duration-500"
+              className="group relative bg-foreground/5 border border-foreground/10 hover:border-orange-500/50 rounded-lg p-6 transition-all duration-500"
               whileHover={{ y: -4 }}
             >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-transparent opacity-50 group-hover:opacity-100 transition-opacity rounded-t-lg" />
-              <div className="flex items-center gap-3 mb-6">
-                <Sparkles className="w-6 h-6 text-accent" />
-                <h3 className="text-xl font-bold text-foreground">Creative Strategist</h3>
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-transparent opacity-50 group-hover:opacity-100 transition-opacity rounded-t-lg" />
+              <div className="flex items-center gap-3 mb-4">
+                <Sparkles className="w-5 h-5 text-orange-500" />
+                <h3 className="text-lg font-bold text-foreground">Creative Strategist</h3>
               </div>
-              <p className="text-foreground/70 mb-6">You own the visual craft. You design, concept, and build the output.</p>
-              <ul className="space-y-3 text-sm text-foreground/50">
-                <li className="flex gap-3"><span className="text-accent">•</span> Design, video, & brand content</li>
-                <li className="flex gap-3"><span className="text-accent">•</span> End-to-end visual ownership</li>
+              <p className="text-foreground/70 mb-4 text-sm">You own the visual craft. You design, concept, and build the output.</p>
+              <ul className="space-y-2 text-sm text-foreground/50">
+                <li className="flex gap-3"><span className="text-orange-500">•</span> Design, video, & brand content</li>
+                <li className="flex gap-3"><span className="text-orange-500">•</span> End-to-end visual ownership</li>
               </ul>
             </motion.div>
 
             {/* Connections Card */}
             <motion.div 
-              className="group relative bg-foreground/5 border border-foreground/10 hover:border-primary/50 rounded-lg p-8 transition-all duration-500"
+              className="group relative bg-foreground/5 border border-foreground/10 hover:border-orange-500/50 rounded-lg p-6 transition-all duration-500"
               whileHover={{ y: -4 }}
             >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-transparent opacity-50 group-hover:opacity-100 transition-opacity rounded-t-lg" />
-              <div className="flex items-center gap-3 mb-6">
-                <Layers className="w-6 h-6 text-primary" />
-                <h3 className="text-xl font-bold text-foreground">Connections Strategist</h3>
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-transparent opacity-50 group-hover:opacity-100 transition-opacity rounded-t-lg" />
+              <div className="flex items-center gap-3 mb-4">
+                <Layers className="w-5 h-5 text-orange-500" />
+                <h3 className="text-lg font-bold text-foreground">Connections Strategist</h3>
               </div>
-              <p className="text-foreground/70 mb-6">You own the operation. You manage the client, the media, and the metrics.</p>
-              <ul className="space-y-3 text-sm text-foreground/50">
-                <li className="flex gap-3"><span className="text-primary">•</span> Client & Influencer management</li>
-                <li className="flex gap-3"><span className="text-primary">•</span> Measurement & Ops ownership</li>
+              <p className="text-foreground/70 mb-4 text-sm">You own the operation. You manage the client, the media, and the metrics.</p>
+              <ul className="space-y-2 text-sm text-foreground/50">
+                <li className="flex gap-3"><span className="text-orange-500">•</span> Client & Influencer management</li>
+                <li className="flex gap-3"><span className="text-orange-500">•</span> Measurement & Ops ownership</li>
               </ul>
             </motion.div>
           </div>
@@ -214,7 +214,7 @@ export default function JobsPage() {
             <h2 className="text-xl md:text-2xl font-bold uppercase tracking-wide text-foreground mb-8 text-center">Four Levels. Fair Pay. Reviewed Often.</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {levels.map((item) => (
-                <div key={item.title} className="p-5 rounded-lg bg-foreground/5 border border-foreground/5 hover:border-primary/30 transition-colors flex flex-col">
+                <div key={item.title} className="p-5 rounded-lg bg-foreground/5 border border-foreground/5 hover:border-orange-500/30 transition-colors flex flex-col">
                   <div className="flex justify-between items-start mb-3">
                     <div className="flex flex-col">
                       <span className="text-lg font-bold text-primary">{item.title}</span>
@@ -246,13 +246,13 @@ export default function JobsPage() {
             {jobs.map((job) => (
               <motion.div
                 key={job.slug}
-                className="group relative bg-foreground/5 border border-foreground/10 hover:border-accent/50 rounded-lg p-8 md:p-10 transition-all duration-300 hover:shadow-[0_0_30px_-10px_rgba(232,132,107,0.15)]"
+                className="group relative bg-foreground/5 border border-foreground/10 hover:border-orange-500/50 rounded-lg p-8 md:p-10 transition-all duration-300 hover:shadow-[0_0_30px_-10px_rgba(249,115,22,0.15)]"
                 whileHover={{ y: -4 }}
                 data-testid={`card-job-${job.slug}`}
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                   <div className="space-y-3">
-                    <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-accent transition-colors" data-testid={`text-job-title-${job.slug}`}>
+                    <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-orange-500 transition-colors" data-testid={`text-job-title-${job.slug}`}>
                       {job.title}
                     </h3>
                     <div className="flex flex-wrap items-center gap-4 text-sm text-foreground/50">
@@ -267,7 +267,7 @@ export default function JobsPage() {
                   
                   <Link 
                     href={`/jobs/${job.slug}`}
-                    className="flex items-center gap-2 text-accent hover:text-accent/80 font-bold transition-colors shrink-0"
+                    className="flex items-center gap-2 text-orange-500 hover:text-orange-400 font-bold transition-colors shrink-0"
                     data-testid={`link-job-${job.slug}`}
                   >
                     View Details
@@ -287,8 +287,8 @@ export default function JobsPage() {
             © 2026 Wild Signal. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <Link href="/" className="text-sm text-foreground/50 hover:text-primary transition-colors" data-testid="link-footer-home">Home</Link>
-            <Link href="/dispatches" className="text-sm text-foreground/50 hover:text-primary transition-colors" data-testid="link-footer-dispatches">Dispatches</Link>
+            <Link href="/" className="text-sm text-foreground/50 hover:text-orange-500 transition-colors" data-testid="link-footer-home">Home</Link>
+            <Link href="/dispatches" className="text-sm text-foreground/50 hover:text-orange-500 transition-colors" data-testid="link-footer-dispatches">Dispatches</Link>
           </div>
         </div>
       </footer>
