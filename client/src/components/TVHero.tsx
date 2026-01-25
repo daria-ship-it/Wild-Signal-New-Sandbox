@@ -318,7 +318,9 @@ export function TVHero({ onEnter }: TVHeroProps) {
         }
 
         .text-wrapper.rolling {
-          animation: verticalRoll 0.15s ease-in;
+          animation: verticalRoll 0.2s linear infinite;
+          filter: blur(4px) contrast(2);
+          opacity: 0.7;
         }
 
         .white-flash {
