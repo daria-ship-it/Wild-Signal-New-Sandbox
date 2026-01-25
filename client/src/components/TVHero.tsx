@@ -30,7 +30,7 @@ interface TVHeroProps {
 }
 
 export function TVHero({ onEnter }: TVHeroProps) {
-  const [currentChannel, setCurrentChannel] = useState(7); // Start on "Truth over tradition"
+  const [currentChannel, setCurrentChannel] = useState(0); // Start on first channel, "Truth over tradition" is the destination
   const [isGlitching, setIsGlitching] = useState(false);
   const [showStatic, setShowStatic] = useState(false);
   const [isRolling, setIsRolling] = useState(false);
@@ -145,15 +145,15 @@ export function TVHero({ onEnter }: TVHeroProps) {
     }, 600);
   }, [isGlitching]);
 
-  // Auto-enter when returning to "Truth over tradition" (channel 7)
+  // Auto-enter when reaching "Truth over tradition" (channel 7) after tuning
   useEffect(() => {
-    if (hasTunedAway && currentChannel === 7 && onEnter) {
+    if (hasInteracted && currentChannel === 7 && onEnter) {
       const timer = setTimeout(() => {
         onEnter();
       }, 3000);
       return () => clearTimeout(timer);
     }
-  }, [currentChannel, hasTunedAway, onEnter]);
+  }, [currentChannel, hasInteracted, onEnter]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
