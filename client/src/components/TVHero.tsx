@@ -36,7 +36,7 @@ const CHANNELS = [
     transition: { type: 'dreamy', staticDuration: 500, textEntrance: 'bloom' }
   },
   { 
-    text: "Call it GEO, AEO, SEO. Who cares.",
+    text: "Call it GEO, AEO, SEO.\nWho cares.",
     accents: [{ word: "cares", style: "italic" }],
     transition: { type: 'choppy', staticDuration: 300, textEntrance: 'shake' }
   },
@@ -929,6 +929,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           font-size: clamp(16px, 2.4vw, 32px);
           line-height: 1.3;
           text-align: center;
+          white-space: pre-line;
           margin: 0;
           background: linear-gradient(135deg, #4ECDC4 0%, #E8846B 100%);
           -webkit-background-clip: text;
