@@ -399,7 +399,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         .crt-text {
           font-family: 'Courier New', monospace;
           font-weight: bold;
-          font-size: clamp(10px, 1.4vw, 18px);
+          font-size: clamp(14px, 2.2vw, 28px);
           line-height: 1.4;
           text-align: center;
           margin: 0;
