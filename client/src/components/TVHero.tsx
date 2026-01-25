@@ -32,7 +32,7 @@ const CHANNELS = [
     transition: { type: 'glitchy', staticDuration: 600, textEntrance: 'scramble' }
   },
   { 
-    text: "There's a new signal, hiding in plain sight.",
+    text: "A new signal is hiding in plain sight.",
     accents: [{ word: "signal", style: "glow" }],
     transition: { type: 'dreamy', staticDuration: 500, textEntrance: 'bloom' }
   },

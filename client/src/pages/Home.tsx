@@ -515,7 +515,7 @@ function Hero() {
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl tracking-[-0.03em] leading-[1.1] mb-10">
-              A new <span className="animated-gradient-text">signal</span>,<br />
+              A new <span className="animated-gradient-text">signal</span> is<br />
               <span className="text-muted-foreground">hiding in plain sight.</span>
             </p>
           </ManifestoBlock>
@@ -543,7 +543,7 @@ function Hero() {
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
-              A new <SignalText>signal</SignalText>,<br />
+              A new <SignalText>signal</SignalText> is<br />
               <span className="text-muted-foreground">hiding in plain sight.</span>
             </p>
           </ManifestoBlock>
