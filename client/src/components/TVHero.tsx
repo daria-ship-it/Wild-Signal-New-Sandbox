@@ -12,12 +12,12 @@ const CHANNELS = [
   "Truth over tradition.",
 ];
 
-const DEBUG = true;
+const DEBUG = false;
 
-const SCREEN_TOP = 31;
-const SCREEN_LEFT = 32.5;
-const SCREEN_WIDTH = 35;
-const SCREEN_HEIGHT = 42;
+const SCREEN_TOP = 32;
+const SCREEN_LEFT = 33.5;
+const SCREEN_WIDTH = 33;
+const SCREEN_HEIGHT = 40;
 const TV_ASPECT_RATIO = 1.35;
 
 interface TVHeroProps {
@@ -78,7 +78,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
             left: `${SCREEN_LEFT}%`,
             width: `${SCREEN_WIDTH}%`,
             height: `${SCREEN_HEIGHT}%`,
-            borderRadius: '40% / 10%',
+            borderRadius: '5%',
+            backgroundColor: '#0a0a0a',
             overflow: 'hidden',
             border: DEBUG ? '2px solid red' : 'none',
           }}
@@ -268,6 +269,16 @@ export function TVHero({ onEnter }: TVHeroProps) {
           40% { transform: translate(-2px, -2px); }
           60% { transform: translate(2px, 2px); }
           80% { transform: translate(2px, -2px); }
+        }
+
+        @keyframes textGlow {
+          0% { text-shadow: 0 0 4px #3f3, 0 0 15px #3f3; opacity: 1; }
+          50% { text-shadow: 0 0 2px #2d2, 0 0 8px #2d2; opacity: 0.85; }
+          100% { text-shadow: 0 0 4px #3f3, 0 0 15px #3f3; opacity: 1; }
+        }
+
+        .crt-text {
+          animation: textGlow 4s infinite;
         }
       `}</style>
     </div>
