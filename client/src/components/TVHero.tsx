@@ -400,10 +400,6 @@ export function TVHero({ onEnter }: TVHeroProps) {
           opacity: imageLoaded ? 1 : 0,
         }}
       >
-        {/* Antenna shimmer overlay - metallic glint on rabbit ears */}
-        {zoomComplete && (
-          <div className="antenna-shimmer" />
-        )}
         <div
           ref={containerRef}
           className="crt-screen"
@@ -706,33 +702,6 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           animation: antennaSway 8s ease-in-out infinite;
         }
         
-        /* Antenna glow - subtle ambient light that breathes */
-        .antenna-shimmer {
-          position: absolute;
-          top: 0;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 50%;
-          height: 30%;
-          pointer-events: none;
-          z-index: 5;
-          background: radial-gradient(
-            ellipse 40% 60% at 50% 70%,
-            rgba(255, 255, 255, 0.06) 0%,
-            transparent 60%
-          );
-          animation: antennaBreathe 8s ease-in-out infinite;
-          filter: blur(20px);
-        }
-        
-        @keyframes antennaBreathe {
-          0%, 100% {
-            opacity: 0.3;
-          }
-          50% {
-            opacity: 0.8;
-          }
-        }
 
         .tv-hero-container::before {
           content: '';
