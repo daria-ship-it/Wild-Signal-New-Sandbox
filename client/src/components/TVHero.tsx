@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import tvImage from '../assets/tv-hero-flat.jpg';
 
-const EDITOR_MODE = true; // Set to FALSE when happy with position
+const EDITOR_MODE = true; // Set to FALSE when done!
 
 const CHANNELS = [
   "Our industry doesn't need another rebrand.",
@@ -27,9 +27,13 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const [isRolling, setIsRolling] = useState(false);
   const [showFlash, setShowFlash] = useState(false);
 
-  // Editor state
+  // Editor state - Position
   const containerRef = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ top: 37, left: 37.5, width: 25, height: 25 });
+  const [pos, setPos] = useState({ top: 36, left: 37, width: 26, height: 28 });
+  
+  // Editor state - Keystone/Perspective
+  const [rot, setRot] = useState({ x: 0, y: 0, p: 800 });
+
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
   const dragStart = useRef({ x: 0, y: 0, top: 0, left: 0, width: 0, height: 0 });
@@ -60,11 +64,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
       const parentRect = containerRef.current.parentElement?.getBoundingClientRect();
       if (!parentRect) return;
 
-      const deltaX = e.clientX - dragStart.current.x;
-      const deltaY = e.clientY - dragStart.current.y;
-
-      const deltaXPercent = (deltaX / parentRect.width) * 100;
-      const deltaYPercent = (deltaY / parentRect.height) * 100;
+      const deltaXPercent = ((e.clientX - dragStart.current.x) / parentRect.width) * 100;
+      const deltaYPercent = ((e.clientY - dragStart.current.y) / parentRect.height) * 100;
 
       if (isDragging) {
         setPos(p => ({
@@ -161,6 +162,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
             backgroundColor: 'transparent',
             boxShadow: 'inset 0 0 50px rgba(0,0,0,0.9)',
             overflow: 'hidden',
+            transform: `perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg)`,
+            transformStyle: 'preserve-3d',
             cursor: EDITOR_MODE ? 'grab' : 'default',
             border: EDITOR_MODE ? '1px dashed #0f0' : 'none',
             background: EDITOR_MODE ? 'rgba(0, 255, 0, 0.1)' : 'transparent',
@@ -176,13 +179,14 @@ export function TVHero({ onEnter }: TVHeroProps) {
               onMouseDown={(e) => handleMouseDown(e, 'resize')}
               style={{
                 position: 'absolute',
-                bottom: 0,
-                right: 0,
+                bottom: -5,
+                right: -5,
                 width: '20px',
                 height: '20px',
                 background: '#0f0',
                 cursor: 'nwse-resize',
                 zIndex: 100,
+                borderRadius: '50%',
               }}
             />
           )}
@@ -203,8 +207,6 @@ export function TVHero({ onEnter }: TVHeroProps) {
           </div>
         </div>
       </div>
-
-      <p className="channel-display">CH {String(currentChannel + 1).padStart(2, '0')}</p>
 
       <div className="controls">
         <button
@@ -228,14 +230,63 @@ export function TVHero({ onEnter }: TVHeroProps) {
 
       {EDITOR_MODE && (
         <div className="editor-panel">
-          <h4>POSITION EDITOR</h4>
-          <p>Drag to move. Corner to resize.</p>
-          <pre>
-{`top: ${pos.top}%;
+          <div className="header">KEYSTONE EDITOR</div>
+          
+          <div className="section">
+            <label>Position</label>
+            <small>Drag box to move, corner to resize</small>
+          </div>
+
+          <div className="section">
+            <label>Tilt X (Vertical Shape)</label>
+            <input 
+              type="range" 
+              min="-20" 
+              max="20" 
+              step="0.5" 
+              value={rot.x} 
+              onChange={(e) => setRot({...rot, x: Number(e.target.value)})} 
+            />
+            <span>{rot.x}°</span>
+          </div>
+
+          <div className="section">
+            <label>Tilt Y (Horizontal Shape)</label>
+            <input 
+              type="range" 
+              min="-20" 
+              max="20" 
+              step="0.5" 
+              value={rot.y} 
+              onChange={(e) => setRot({...rot, y: Number(e.target.value)})} 
+            />
+            <span>{rot.y}°</span>
+          </div>
+
+          <div className="section">
+            <label>Depth (Perspective)</label>
+            <input 
+              type="range" 
+              min="300" 
+              max="1500" 
+              step="10" 
+              value={rot.p} 
+              onChange={(e) => setRot({...rot, p: Number(e.target.value)})} 
+            />
+            <span>{rot.p}px</span>
+          </div>
+
+          <div className="code-block">
+            <strong>COPY THIS CSS:</strong>
+            <textarea 
+              readOnly 
+              value={`top: ${pos.top}%;
 left: ${pos.left}%;
 width: ${pos.width}%;
-height: ${pos.height}%;`}
-          </pre>
+height: ${pos.height}%;
+transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`} 
+            />
+          </div>
         </div>
       )}
 
@@ -369,10 +420,6 @@ height: ${pos.height}%;`}
           text-shadow: 0 0 4px #5cdb5c;
           z-index: 15;
           opacity: 0.75;
-        }
-
-        .channel-display {
-          display: none;
         }
 
         .controls {
@@ -509,33 +556,76 @@ height: ${pos.height}%;`}
           position: fixed;
           bottom: 20px;
           right: 20px;
-          background: #111;
+          background: #000;
           color: #0f0;
-          padding: 20px;
+          padding: 15px;
           border: 1px solid #0f0;
           z-index: 9999;
           font-family: monospace;
           border-radius: 8px;
+          width: 280px;
         }
 
-        .editor-panel h4 {
-          margin: 0 0 10px 0;
+        .editor-panel .header {
+          font-weight: bold;
+          border-bottom: 1px solid #333;
+          margin-bottom: 10px;
+          padding-bottom: 5px;
           color: white;
         }
 
-        .editor-panel p {
-          margin: 0 0 10px 0;
+        .editor-panel .section {
+          margin-bottom: 12px;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .editor-panel label {
           font-size: 11px;
+          color: #888;
+          text-transform: uppercase;
+          margin-bottom: 4px;
+        }
+
+        .editor-panel small {
+          font-size: 10px;
+          color: #555;
+        }
+
+        .editor-panel input[type=range] {
+          width: 100%;
+          cursor: pointer;
+          accent-color: #0f0;
+        }
+
+        .editor-panel span {
+          font-size: 12px;
+          text-align: right;
+          color: #fff;
+        }
+
+        .editor-panel .code-block {
+          margin-top: 15px;
+          border-top: 1px solid #333;
+          padding-top: 10px;
+        }
+
+        .editor-panel .code-block strong {
+          font-size: 10px;
           color: #888;
         }
 
-        .editor-panel pre {
-          font-size: 14px;
-          user-select: all;
-          cursor: pointer;
-          background: #222;
-          padding: 10px;
-          margin: 0;
+        .editor-panel textarea {
+          width: 100%;
+          height: 100px;
+          background: #111;
+          color: #ccc;
+          border: none;
+          font-size: 11px;
+          font-family: monospace;
+          margin-top: 5px;
+          padding: 5px;
+          resize: none;
         }
       `}</style>
     </div>
