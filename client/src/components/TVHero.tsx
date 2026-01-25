@@ -129,8 +129,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
     const img = new Image();
     img.onload = () => {
       setImageLoaded(true);
-      // After zoom animation (2s), enable the antenna sway
-      setTimeout(() => setZoomComplete(true), 2100);
+      // After zoom animation (3.5s), enable the antenna sway
+      setTimeout(() => setZoomComplete(true), 3600);
     };
     img.src = tvImage;
   }, []);
@@ -400,6 +400,10 @@ export function TVHero({ onEnter }: TVHeroProps) {
           opacity: imageLoaded ? 1 : 0,
         }}
       >
+        {/* Antenna shimmer overlay - metallic glint on rabbit ears */}
+        {zoomComplete && (
+          <div className="antenna-shimmer" />
+        )}
         <div
           ref={containerRef}
           className="crt-screen"
@@ -694,12 +698,58 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         }
 
         .tv-unit.zoom-in {
-          animation: dollyZoomIn 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          animation: dollyZoomIn 3.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         
         /* After zoom completes, enable the subtle antenna sway */
         .tv-unit.zoom-in.sway-enabled {
           animation: antennaSway 8s ease-in-out infinite;
+        }
+        
+        /* Antenna shimmer - metallic glint traveling up the rabbit ears */
+        .antenna-shimmer {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 40%;
+          height: 35%;
+          pointer-events: none;
+          z-index: 5;
+          background: linear-gradient(
+            135deg,
+            transparent 0%,
+            transparent 40%,
+            rgba(255, 255, 255, 0.08) 45%,
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.08) 55%,
+            transparent 60%,
+            transparent 100%
+          );
+          background-size: 200% 200%;
+          animation: antennaGlint 4s ease-in-out infinite;
+          opacity: 0;
+        }
+        
+        @keyframes antennaGlint {
+          0%, 100% {
+            background-position: 200% 200%;
+            opacity: 0;
+          }
+          20% {
+            opacity: 0;
+          }
+          40% {
+            background-position: 100% 100%;
+            opacity: 1;
+          }
+          60% {
+            background-position: 0% 0%;
+            opacity: 1;
+          }
+          80% {
+            opacity: 0;
+          }
         }
 
         .tv-hero-container::before {
