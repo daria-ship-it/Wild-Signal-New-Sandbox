@@ -191,11 +191,45 @@ export function TVHero({ onEnter }: TVHeroProps) {
     };
   }, [isDragging, isResizing]);
 
+  // Gentle transition sound when entering the main site
+  const playEnterSound = useCallback(async () => {
+    try {
+      const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const response = await fetch(tuneSound);
+      const arrayBuffer = await response.arrayBuffer();
+      const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+      
+      const source = audioContext.createBufferSource();
+      const gainNode = audioContext.createGain();
+      
+      source.buffer = audioBuffer;
+      source.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      // Gentle, fading signal - like the TV powering down peacefully
+      gainNode.gain.value = 0.15;
+      source.playbackRate.value = 0.5; // Low, slow, peaceful
+      
+      source.start(0);
+      
+      // Long, graceful fade out
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 1.2);
+      
+      setTimeout(() => {
+        source.stop();
+        audioContext.close();
+      }, 1300);
+    } catch (e) {
+      // Silent fail - entering works without sound
+    }
+  }, []);
+
   const tuneChannel = useCallback((direction: 'up' | 'down') => {
     if (isGlitching) return;
     
     // If at channel 7 and trying to tune up, enter the site instead of looping
     if (currentChannel === 7 && direction === 'up' && onEnter) {
+      playEnterSound();
       onEnter();
       return;
     }
@@ -313,21 +347,25 @@ export function TVHero({ onEnter }: TVHeroProps) {
   useEffect(() => {
     if (hasInteracted && currentChannel === 7 && onEnter) {
       const timer = setTimeout(() => {
+        playEnterSound();
         onEnter();
       }, 3000);
       return () => clearTimeout(timer);
     }
-  }, [currentChannel, hasInteracted, onEnter]);
+  }, [currentChannel, hasInteracted, onEnter, playEnterSound]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowUp' || e.key === 'ArrowRight') tuneChannel('up');
       if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') tuneChannel('down');
-      if (e.key === 'Enter' && onEnter) onEnter();
+      if (e.key === 'Enter' && onEnter) {
+        playEnterSound();
+        onEnter();
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [tuneChannel, onEnter]);
+  }, [tuneChannel, onEnter, playEnterSound]);
 
   return (
     <div className="tv-hero-container">
