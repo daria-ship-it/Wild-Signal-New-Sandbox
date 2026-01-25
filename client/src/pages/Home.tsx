@@ -571,7 +571,7 @@ function Hero() {
           </ManifestoBlock>
           <ManifestoBlock delay={0.5} className="mt-10 md:mt-12" tuning>
             <p className="text-3xl md:text-2xl lg:text-3xl font-light leading-[1.4] text-foreground/90 max-w-4xl">
-              a new intelligence layer that finally serves as the foundation for the best briefs we've ever built.
+              A new intelligence layer that finally serves as the foundation for the best briefs we've ever built.
             </p>
           </ManifestoBlock>
         </div>
