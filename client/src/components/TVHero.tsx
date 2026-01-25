@@ -121,6 +121,14 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [textEntrance, setTextEntrance] = useState<string>('fade');
   const [isEntering, setIsEntering] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  // Preload TV image
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => setImageLoaded(true);
+    img.src = tvImage;
+  }, []);
 
   // Editor state - Position
   const containerRef = useRef<HTMLDivElement>(null);
@@ -384,6 +392,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
           marginTop: '-18vh',
           maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
           WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
+          opacity: imageLoaded ? 1 : 0,
+          transition: 'opacity 0.5s ease-in',
         }}
       >
         <div
