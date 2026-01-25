@@ -913,7 +913,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           align-items: center;
           justify-content: center;
           padding: 12%;
-          padding-top: 27%;
+          padding-top: 12%;
           z-index: 5;
           user-select: none;
         }
