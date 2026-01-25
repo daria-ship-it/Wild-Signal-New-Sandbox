@@ -1190,13 +1190,21 @@ export default function Home() {
   useEffect(() => {
     // Only scroll to truth if user came from TV experience (desktop)
     if (!showIntro && cameFromTV) {
-      // Immediate scroll to ensure we start at truth section
-      setTimeout(() => {
+      // Wait for content to render and animation to complete, then scroll
+      const scrollToTruth = () => {
         const truthSection = document.getElementById('truth');
         if (truthSection) {
-          truthSection.scrollIntoView({ behavior: 'instant', block: 'center' });
+          window.scrollTo({
+            top: truthSection.offsetTop - (window.innerHeight / 2) + (truthSection.offsetHeight / 2),
+            behavior: 'instant'
+          });
         }
-      }, 50);
+      };
+      
+      // Multiple attempts to ensure it works
+      setTimeout(scrollToTruth, 100);
+      setTimeout(scrollToTruth, 500);
+      setTimeout(scrollToTruth, 900);
     }
   }, [showIntro, cameFromTV]);
 
