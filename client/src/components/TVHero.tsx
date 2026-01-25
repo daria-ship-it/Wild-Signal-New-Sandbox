@@ -394,16 +394,18 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         }
 
         .crt-text {
-          font-family: 'Courier New', monospace;
-          font-weight: bold;
-          font-size: clamp(14px, 2.2vw, 28px);
-          line-height: 1.4;
+          font-family: 'STIX Two Text', Georgia, serif;
+          font-weight: 600;
+          font-style: italic;
+          font-size: clamp(16px, 2.4vw, 32px);
+          line-height: 1.3;
           text-align: center;
           margin: 0;
-          color: #e0ffe0;
-          text-shadow: 0 0 5px #5cdb5c, 0 0 10px #00ff41;
-          filter: blur(0.5px) contrast(1.2);
-          mix-blend-mode: screen;
+          background: linear-gradient(135deg, #4ECDC4 0%, #E8846B 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          filter: drop-shadow(0 0 8px rgba(78, 205, 196, 0.6)) drop-shadow(0 0 20px rgba(78, 205, 196, 0.3));
         }
 
         .controls {
@@ -513,9 +515,9 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         }
 
         @keyframes textGlow {
-          0% { text-shadow: 0 0 4px #3f3, 0 0 15px #3f3; opacity: 1; }
-          50% { text-shadow: 0 0 2px #2d2, 0 0 8px #2d2; opacity: 0.85; }
-          100% { text-shadow: 0 0 4px #3f3, 0 0 15px #3f3; opacity: 1; }
+          0% { filter: drop-shadow(0 0 8px rgba(78, 205, 196, 0.6)) drop-shadow(0 0 20px rgba(78, 205, 196, 0.3)); opacity: 1; }
+          50% { filter: drop-shadow(0 0 4px rgba(78, 205, 196, 0.4)) drop-shadow(0 0 12px rgba(78, 205, 196, 0.2)); opacity: 0.9; }
+          100% { filter: drop-shadow(0 0 8px rgba(78, 205, 196, 0.6)) drop-shadow(0 0 20px rgba(78, 205, 196, 0.3)); opacity: 1; }
         }
 
         .text-wrapper.rolling {
@@ -533,7 +535,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         }
 
         .crt-text {
-          animation: textGlow 4s infinite;
+          animation: textGlow 4s infinite ease-in-out;
         }
 
         .editor-panel {
