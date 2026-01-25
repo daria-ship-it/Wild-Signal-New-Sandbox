@@ -379,24 +379,34 @@ export function TVHero({ onEnter }: TVHeroProps) {
   return (
     <div className="tv-hero-container">
       <div 
-        className="tv-unit antenna-sway"
         style={{
-          width: '100vw',
-          maxWidth: 'none',
-          aspectRatio: TV_ASPECT_RATIO,
-          backgroundImage: `url(${tvImage})`,
-          backgroundSize: 'contain',
-          backgroundRepeat: 'no-repeat',
-          backgroundPosition: 'center',
-          position: 'relative',
-          marginTop: '-18vh',
-          maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
-          opacity: imageLoaded ? 1 : 0,
-          transform: imageLoaded ? 'scale(1)' : 'scale(0.4)',
-          transition: 'opacity 1.2s ease-out, transform 1.8s cubic-bezier(0.16, 1, 0.3, 1)',
+          perspective: '1200px',
+          perspectiveOrigin: '50% 50%',
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'center',
         }}
       >
+        <div 
+          className="tv-unit antenna-sway"
+          style={{
+            width: '100vw',
+            maxWidth: 'none',
+            aspectRatio: TV_ASPECT_RATIO,
+            backgroundImage: `url(${tvImage})`,
+            backgroundSize: 'contain',
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center',
+            position: 'relative',
+            marginTop: '-18vh',
+            maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
+            opacity: imageLoaded ? 1 : 0,
+            transform: imageLoaded ? 'translateZ(0px) scale(1)' : 'translateZ(-800px) scale(0.6)',
+            transition: 'opacity 1s ease-out, transform 2.2s cubic-bezier(0.16, 1, 0.3, 1)',
+            transformStyle: 'preserve-3d',
+          }}
+        >
         <div
           ref={containerRef}
           className="crt-screen"
@@ -462,6 +472,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
           data-testid="knob-hotspot"
         />
 
+      </div>
       </div>
 
       {/* Logo - upper right, pulsing moon presence */}
