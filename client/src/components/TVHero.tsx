@@ -461,7 +461,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           bottom: 0;
           left: 0;
           right: 0;
-          height: 30vh;
+          height: 24vh;
           background: linear-gradient(to top, #000 0%, #000 25%, rgba(0,0,0,0.8) 50%, transparent 100%);
           pointer-events: none;
           z-index: 100;
