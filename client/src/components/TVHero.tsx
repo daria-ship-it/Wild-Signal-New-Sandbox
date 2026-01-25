@@ -25,7 +25,7 @@ interface TVHeroProps {
 }
 
 export function TVHero({ onEnter }: TVHeroProps) {
-  const [currentChannel, setCurrentChannel] = useState(0);
+  const [currentChannel, setCurrentChannel] = useState(7); // Start on "Truth over tradition"
   const [isGlitching, setIsGlitching] = useState(false);
   const [showStatic, setShowStatic] = useState(false);
   const [isRolling, setIsRolling] = useState(false);
