@@ -1,4 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { Link } from 'wouter';
 import tvImage from '../assets/tv-hero-flat.jpg';
 import tuneSound from '../assets/tv-static.mp3';
 
@@ -34,6 +37,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const [showFlash, setShowFlash] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [hasTunedAway, setHasTunedAway] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Editor state - Position
   const containerRef = useRef<HTMLDivElement>(null);
@@ -254,6 +258,101 @@ export function TVHero({ onEnter }: TVHeroProps) {
       {/* Bottom fade to match top */}
       <div className="bottom-fade" />
 
+      {/* Hamburger Menu */}
+      <button
+        onClick={() => setMenuOpen(!menuOpen)}
+        className="menu-toggle"
+        data-testid="button-hamburger-menu-tv"
+        aria-label="Toggle menu"
+      >
+        <AnimatePresence mode="wait">
+          {menuOpen ? (
+            <motion.div
+              key="close"
+              initial={{ opacity: 0, rotate: -90 }}
+              animate={{ opacity: 1, rotate: 0 }}
+              exit={{ opacity: 0, rotate: 90 }}
+              transition={{ duration: 0.2 }}
+            >
+              <X className="w-6 h-6 md:w-7 md:h-7" strokeWidth={1.5} />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="menu"
+              initial={{ opacity: 0, rotate: 90 }}
+              animate={{ opacity: 1, rotate: 0 }}
+              exit={{ opacity: 0, rotate: -90 }}
+              transition={{ duration: 0.2 }}
+            >
+              <Menu className="w-6 h-6 md:w-7 md:h-7" strokeWidth={1.5} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </button>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="menu-overlay"
+            onClick={() => setMenuOpen(false)}
+          >
+            <motion.nav
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              transition={{ duration: 0.3, delay: 0.1 }}
+              className="menu-nav"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.15 }}
+              >
+                <button
+                  onClick={() => { setMenuOpen(false); onEnter?.(); }}
+                  className="menu-item"
+                  data-testid="link-menu-home"
+                >
+                  Home
+                </button>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.23 }}
+              >
+                <Link href="/contact" className="menu-item" data-testid="link-menu-contact">
+                  Contact
+                </Link>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.31 }}
+              >
+                <Link href="/dispatches" className="menu-item" data-testid="link-menu-dispatches">
+                  Dispatches
+                </Link>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.39 }}
+              >
+                <Link href="/jobs" className="menu-item" data-testid="link-menu-jobs">
+                  Jobs
+                </Link>
+              </motion.div>
+            </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {EDITOR_MODE && (
         <div className="editor-panel">
           <div className="header">KEYSTONE EDITOR</div>
@@ -426,6 +525,77 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
 
         .skip-link:hover {
           color: rgba(232, 224, 213, 0.8);
+        }
+
+        .menu-toggle {
+          position: fixed;
+          top: 16px;
+          left: 16px;
+          z-index: 200;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: transparent;
+          border: none;
+          color: rgba(232, 224, 213, 0.5);
+          transition: color 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+          color: rgba(232, 224, 213, 0.9);
+        }
+
+        .menu-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 150;
+          background: rgba(10, 9, 8, 0.95);
+          backdrop-filter: blur(4px);
+        }
+
+        .menu-nav {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: center;
+          height: 100%;
+          padding-left: 48px;
+        }
+
+        .menu-item {
+          font-family: 'STIX Two Text', Georgia, serif;
+          font-size: 2.5rem;
+          color: rgba(232, 224, 213, 0.7);
+          background: transparent;
+          border: none;
+          padding: 12px 0;
+          cursor: pointer;
+          transition: color 0.2s ease;
+          text-decoration: none;
+          display: block;
+        }
+
+        .menu-item:hover {
+          color: rgba(232, 224, 213, 1);
+        }
+
+        @media (min-width: 768px) {
+          .menu-toggle {
+            top: 24px;
+            left: 24px;
+            width: 48px;
+            height: 48px;
+          }
+
+          .menu-nav {
+            padding-left: 80px;
+          }
+
+          .menu-item {
+            font-size: 3.5rem;
+          }
         }
 
         .screen-bg {
