@@ -8,16 +8,88 @@ import tuneSound from '../assets/tv-static.mp3';
 const EDITOR_MODE = false; // Set to TRUE to re-enable position editor
 const KNOB_DEBUG = false; // Set to TRUE to see the knob click zone
 
+// Channel content with accent markers
+// Format: { text: "full text", accents: [{ word: "word", style: "styleName" }] }
 const CHANNELS = [
-  "Our industry doesn't need another rebrand.",
-  "It needs a correction.",
-  "We gave in to vanity metrics, lazy briefs, and outdated business models.",
-  "There's a new signal, hiding in plain sight.",
-  "Call it GEO. AEO. SEO. Who cares.",
-  "It's a cheat code for precision and resonance.",
-  "The inciting incident for what comes next.",
-  "Truth over tradition.",
+  { 
+    text: "Our industry doesn't need another rebrand.",
+    accents: []
+  },
+  { 
+    text: "It needs a correction.",
+    accents: [{ word: "correction", style: "pulse" }]
+  },
+  { 
+    text: "We gave in to vanity metrics, lazy briefs, and outdated business models.",
+    accents: [
+      { word: "vanity metrics", style: "flicker" },
+      { word: "lazy briefs", style: "flicker" }
+    ]
+  },
+  { 
+    text: "There's a new signal, hiding in plain sight.",
+    accents: [{ word: "signal", style: "glow" }]
+  },
+  { 
+    text: "Call it GEO. AEO. SEO. Who cares.",
+    accents: [{ word: "Who cares.", style: "attitude" }]
+  },
+  { 
+    text: "It's a cheat code for precision and resonance.",
+    accents: [{ word: "cheat code", style: "glitch" }]
+  },
+  { 
+    text: "The inciting incident for what comes next.",
+    accents: [{ word: "inciting incident", style: "surge" }]
+  },
+  { 
+    text: "Truth over tradition.",
+    accents: [{ word: "Truth", style: "hero" }, { word: "tradition", style: "fade" }]
+  },
 ];
+
+// Render text with accented words
+function renderChannelText(channel: typeof CHANNELS[0]) {
+  if (channel.accents.length === 0) {
+    return <span>{channel.text}</span>;
+  }
+  
+  let result: (string | JSX.Element)[] = [];
+  let remainingText = channel.text;
+  let keyIndex = 0;
+  
+  // Sort accents by their position in the text
+  const sortedAccents = [...channel.accents].sort((a, b) => 
+    channel.text.indexOf(a.word) - channel.text.indexOf(b.word)
+  );
+  
+  for (const accent of sortedAccents) {
+    const index = remainingText.indexOf(accent.word);
+    if (index === -1) continue;
+    
+    // Add text before the accent
+    if (index > 0) {
+      result.push(remainingText.substring(0, index));
+    }
+    
+    // Add the accented word
+    result.push(
+      <span key={keyIndex++} className={`accent-${accent.style}`}>
+        {accent.word}
+      </span>
+    );
+    
+    // Update remaining text
+    remainingText = remainingText.substring(index + accent.word.length);
+  }
+  
+  // Add any remaining text
+  if (remainingText) {
+    result.push(remainingText);
+  }
+  
+  return <>{result}</>;
+}
 
 const TV_ASPECT_RATIO = 1.35;
 
@@ -245,7 +317,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
           {showFlash && <div className="white-flash" />}
 
           <div className={`text-wrapper ${isGlitching ? 'glitch' : ''} ${isRolling ? 'rolling' : ''}`}>
-            <p className="crt-text" data-text={CHANNELS[currentChannel]}>{CHANNELS[currentChannel]}</p>
+            <p className="crt-text" data-text={CHANNELS[currentChannel].text}>{renderChannelText(CHANNELS[currentChannel])}</p>
           </div>
 
         </div>
@@ -796,6 +868,175 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           50% { filter: drop-shadow(0 0 4px rgba(78, 205, 196, 0.4)) drop-shadow(0 0 12px rgba(78, 205, 196, 0.2)); opacity: 0.9; }
           100% { filter: drop-shadow(0 0 8px rgba(78, 205, 196, 0.6)) drop-shadow(0 0 20px rgba(78, 205, 196, 0.3)); opacity: 1; }
         }
+
+        /* ========== ACCENT STYLES ========== */
+        
+        /* PULSE - "correction" - throbs with urgency */
+        .accent-pulse {
+          animation: accentPulse 1.2s ease-in-out infinite;
+          display: inline;
+        }
+        @keyframes accentPulse {
+          0%, 100% { 
+            filter: brightness(1) drop-shadow(0 0 4px rgba(232, 132, 107, 0.5));
+          }
+          50% { 
+            filter: brightness(1.3) drop-shadow(0 0 12px rgba(232, 132, 107, 0.9));
+          }
+        }
+
+        /* FLICKER - "vanity metrics", "lazy briefs" - unstable, unreliable */
+        .accent-flicker {
+          animation: accentFlicker 0.8s infinite;
+          display: inline;
+        }
+        @keyframes accentFlicker {
+          0%, 100% { opacity: 1; }
+          10% { opacity: 0.4; }
+          20% { opacity: 0.9; }
+          30% { opacity: 0.5; }
+          40% { opacity: 1; }
+          50% { opacity: 0.3; }
+          60% { opacity: 0.8; }
+          70% { opacity: 1; }
+          80% { opacity: 0.6; }
+          90% { opacity: 0.9; }
+        }
+
+        /* GLOW - "signal" - the brand, warm and inviting */
+        .accent-glow {
+          animation: accentGlow 2s ease-in-out infinite;
+          color: #4ECDC4;
+          -webkit-text-fill-color: #4ECDC4;
+          display: inline;
+        }
+        @keyframes accentGlow {
+          0%, 100% { 
+            filter: drop-shadow(0 0 8px rgba(78, 205, 196, 0.8)) drop-shadow(0 0 20px rgba(78, 205, 196, 0.4));
+          }
+          50% { 
+            filter: drop-shadow(0 0 15px rgba(78, 205, 196, 1)) drop-shadow(0 0 35px rgba(78, 205, 196, 0.7));
+          }
+        }
+
+        /* ATTITUDE - "Who cares." - dismissive, punk energy */
+        .accent-attitude {
+          animation: accentAttitude 2s infinite;
+          font-style: normal;
+          letter-spacing: 0.05em;
+          display: inline;
+        }
+        @keyframes accentAttitude {
+          0%, 85%, 100% { 
+            transform: translateX(0) rotate(0);
+            filter: brightness(1);
+          }
+          88% { 
+            transform: translateX(-3px) rotate(-0.5deg);
+            filter: brightness(1.2);
+          }
+          91% { 
+            transform: translateX(2px) rotate(0.3deg);
+            filter: brightness(0.9);
+          }
+          94% { 
+            transform: translateX(-1px) rotate(-0.2deg);
+            filter: brightness(1.15);
+          }
+        }
+
+        /* GLITCH - "cheat code" - digital, playful disruption */
+        .accent-glitch {
+          animation: accentGlitch 3s infinite;
+          position: relative;
+          display: inline;
+        }
+        @keyframes accentGlitch {
+          0%, 90%, 100% { 
+            transform: translate(0);
+            filter: none;
+          }
+          91% { 
+            transform: translate(-2px, 1px) skewX(2deg);
+            filter: hue-rotate(90deg);
+          }
+          92% { 
+            transform: translate(2px, -1px) skewX(-1deg);
+            filter: hue-rotate(-90deg);
+          }
+          93% { 
+            transform: translate(-1px, 2px) skewX(1deg);
+            filter: hue-rotate(180deg);
+          }
+          94% { 
+            transform: translate(1px, -2px);
+            filter: none;
+          }
+          95% { 
+            transform: translate(0);
+            filter: hue-rotate(45deg);
+          }
+        }
+
+        /* SURGE - "inciting incident" - dramatic brightness burst */
+        .accent-surge {
+          animation: accentSurge 4s ease-in-out infinite;
+          display: inline;
+        }
+        @keyframes accentSurge {
+          0%, 70%, 100% { 
+            filter: brightness(1) contrast(1);
+          }
+          75% { 
+            filter: brightness(0.7) contrast(1.1);
+          }
+          80% { 
+            filter: brightness(1.8) contrast(1.3) drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+          }
+          85% { 
+            filter: brightness(1.2) contrast(1.1);
+          }
+          90% { 
+            filter: brightness(1) contrast(1);
+          }
+        }
+
+        /* HERO - "Truth" - the star, commanding presence */
+        .accent-hero {
+          animation: accentHero 3s ease-in-out infinite;
+          color: #4ECDC4;
+          -webkit-text-fill-color: #4ECDC4;
+          font-weight: 700;
+          display: inline;
+        }
+        @keyframes accentHero {
+          0%, 100% { 
+            filter: drop-shadow(0 0 10px rgba(78, 205, 196, 0.9)) drop-shadow(0 0 25px rgba(78, 205, 196, 0.5));
+            transform: scale(1);
+          }
+          50% { 
+            filter: drop-shadow(0 0 18px rgba(78, 205, 196, 1)) drop-shadow(0 0 40px rgba(78, 205, 196, 0.8));
+            transform: scale(1.02);
+          }
+        }
+
+        /* FADE - "tradition" - fading away, becoming obsolete */
+        .accent-fade {
+          animation: accentFade 4s ease-in-out infinite;
+          display: inline;
+        }
+        @keyframes accentFade {
+          0%, 100% { 
+            opacity: 0.9;
+            filter: blur(0);
+          }
+          50% { 
+            opacity: 0.5;
+            filter: blur(0.5px);
+          }
+        }
+
+        /* ========== END ACCENT STYLES ========== */
 
         .text-wrapper.rolling {
           animation: verticalRoll 0.2s linear infinite;
