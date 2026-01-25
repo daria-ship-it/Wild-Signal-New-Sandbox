@@ -374,7 +374,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
       if (!isGlitching && currentChannel < 7) {
         tuneChannel('up');
       }
-    }, 2500);
+    }, 3500);
     
     return () => clearInterval(autoTuneTimer);
   }, [zoomComplete, isGlitching, currentChannel, tuneChannel]);
