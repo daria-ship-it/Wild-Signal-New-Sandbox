@@ -124,9 +124,9 @@ export default function JobsPage() {
       </section>
 
       {/* The Methodology */}
-      <section className="relative px-4 md:px-8 lg:px-16 py-16 z-10">
+      <section className="relative px-4 md:px-8 lg:px-16 pt-8 pb-16 z-10">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-serif text-2xl md:text-4xl font-bold text-center mb-12 text-foreground/90">
+          <h2 className="font-serif text-2xl md:text-4xl font-bold text-center mb-16 text-foreground/90">
             Everyone's a Strategist. Everyone's a Maker.
           </h2>
           
