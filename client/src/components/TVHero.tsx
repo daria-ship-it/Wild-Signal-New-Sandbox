@@ -214,7 +214,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
     const staticDuration = transition.staticDuration;
     
     // Play static sound with unique audio personality per channel
-    // Using Web Audio API for pitch/rate manipulation
+    // Sound duration matches the dial turn - dies when static clears
     const playChannelAudio = async () => {
       try {
         const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
@@ -230,14 +230,14 @@ export function TVHero({ onEnter }: TVHeroProps) {
         gainNode.connect(audioContext.destination);
         
         // Each transition type has unique audio characteristics
-        const audioSettings: Record<string, { volume: number; rate: number; duration?: number }> = {
-          'smooth': { volume: 0.25, rate: 1.0 },           // Normal, clean
-          'quick': { volume: 0.2, rate: 1.4, duration: 0.15 },  // Fast, high-pitched, cut short
-          'glitchy': { volume: 0.4, rate: 0.85 },          // Slightly slower, heavier
-          'dreamy': { volume: 0.15, rate: 0.7 },           // Slow, low, ethereal
-          'choppy': { volume: 0.35, rate: 1.2 },           // Quick bursts
-          'dramatic': { volume: 0.45, rate: 0.65 },        // Deep, rumbling
-          'crisp': { volume: 0.3, rate: 1.15 },            // Slightly bright
+        const audioSettings: Record<string, { volume: number; rate: number }> = {
+          'smooth': { volume: 0.25, rate: 1.0 },    // Normal, clean
+          'quick': { volume: 0.25, rate: 1.4 },     // High-pitched chirp
+          'glitchy': { volume: 0.4, rate: 0.85 },   // Heavier, degraded
+          'dreamy': { volume: 0.18, rate: 0.7 },    // Low, ethereal
+          'choppy': { volume: 0.35, rate: 1.2 },    // Quick, nervous
+          'dramatic': { volume: 0.45, rate: 0.65 }, // Deep rumble
+          'crisp': { volume: 0.3, rate: 1.15 },     // Bright, articulate
         };
         
         const settings = audioSettings[transition.type] || { volume: 0.3, rate: 1.0 };
@@ -247,17 +247,17 @@ export function TVHero({ onEnter }: TVHeroProps) {
         
         source.start(0);
         
-        // Cut audio short for certain transitions
-        if (settings.duration) {
+        // Cut audio when static clears - sound dies with the dial turn
+        const fadeOutTime = staticDuration * 0.7; // Match when static clears
+        setTimeout(() => {
+          // Quick fade out instead of abrupt cut
+          gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.08);
           setTimeout(() => {
-            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.05);
-          }, settings.duration * 1000);
-        }
+            source.stop();
+            audioContext.close();
+          }, 100);
+        }, fadeOutTime);
         
-        // Clean up after playback
-        source.onended = () => {
-          audioContext.close();
-        };
       } catch (e) {
         // Fallback to simple audio if Web Audio API fails
         const audio = new Audio(tuneSound);
