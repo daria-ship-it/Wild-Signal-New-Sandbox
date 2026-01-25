@@ -121,8 +121,7 @@ export default function JobsPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <p className="text-lg md:text-xl text-foreground/70 max-w-xl leading-relaxed">
-              Old agencies have layers. We burned them down.<br/>
-              No vanity titles. No lanes. Just <span className="text-foreground font-semibold">Creative</span> and <span className="text-foreground font-semibold">Connections</span> strategists solving problems.
+              Old agencies have layers. We burned them down. No vanity titles. No lanes. Just <span className="text-foreground font-semibold">Creative</span> and <span className="text-foreground font-semibold">Connections</span> strategists solving problems.
             </p>
             
           </motion.div>
@@ -133,7 +132,8 @@ export default function JobsPage() {
       <section className="relative px-4 md:px-8 lg:px-16 pt-8 pb-16 z-10">
         <div className="max-w-6xl mx-auto">
           <h2 className="font-serif text-2xl md:text-4xl font-bold text-center mb-16 text-foreground/90">
-            Everyone's a Strategist. Everyone's a Maker.
+            Everyone's a Strategist.<br />
+            Everyone's a Maker.
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8">
