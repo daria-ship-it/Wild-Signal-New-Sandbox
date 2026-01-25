@@ -461,10 +461,10 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           bottom: 0;
           left: 0;
           right: 0;
-          height: 25vh;
-          background: linear-gradient(to top, #000 0%, #000 15%, transparent 100%);
+          height: 30vh;
+          background: linear-gradient(to top, #000 0%, #000 25%, rgba(0,0,0,0.8) 50%, transparent 100%);
           pointer-events: none;
-          z-index: 20;
+          z-index: 100;
         }
 
         .tv-hero-container::after {
