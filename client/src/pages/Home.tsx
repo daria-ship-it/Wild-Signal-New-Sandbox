@@ -1100,7 +1100,9 @@ function MarginIndex() {
 }
 
 export default function Home() {
-  const [showIntro, setShowIntro] = useState(true);
+  // Skip TV experience on mobile - straight to the manifesto
+  const isMobile = () => typeof window !== 'undefined' && window.innerWidth < 768;
+  const [showIntro, setShowIntro] = useState(() => !isMobile());
 
   const handleEnterSignal = () => {
     setShowIntro(false);
