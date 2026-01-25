@@ -1113,7 +1113,7 @@ export default function Home() {
         if (truthSection) {
           truthSection.scrollIntoView({ behavior: 'instant' });
         }
-      }, 100);
+      }, 150);
     }
   }, [showIntro]);
 
