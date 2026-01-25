@@ -608,10 +608,10 @@ function Hero() {
       </div>
 
       {/* The Punchline */}
-      <div id="truth" className="flex flex-col items-center justify-center py-32 md:py-32 md:min-h-[80vh] px-2 text-center">
+      <div id="truth" className="flex flex-col items-center justify-center py-40 md:py-32 md:min-h-[80vh] px-2 text-center min-h-[80vh]">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="font-serif text-[4.5rem] md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.06em] leading-[0.8] animated-gradient-text">
+            <p className="font-serif text-[6rem] md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.06em] leading-[0.75] animated-gradient-text">
               Truth<br />over<br />tradition.
             </p>
           </ManifestoBlock>
