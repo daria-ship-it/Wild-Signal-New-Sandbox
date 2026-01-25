@@ -14,10 +14,10 @@ const CHANNELS = [
 
 const DEBUG = true;
 
-const SCREEN_TOP = 24;
-const SCREEN_LEFT = 29;
-const SCREEN_WIDTH = 24;
-const SCREEN_HEIGHT = 36;
+const SCREEN_TOP = 20;
+const SCREEN_LEFT = 27;
+const SCREEN_WIDTH = 25;
+const SCREEN_HEIGHT = 43;
 
 const TV_ASPECT_RATIO = 1.35;
 
