@@ -213,19 +213,60 @@ export function TVHero({ onEnter }: TVHeroProps) {
     const transition = CHANNELS[nextChannel].transition;
     const staticDuration = transition.staticDuration;
     
-    // Play static sound with varied volume based on transition type
-    const audio = new Audio(tuneSound);
-    const volumeMap: Record<string, number> = {
-      'quick': 0.2,
-      'smooth': 0.25,
-      'glitchy': 0.4,
-      'dreamy': 0.15,
-      'choppy': 0.35,
-      'dramatic': 0.45,
-      'crisp': 0.3,
+    // Play static sound with unique audio personality per channel
+    // Using Web Audio API for pitch/rate manipulation
+    const playChannelAudio = async () => {
+      try {
+        const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+        const response = await fetch(tuneSound);
+        const arrayBuffer = await response.arrayBuffer();
+        const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+        
+        const source = audioContext.createBufferSource();
+        const gainNode = audioContext.createGain();
+        
+        source.buffer = audioBuffer;
+        source.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        // Each transition type has unique audio characteristics
+        const audioSettings: Record<string, { volume: number; rate: number; duration?: number }> = {
+          'smooth': { volume: 0.25, rate: 1.0 },           // Normal, clean
+          'quick': { volume: 0.2, rate: 1.4, duration: 0.15 },  // Fast, high-pitched, cut short
+          'glitchy': { volume: 0.4, rate: 0.85 },          // Slightly slower, heavier
+          'dreamy': { volume: 0.15, rate: 0.7 },           // Slow, low, ethereal
+          'choppy': { volume: 0.35, rate: 1.2 },           // Quick bursts
+          'dramatic': { volume: 0.45, rate: 0.65 },        // Deep, rumbling
+          'crisp': { volume: 0.3, rate: 1.15 },            // Slightly bright
+        };
+        
+        const settings = audioSettings[transition.type] || { volume: 0.3, rate: 1.0 };
+        
+        gainNode.gain.value = settings.volume;
+        source.playbackRate.value = settings.rate;
+        
+        source.start(0);
+        
+        // Cut audio short for certain transitions
+        if (settings.duration) {
+          setTimeout(() => {
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.05);
+          }, settings.duration * 1000);
+        }
+        
+        // Clean up after playback
+        source.onended = () => {
+          audioContext.close();
+        };
+      } catch (e) {
+        // Fallback to simple audio if Web Audio API fails
+        const audio = new Audio(tuneSound);
+        audio.volume = 0.3;
+        audio.play().catch(() => {});
+      }
     };
-    audio.volume = volumeMap[transition.type] || 0.3;
-    audio.play().catch(() => {});
+    
+    playChannelAudio();
     
     setHasInteracted(true);
     setShowStatic(true);
