@@ -245,7 +245,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
           {showFlash && <div className="white-flash" />}
 
           <div className={`text-wrapper ${isGlitching ? 'glitch' : ''} ${isRolling ? 'rolling' : ''}`}>
-            <p className="crt-text">{CHANNELS[currentChannel]}</p>
+            <p className="crt-text" data-text={CHANNELS[currentChannel]}>{CHANNELS[currentChannel]}</p>
           </div>
 
         </div>
@@ -685,7 +685,52 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           -webkit-text-fill-color: transparent;
           background-clip: text;
           filter: drop-shadow(0 0 8px rgba(78, 205, 196, 0.6)) drop-shadow(0 0 20px rgba(78, 205, 196, 0.3));
-          animation: vhsJitter 0.15s infinite, textGlow 4s infinite ease-in-out;
+          animation: 
+            vhsJitter 0.15s infinite,
+            textGlow 4s infinite ease-in-out,
+            trackingWobble 3s infinite ease-in-out,
+            signalDrift 8s infinite;
+          position: relative;
+        }
+
+        /* Chromatic aberration pseudo-elements */
+        .crt-text::before,
+        .crt-text::after {
+          content: attr(data-text);
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          background: inherit;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        .crt-text::before {
+          animation: chromaShiftRed 2.5s infinite;
+          opacity: 0.8;
+        }
+
+        .crt-text::after {
+          animation: chromaShiftCyan 2.5s infinite;
+          opacity: 0.8;
+        }
+
+        @keyframes chromaShiftRed {
+          0%, 90%, 100% { transform: translate(0, 0); opacity: 0; }
+          92% { transform: translate(-2px, 0); opacity: 0.5; mix-blend-mode: screen; }
+          94% { transform: translate(1px, 1px); opacity: 0.3; }
+          96% { transform: translate(-1px, -1px); opacity: 0.4; }
+          98% { transform: translate(2px, 0); opacity: 0.2; }
+        }
+
+        @keyframes chromaShiftCyan {
+          0%, 88%, 100% { transform: translate(0, 0); opacity: 0; }
+          90% { transform: translate(2px, 0); opacity: 0.4; mix-blend-mode: screen; }
+          93% { transform: translate(-1px, 1px); opacity: 0.3; }
+          95% { transform: translate(1px, -1px); opacity: 0.5; }
+          97% { transform: translate(-2px, 0); opacity: 0.2; }
         }
 
         @keyframes vhsJitter {
@@ -699,6 +744,31 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           70% { transform: translate(-0.4px, 0.3px) skewX(0.1deg); }
           80% { transform: translate(0.2px, -0.2px) skewX(-0.05deg); }
           90% { transform: translate(-0.3px, 0.4px) skewX(0.08deg); }
+        }
+
+        @keyframes trackingWobble {
+          0%, 100% { transform: scaleX(1) translateX(0); }
+          15% { transform: scaleX(1.002) translateX(-1px); }
+          30% { transform: scaleX(0.998) translateX(1px); }
+          45% { transform: scaleX(1.003) translateX(0); }
+          60% { transform: scaleX(0.997) translateX(-0.5px); }
+          75% { transform: scaleX(1.001) translateX(0.5px); }
+          85% { transform: scaleX(1) translateX(0); }
+          90% { transform: scaleX(1.005) translateX(-2px); }
+          95% { transform: scaleX(0.995) translateX(2px); }
+        }
+
+        @keyframes signalDrift {
+          0%, 100% { opacity: 1; filter: brightness(1) contrast(1); }
+          10% { opacity: 0.98; }
+          20% { opacity: 1; filter: brightness(1.05) contrast(1.02); }
+          35% { opacity: 0.95; filter: brightness(0.95) contrast(1); }
+          40% { opacity: 1; }
+          55% { opacity: 0.97; filter: brightness(1.02) contrast(0.98); }
+          70% { opacity: 1; filter: brightness(1) contrast(1); }
+          85% { opacity: 0.92; filter: brightness(0.9) contrast(1.05); }
+          87% { opacity: 1; filter: brightness(1.1) contrast(1); }
+          90% { opacity: 0.96; }
         }
 
         @keyframes tvGlitch {
