@@ -480,7 +480,7 @@ function Hero() {
         </motion.div>
         
         <motion.div 
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-8 right-6 md:right-12"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2, duration: 1 }}
@@ -496,13 +496,13 @@ function Hero() {
       </div>
 
       {/* Mobile Consolidated Section A - Hidden on desktop */}
-      <div className="md:hidden flex items-center py-16 px-6">
+      <div className="md:hidden flex items-center py-20 px-6">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="text-2xl font-light leading-[1.5] text-muted-foreground mb-10">
+            <p className="text-3xl font-light leading-[1.4] text-muted-foreground mb-12">
               While much of the industry gave in to vanity metrics, lazy briefs, and outdated business models, something else was happening.
             </p>
-            <p className="text-2xl font-light leading-[1.5] text-muted-foreground">
+            <p className="text-3xl font-light leading-[1.4] text-muted-foreground">
               The gap is widening. Brands that see it are building authority. Brands that don't are disappearing.
             </p>
           </ManifestoBlock>
@@ -510,16 +510,16 @@ function Hero() {
       </div>
 
       {/* Mobile Consolidated Section B - Hidden on desktop */}
-      <div className="md:hidden flex items-center py-16 px-6">
+      <div className="md:hidden flex items-center py-20 px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="font-serif text-4xl tracking-[-0.03em] leading-[1.1] mb-8">
+            <p className="font-serif text-5xl tracking-[-0.03em] leading-[1.1] mb-10">
               A new <SignalText>signal</SignalText>,<br />
               <span className="text-muted-foreground">hiding in plain sight.</span>
             </p>
           </ManifestoBlock>
           <ManifestoBlock delay={0.2} tuning>
-            <p className="text-2xl font-light leading-[1.5] text-foreground/90">
+            <p className="text-3xl font-light leading-[1.4] text-foreground/90">
               A cheat code to precision, authority, and resonance.
             </p>
           </ManifestoBlock>
@@ -555,21 +555,21 @@ function Hero() {
       </div>
 
       {/* The Dismissal + What Matters */}
-      <div className="flex items-center py-16 md:py-32 md:min-h-[80vh] px-6">
+      <div className="flex items-center py-20 md:py-32 md:min-h-[80vh] px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="font-serif text-4xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground">
+            <p className="font-serif text-5xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground">
               Call it GEO. AEO. SEO.<br />
               <span className="italic">Who cares.</span>
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.3} className="mt-10 md:mt-20" tuning>
-            <p className="font-serif text-4xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1]">
+          <ManifestoBlock delay={0.3} className="mt-12 md:mt-20" tuning>
+            <p className="font-serif text-5xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1]">
               What matters is <span className="animated-gradient-text">the shift:</span>
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.5} className="mt-8 md:mt-12" tuning>
-            <p className="text-2xl md:text-2xl lg:text-3xl font-light leading-[1.5] text-foreground/90 max-w-4xl">
+          <ManifestoBlock delay={0.5} className="mt-10 md:mt-12" tuning>
+            <p className="text-3xl md:text-2xl lg:text-3xl font-light leading-[1.4] text-foreground/90 max-w-4xl">
               a new intelligence layer that finally serves as the foundation for the best briefs we've ever built.
             </p>
           </ManifestoBlock>
@@ -589,17 +589,17 @@ function Hero() {
       </div>
 
       {/* The Resolution */}
-      <div className="flex items-center py-16 md:py-32 md:min-h-[90vh] px-6">
+      <div className="flex items-center py-20 md:py-32 md:min-h-[90vh] px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="font-serif text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.05]">
+            <p className="font-serif text-5xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.05]">
               Add it up and you get<br />
               <span className="animated-gradient-text">a new operating system</span><br />
               for communications.
             </p>
           </ManifestoBlock>
-          <ManifestoBlock delay={0.3} className="mt-10 md:mt-16" tuning>
-            <p className="text-2xl md:text-2xl lg:text-3xl font-light leading-[1.5] text-muted-foreground max-w-3xl">
+          <ManifestoBlock delay={0.3} className="mt-12 md:mt-16" tuning>
+            <p className="text-3xl md:text-2xl lg:text-3xl font-light leading-[1.4] text-muted-foreground max-w-3xl">
               A new standard, arriving just in time.<br />
               Built for the now, the near, and what comes next.
             </p>
@@ -608,10 +608,10 @@ function Hero() {
       </div>
 
       {/* The Punchline */}
-      <div id="truth" className="flex flex-col items-center justify-center py-20 md:py-32 md:min-h-[80vh] px-6 text-center">
+      <div id="truth" className="flex flex-col items-center justify-center py-24 md:py-32 md:min-h-[80vh] px-6 text-center">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="font-serif text-6xl md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.04em] leading-[0.9] animated-gradient-text">
+            <p className="font-serif text-7xl md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.04em] leading-[0.9] animated-gradient-text">
               Truth over<br />tradition.
             </p>
           </ManifestoBlock>
