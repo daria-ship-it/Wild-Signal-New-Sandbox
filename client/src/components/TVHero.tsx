@@ -767,7 +767,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           top: 100px;
           right: 24px;
           font-family: 'Courier New', monospace;
-          font-size: 11px;
+          font-size: 19px;
           letter-spacing: 2px;
           text-transform: lowercase;
           color: rgba(232, 224, 213, 0.4);
