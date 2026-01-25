@@ -303,7 +303,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           padding-bottom: 5vh;
           overflow: hidden;
           position: relative;
-          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='20' viewBox='0 0 16 20'%3E%3Cpath d='M0 0 L0 16 L4 12 L7 19 L9 18 L6 11 L11 11 Z' fill='%23E8846B'/%3E%3C/svg%3E") 0 0, auto;
+          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18' viewBox='0 0 12 18'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='0' y='3' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='0' y='6' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='3' y='6' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='0' y='9' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='6' y='9' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='0' y='12' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%23E8846B'/%3E%3Crect x='0' y='15' width='3' height='3' fill='%23E8846B'/%3E%3C/svg%3E") 0 0, auto !important;
         }
 
         .tv-hero-container::before {

@@ -13,6 +13,7 @@ export function CustomCursor({ style = "gradient-dot" }: CustomCursorProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isOverTVHero, setIsOverTVHero] = useState(false);
   const trailRef = useRef<{ x: number; y: number }[]>([]);
 
   useEffect(() => {
@@ -30,6 +31,10 @@ export function CustomCursor({ style = "gradient-dot" }: CustomCursorProps) {
     const handleMouseMove = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
       setIsVisible(true);
+      
+      // Check if over TV hero section
+      const target = e.target as HTMLElement;
+      setIsOverTVHero(!!target.closest('.tv-hero-container'));
       
       if (style === "trail") {
         trailRef.current = [{ x: e.clientX, y: e.clientY }, ...trailRef.current.slice(0, 7)];
@@ -70,7 +75,7 @@ export function CustomCursor({ style = "gradient-dot" }: CustomCursorProps) {
     };
   }, [isMobile, style]);
 
-  if (isMobile || !isVisible) return null;
+  if (isMobile || !isVisible || isOverTVHero) return null;
 
   const cursorStyles: Record<CursorStyle, JSX.Element> = {
     "gradient-dot": (
