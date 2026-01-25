@@ -112,6 +112,17 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const tuneChannel = useCallback((direction: 'up' | 'down') => {
     if (isGlitching) return;
     
+    // If at channel 7 and trying to tune up, enter the site instead of looping
+    if (currentChannel === 7 && direction === 'up' && onEnter) {
+      onEnter();
+      return;
+    }
+    
+    // If at channel 0 and trying to tune down, do nothing (no wrap)
+    if (currentChannel === 0 && direction === 'down') {
+      return;
+    }
+    
     // Play static sound
     const audio = new Audio(tuneSound);
     audio.volume = 0.3;
@@ -126,8 +137,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
     setTimeout(() => {
       setCurrentChannel((prev) => {
         const next = direction === 'up' 
-          ? (prev < CHANNELS.length - 1 ? prev + 1 : 0)
-          : (prev > 0 ? prev - 1 : CHANNELS.length - 1);
+          ? Math.min(prev + 1, CHANNELS.length - 1)
+          : Math.max(prev - 1, 0);
         
         // Track if user tunes away from channel 7
         if (prev === 7 && next !== 7) {
@@ -143,7 +154,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
       setIsGlitching(false);
       setShowFlash(false);
     }, 600);
-  }, [isGlitching]);
+  }, [isGlitching, currentChannel, onEnter]);
 
   // Auto-enter when reaching "Truth over tradition" (channel 7) after tuning
   useEffect(() => {
