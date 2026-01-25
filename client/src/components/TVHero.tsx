@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import tvImage from '../assets/tv-hero-flat.jpg';
 
 const EDITOR_MODE = false; // Set to TRUE to re-enable position editor
+const KNOB_DEBUG = true; // Set to TRUE to see the knob click zone
 
 const CHANNELS = [
   "Our industry doesn't need another rebrand.",
@@ -30,6 +31,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const [showStatic, setShowStatic] = useState(false);
   const [isRolling, setIsRolling] = useState(false);
   const [showFlash, setShowFlash] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   // Editor state - Position
   const containerRef = useRef<HTMLDivElement>(null);
@@ -104,6 +106,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const tuneChannel = useCallback((direction: 'up' | 'down') => {
     if (isGlitching) return;
     
+    setHasInteracted(true);
     setShowStatic(true);
     setIsGlitching(true);
     setIsRolling(true);
@@ -207,6 +210,22 @@ export function TVHero({ onEnter }: TVHeroProps) {
           </div>
 
         </div>
+
+        {/* Invisible Knob Hotspot - click to tune */}
+        <div 
+          className={`knob-hotspot ${KNOB_DEBUG ? 'debug' : ''}`}
+          onClick={() => tuneChannel('up')}
+          onContextMenu={(e) => { e.preventDefault(); tuneChannel('down'); }}
+          title="Click to tune (right-click for previous)"
+          data-testid="knob-hotspot"
+        />
+
+        {/* Interaction Hint - disappears after first use */}
+        {!hasInteracted && (
+          <div className="interaction-hint">
+            ← CLICK DIAL TO TUNE →
+          </div>
+        )}
       </div>
 
       <div className="controls">
@@ -329,6 +348,47 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           );
           pointer-events: none;
           z-index: 50;
+        }
+
+        .knob-hotspot {
+          position: absolute;
+          z-index: 100;
+          cursor: pointer;
+          /* Position over the knobs - tweak these! */
+          top: 38%;
+          right: 14%;
+          width: 8%;
+          height: 30%;
+          border-radius: 4px;
+        }
+
+        .knob-hotspot:active {
+          transform: scale(0.98);
+        }
+
+        .knob-hotspot.debug {
+          background: rgba(255, 0, 0, 0.5);
+        }
+
+        .interaction-hint {
+          position: absolute;
+          bottom: 32%;
+          left: 50%;
+          transform: translateX(-50%);
+          font-family: 'Courier New', monospace;
+          font-size: 10px;
+          letter-spacing: 2px;
+          color: #4ECDC4;
+          opacity: 0.7;
+          text-shadow: 0 0 5px #4ECDC4;
+          pointer-events: none;
+          z-index: 90;
+          animation: hintBlink 2s infinite;
+        }
+
+        @keyframes hintBlink {
+          0%, 100% { opacity: 0.3; }
+          50% { opacity: 0.8; }
         }
 
         .screen-bg {

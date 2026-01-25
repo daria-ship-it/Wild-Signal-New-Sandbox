@@ -1,0 +1,178 @@
+import React, { useState } from 'react';
+import styled, { css, keyframes } from 'styled-components';
+
+const CHANNELS = [
+  "Our industry doesn't need another rebrand.",
+  "It needs a correction.",
+  "We gave in to vanity metrics.",
+  "There's a new signal, hiding in plain sight.",
+  "Call it GEO. AEO. SEO. Who cares.",
+  "It's a cheat code for precision.",
+  "Truth over tradition."
+];
+
+export default function TVHero() {
+  const [channelIndex, setChannelIndex] = useState(0);
+  const [isTuning, setIsTuning] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
+
+  // LOGIC FIX: Explicit Next/Prev directions
+  const changeChannel = (direction: 'next' | 'prev') => {
+    if (isTuning) return;
+    
+    setHasInteracted(true);
+    setIsTuning(true);
+
+    // Chaos wait
+    setTimeout(() => {
+      setChannelIndex((prev) => {
+        if (direction === 'next') {
+          return (prev + 1) % CHANNELS.length;
+        } else {
+          // If at 0, loop back to end, otherwise go down 1
+          return prev === 0 ? CHANNELS.length - 1 : prev - 1;
+        }
+      });
+    }, 200);
+
+    setTimeout(() => setIsTuning(false), 600); 
+  };
+
+  return (
+    <Stage>
+      <TVWrapper>
+        <TVImage src="/assets/tv-hero-flat.jpg" alt="Wild Signal TV" />
+        
+        {/* THE SCREEN CONTENT */}
+        <ScreenContainer>
+          <Content $isTuning={isTuning}>
+            {isTuning ? <StaticNoise /> : CHANNELS[channelIndex]}
+          </Content>
+          <Scanlines />
+          <GlassReflection />
+        </ScreenContainer>
+
+        {/* OPTION 1: THE INVISIBLE KNOB HOTSPOT */}
+        {/* Placed over the right-side control panel of your image */}
+        <KnobHotspot 
+          onClick={() => changeChannel('next')} 
+          onContextMenu={(e) => { e.preventDefault(); changeChannel('prev'); }}
+          title="Click to Tune Next (Right Click for Prev)"
+        />
+
+        {/* THE HINT (Disappears after first click) */}
+        {!hasInteracted && (
+          <InteractionHint>
+            &larr; ADJUST TRACKING &rarr;
+          </InteractionHint>
+        )}
+
+      </TVWrapper>
+
+      {/* FOOTER: Just the channel number, no buttons */}
+      <ChannelDisplay>CH 0{channelIndex + 1}</ChannelDisplay>
+    </Stage>
+  );
+}
+
+// --- STYLES ---
+
+/* 1. KNOB HOTSPOT: The Invisible Interface */
+const KnobHotspot = styled.div`
+  position: absolute;
+  z-index: 100;
+  cursor: pointer; /* The Hand Icon */
+  
+  /* POSITIONING OVER THE KNOBS */
+  /* These are estimates based on your image - tweak if needed! */
+  top: 30%;
+  right: 22%; /* The knobs are on the right side */
+  width: 10%;
+  height: 40%;
+  
+  /* DEBUG: Uncomment to see where the click zone is */
+  /* background: rgba(255, 0, 0, 0.3); */
+
+  &:active {
+    /* Visual feedback when clicking the "invisible" knob */
+    transform: scale(0.98); 
+  }
+`;
+
+const InteractionHint = styled.div`
+  position: absolute;
+  bottom: 25%; /* Floats near the bottom of the TV */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #3f3;
+  opacity: 0.6;
+  text-shadow: 0 0 5px #3f3;
+  pointer-events: none;
+  z-index: 90;
+  
+  animation: blink 2s infinite;
+  @keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.7; } }
+`;
+
+const ChannelDisplay = styled.div`
+  position: absolute;
+  bottom: 5vh;
+  font-family: 'Courier New', monospace;
+  color: #444;
+  font-size: 14px;
+  letter-spacing: 2px;
+`;
+
+// ... (Keep Stage, TVWrapper, TVImage, ScreenContainer, Content, StaticNoise, Scanlines exactly as they were in your last working version) ...
+// RE-PASTE THOSE STYLES HERE from your previous file.
+// I am omitting them for brevity, but DO NOT DELETE THEM.
+
+/* Add this subtle glass reflection if you don't have it */
+const GlassReflection = styled.div`
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 20;
+`;
+
+// --- RESTORE PREVIOUS STYLES BELOW THIS LINE ---
+// (Paste your ScreenContainer, Content, etc here)
+const Stage = styled.div`
+  background: #000; min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; overflow: hidden; position: relative;
+  &::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 15vh; background: linear-gradient(to bottom, #000 20%, transparent 100%); z-index: 20; pointer-events: none; }
+`;
+const TVWrapper = styled.div`
+  position: relative; width: 100vw; max-width: none; margin-top: -10vh; display: flex; justify-content: center;
+  mask-image: radial-gradient(circle at 50% 40%, black 30%, transparent 85%);
+`;
+const TVImage = styled.img`
+  width: 100%; height: auto; display: block; user-select: none; pointer-events: none;
+`;
+const ScreenContainer = styled.div`
+  /* PASTE YOUR FINAL POSITION NUMBERS HERE */
+  position: absolute; z-index: 10;
+  top: 41.7%; left: 35.8%; width: 23.7%; height: 25.8%;
+  transform: perspective(570px) rotateX(4deg) rotateY(1.5deg);
+  display: flex; align-items: center; justify-content: center;
+  background-color: transparent; box-shadow: inset 0 0 50px rgba(0,0,0,0.9);
+`;
+const Content = styled.div<{ $isTuning: boolean }>`
+  width: 100%; font-size: clamp(10px, 1.4vw, 18px); font-family: 'Courier New', monospace; font-weight: bold;
+  line-height: 1.4; text-align: center; color: #e0ffe0; text-shadow: 0 0 5px #5cdb5c, 0 0 10px #00ff41;
+  filter: blur(0.5px) contrast(1.2); mix-blend-mode: screen; 
+  ${props => props.$isTuning && css` filter: blur(4px) contrast(2); opacity: 0.7; `}
+`;
+const StaticNoise = styled.div`
+  position: absolute; inset: 0; background-color: #e0e0e0;
+  background-image: repeating-radial-gradient(circle, #000 0, transparent 2px);
+  background-size: 6px 4px; opacity: 0.8; mix-blend-mode: hard-light; z-index: 20;
+`;
+const Scanlines = styled.div`
+  position: absolute; inset: 0; background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px; pointer-events: none;
+`;
