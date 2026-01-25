@@ -14,10 +14,10 @@ const CHANNELS = [
 
 const DEBUG = false;
 
-const SCREEN_TOP = 36;
-const SCREEN_LEFT = 37;
-const SCREEN_WIDTH = 26;
-const SCREEN_HEIGHT = 28;
+const SCREEN_TOP = 37;
+const SCREEN_LEFT = 37.5;
+const SCREEN_WIDTH = 25;
+const SCREEN_HEIGHT = 25;
 const TV_ASPECT_RATIO = 1.35;
 
 interface TVHeroProps {
@@ -229,18 +229,15 @@ export function TVHero({ onEnter }: TVHeroProps) {
         }
 
         .crt-text {
-          font-family: 'Courier New', Courier, monospace;
+          font-family: 'Courier New', monospace;
           font-weight: bold;
-          font-size: clamp(10px, 1.8vw, 20px);
-          line-height: 1.5;
+          font-size: clamp(10px, 1.4vw, 18px);
+          line-height: 1.4;
           text-align: center;
           margin: 0;
           color: #e0ffe0;
-          text-shadow: 
-            0 0 2px #5cdb5c, 
-            0 0 10px #5cdb5c, 
-            0 0 20px #00ff41;
-          filter: blur(0.6px) contrast(1.2);
+          text-shadow: 0 0 5px #5cdb5c, 0 0 10px #00ff41;
+          filter: blur(0.5px) contrast(1.2);
           mix-blend-mode: screen;
         }
 
