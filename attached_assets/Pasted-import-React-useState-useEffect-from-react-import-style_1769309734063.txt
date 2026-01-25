@@ -1,0 +1,220 @@
+import React, { useState, useEffect } from 'react';
+import styled, { keyframes, css } from 'styled-components';
+
+// --- CONFIGURATION ---
+// Change this to false once the red box lines up perfectly!
+const DEBUG_MODE = true; 
+
+const CHANNELS = [
+  "Our industry doesn't need another rebrand.",
+  "It needs a correction.",
+  "We gave in to vanity metrics.",
+  "There's a new signal, hiding in plain sight.",
+  "Call it GEO. AEO. SEO. Who cares.",
+  "It's a cheat code for precision.",
+  "Truth over tradition."
+];
+
+export default function TVHero() {
+  const [channelIndex, setChannelIndex] = useState(0);
+  const [isTuning, setIsTuning] = useState(false);
+
+  const handleTune = () => {
+    if (isTuning) return;
+    setIsTuning(true);
+    setTimeout(() => {
+      setChannelIndex((prev) => (prev + 1) % CHANNELS.length);
+      setIsTuning(false);
+    }, 500); 
+  };
+
+  return (
+    <Stage>
+      <TVWrapper>
+        {/* MAKE SURE THIS PATH MATCHES YOUR UPLOADED FILENAME */}
+        <TVImage src="/assets/tv-hero-flat.jpg" alt="Wild Signal TV" />
+        
+        <ScreenContainer $debug={DEBUG_MODE}>
+          <Scanlines />
+          <Vignette />
+          <Content $isTuning={isTuning}>
+            {isTuning ? <StaticNoise /> : CHANNELS[channelIndex]}
+          </Content>
+        </ScreenContainer>
+
+      </TVWrapper>
+
+      <Controls>
+        <TuneButton onClick={handleTune}>
+          <span>TUNE SIGNAL</span>
+          <div className="indicator" />
+        </TuneButton>
+        <ChannelIndicator>CH 0{channelIndex + 1}</ChannelIndicator>
+      </Controls>
+    </Stage>
+  );
+}
+
+// --- STYLING ---
+
+const Stage = styled.div`
+  background: #080808; /* Matches the dark floor of your image */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+`;
+
+const TVWrapper = styled.div`
+  position: relative;
+  width: 90vw;
+  max-width: 1100px; /* Limits size on huge screens */
+  display: flex;
+  justify-content: center;
+`;
+
+const TVImage = styled.img`
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+`;
+
+// THIS IS THE CRITICAL PART - THE SCREEN POSITION
+const ScreenContainer = styled.div<{ $debug?: boolean }>`
+  position: absolute;
+  z-index: 10;
+  
+  /* VISUAL ESTIMATES BASED ON YOUR UPLOADED IMAGE */
+  top: 31%;    
+  left: 32.5%; 
+  width: 35%; 
+  height: 42%;
+  
+  /* VISUAL FIXES */
+  border-radius: 40% / 10%; /* Subtle curve to match CRT glass shape */
+  overflow: hidden;
+  background-color: #0a0a0a; /* Dark glass background */
+  
+  /* DEBUG BORDER - Remove via config constant at top */
+  ${props => props.$debug && `border: 2px solid red; box-shadow: 0 0 20px red;`}
+`;
+
+// --- VISUAL EFFECTS ---
+
+const textGlow = keyframes`
+  0% { text-shadow: 0 0 2px #3f3, 0 0 10px #3f3; opacity: 0.95; }
+  50% { text-shadow: 0 0 5px #3f3, 0 0 20px #3f3; opacity: 0.8; }
+  100% { text-shadow: 0 0 2px #3f3, 0 0 10px #3f3; opacity: 0.95; }
+`;
+
+const Content = styled.div<{ $isTuning: boolean }>`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10%;
+  
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: clamp(12px, 2vw, 24px);
+  line-height: 1.4;
+  text-align: center;
+  color: #aaffaa;
+  text-transform: uppercase;
+  
+  /* The Glow */
+  animation: ${textGlow} 4s infinite;
+  
+  /* Tuning Shake Effect */
+  ${props => props.$isTuning && css`
+    transform: scale(1.02) skewX(2deg);
+    filter: blur(2px);
+  `}
+`;
+
+const Vignette = styled.div`
+  position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(0,0,0,0) 50%, rgba(0,0,0,0.8) 100%);
+  z-index: 5;
+  pointer-events: none;
+`;
+
+const Scanlines = styled.div`
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,0,0,0.3) 50%,
+    rgba(0,0,0,0.3)
+  );
+  background-size: 100% 4px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.6;
+`;
+
+const StaticNoise = styled.div`
+  width: 100%; height: 100%;
+  background-color: #111;
+  background-image: repeating-radial-gradient(circle, #fff 0, #111 2px);
+  background-size: 10px 10px;
+  animation: noise 0.1s infinite;
+  opacity: 0.4;
+  
+  @keyframes noise {
+    0% { background-position: 0 0; }
+    100% { background-position: 10px 10px; }
+  }
+`;
+
+const Controls = styled.div`
+  margin-top: -5%; /* Pull controls up slightly to overlap floor */
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+`;
+
+const TuneButton = styled.button`
+  background: transparent;
+  border: 1px solid #333;
+  color: #666;
+  padding: 12px 30px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &:hover {
+    border-color: #3f3;
+    color: #3f3;
+    box-shadow: 0 0 15px rgba(51, 255, 51, 0.2);
+    
+    .indicator { background: #3f3; box-shadow: 0 0 10px #3f3; }
+  }
+
+  .indicator {
+    width: 8px; height: 8px;
+    background: #333;
+    border-radius: 50%;
+    transition: all 0.3s;
+  }
+`;
+
+const ChannelIndicator = styled.div`
+  color: #444;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+`;

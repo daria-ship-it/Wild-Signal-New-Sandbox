@@ -14,10 +14,10 @@ const CHANNELS = [
 
 const DEBUG = true;
 
-const SCREEN_TOP = 28;
-const SCREEN_LEFT = 12;
-const SCREEN_WIDTH = 52;
-const SCREEN_HEIGHT = 48;
+const SCREEN_TOP = 31;
+const SCREEN_LEFT = 32.5;
+const SCREEN_WIDTH = 35;
+const SCREEN_HEIGHT = 42;
 const TV_ASPECT_RATIO = 1.35;
 
 interface TVHeroProps {
@@ -78,7 +78,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
             left: `${SCREEN_LEFT}%`,
             width: `${SCREEN_WIDTH}%`,
             height: `${SCREEN_HEIGHT}%`,
-            borderRadius: '3px',
+            borderRadius: '40% / 10%',
             overflow: 'hidden',
             border: DEBUG ? '2px solid red' : 'none',
           }}
