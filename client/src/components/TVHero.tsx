@@ -140,16 +140,16 @@ export function TVHero({ onEnter }: TVHeroProps) {
         className="tv-unit"
         style={{
           width: '100vw',
-          maxWidth: '1400px',
+          maxWidth: 'none',
           aspectRatio: TV_ASPECT_RATIO,
           backgroundImage: `url(${tvImage})`,
           backgroundSize: 'contain',
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'center',
           position: 'relative',
-          margin: '0 auto',
-          maskImage: 'radial-gradient(circle at center, black 30%, transparent 70%)',
-          WebkitMaskImage: 'radial-gradient(circle at center, black 30%, transparent 70%)',
+          marginTop: '-10vh',
+          maskImage: 'radial-gradient(circle at 50% 40%, black 30%, transparent 85%)',
+          WebkitMaskImage: 'radial-gradient(circle at 50% 40%, black 30%, transparent 85%)',
         }}
       >
         <div
