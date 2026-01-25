@@ -1190,12 +1190,13 @@ export default function Home() {
   useEffect(() => {
     // Only scroll to truth if user came from TV experience (desktop)
     if (!showIntro && cameFromTV) {
+      // Immediate scroll to ensure we start at truth section
       setTimeout(() => {
         const truthSection = document.getElementById('truth');
         if (truthSection) {
-          truthSection.scrollIntoView({ behavior: 'instant' });
+          truthSection.scrollIntoView({ behavior: 'instant', block: 'center' });
         }
-      }, 900);
+      }, 50);
     }
   }, [showIntro, cameFromTV]);
 
