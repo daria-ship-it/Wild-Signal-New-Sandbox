@@ -83,8 +83,8 @@ export default function ContactPage() {
       <div className="scanlines" />
       <HamburgerMenu />
       
-      {/* Site Logo - fixed top left */}
-      <div className="fixed top-6 left-6 z-50">
+      {/* Site Logo - fixed top left with breathing room */}
+      <div className="fixed top-4 left-4 z-50">
         <SiteLogo />
       </div>
 

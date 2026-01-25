@@ -365,6 +365,20 @@ export function TVHero({ onEnter }: TVHeroProps) {
     }
   }, [currentChannel, hasInteracted, onEnter, playEnterSound]);
 
+  // Auto-tune every 2.5 seconds if user is inactive
+  useEffect(() => {
+    if (!zoomComplete || isGlitching) return;
+    
+    const autoTuneTimer = setInterval(() => {
+      // Only auto-tune if not currently glitching and not at final channel
+      if (!isGlitching && currentChannel < 7) {
+        tuneChannel('up');
+      }
+    }, 2500);
+    
+    return () => clearInterval(autoTuneTimer);
+  }, [zoomComplete, isGlitching, currentChannel, tuneChannel]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowUp' || e.key === 'ArrowRight') tuneChannel('up');
@@ -726,11 +740,12 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         .tv-hero-container::after {
           content: '';
           position: absolute;
-          inset: 0;
+          inset: -20%;
           background: radial-gradient(
-            circle at center, 
-            transparent 50%, 
-            black 100%
+            ellipse 60% 50% at center, 
+            transparent 30%, 
+            rgba(0,0,0,0.4) 50%,
+            black 80%
           );
           pointer-events: none;
           z-index: 50;
