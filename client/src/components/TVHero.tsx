@@ -146,10 +146,24 @@ export function TVHero({ onEnter }: TVHeroProps) {
           align-items: center;
           justify-content: center;
           min-height: 100vh;
-          background: #020202;
+          background: #000;
           padding: 2rem;
           padding-bottom: 5vh;
           overflow: hidden;
+          position: relative;
+        }
+
+        .tv-hero-container::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(
+            circle at center, 
+            transparent 50%, 
+            black 100%
+          );
+          pointer-events: none;
+          z-index: 50;
         }
 
         .screen-bg {
