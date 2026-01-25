@@ -238,12 +238,10 @@ export function TVHero({ onEnter }: TVHeroProps) {
           data-testid="knob-hotspot"
         />
 
-        {/* Interaction Hint - disappears after first use */}
-        {!hasInteracted && (
-          <div className="interaction-hint">
-            ← CLICK DIAL TO TUNE →
-          </div>
-        )}
+        {/* Skip link for impatient visitors */}
+        <div className="skip-link" onClick={onEnter} data-testid="skip-link">
+          skip
+        </div>
       </div>
 
       <div className="controls">
@@ -375,8 +373,8 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           /* Position aligned with screen, cinched 20% */
           top: 33%;
           left: 62%;
-          width: 6.4%;
-          height: 24%;
+          width: 6.1%;
+          height: 22.8%;
         }
 
         .knob-hotspot:active {
@@ -408,25 +406,22 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           }
         }
 
-        .interaction-hint {
+        .skip-link {
           position: absolute;
-          bottom: 32%;
-          left: 50%;
-          transform: translateX(-50%);
+          bottom: 8%;
+          right: 5%;
           font-family: 'Courier New', monospace;
-          font-size: 10px;
+          font-size: 11px;
           letter-spacing: 2px;
-          color: #4ECDC4;
-          opacity: 0.7;
-          text-shadow: 0 0 5px #4ECDC4;
-          pointer-events: none;
-          z-index: 90;
-          animation: hintBlink 2s infinite;
+          text-transform: lowercase;
+          color: rgba(232, 224, 213, 0.4);
+          cursor: pointer;
+          z-index: 100;
+          transition: color 0.2s ease;
         }
 
-        @keyframes hintBlink {
-          0%, 100% { opacity: 0.3; }
-          50% { opacity: 0.8; }
+        .skip-link:hover {
+          color: rgba(232, 224, 213, 0.8);
         }
 
         .screen-bg {
