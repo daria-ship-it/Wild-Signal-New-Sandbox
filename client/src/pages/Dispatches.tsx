@@ -133,7 +133,7 @@ export default function DispatchesPage() {
       <HamburgerMenu />
 
       {/* Hero Section */}
-      <section className="relative px-4 md:px-8 lg:px-16 pt-8 pb-16">
+      <section className="relative px-4 md:px-8 lg:px-16 pt-20 md:pt-24 pb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
