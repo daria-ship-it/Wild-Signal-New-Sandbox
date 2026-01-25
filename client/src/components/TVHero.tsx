@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import tvImage from '../assets/tv-hero-flat.jpg';
+import tuneSound from '../assets/tv-static.mp3';
 
 const EDITOR_MODE = false; // Set to TRUE to re-enable position editor
 const KNOB_DEBUG = false; // Set to TRUE to see the knob click zone
@@ -106,6 +107,11 @@ export function TVHero({ onEnter }: TVHeroProps) {
 
   const tuneChannel = useCallback((direction: 'up' | 'down') => {
     if (isGlitching) return;
+    
+    // Play static sound
+    const audio = new Audio(tuneSound);
+    audio.volume = 0.3;
+    audio.play().catch(() => {});
     
     setHasInteracted(true);
     setShowStatic(true);
@@ -245,6 +251,9 @@ export function TVHero({ onEnter }: TVHeroProps) {
         skip the show
       </div>
 
+      {/* Bottom fade to match top */}
+      <div className="bottom-fade" />
+
       {EDITOR_MODE && (
         <div className="editor-panel">
           <div className="header">KEYSTONE EDITOR</div>
@@ -329,6 +338,17 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           right: 0;
           height: 15vh;
           background: linear-gradient(to bottom, #000 20%, transparent 100%);
+          pointer-events: none;
+          z-index: 20;
+        }
+
+        .tv-hero-container .bottom-fade {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 15vh;
+          background: linear-gradient(to top, #000 20%, transparent 100%);
           pointer-events: none;
           z-index: 20;
         }
