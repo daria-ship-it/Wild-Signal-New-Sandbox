@@ -153,6 +153,23 @@ export function TVHero({ onEnter }: TVHeroProps) {
           position: relative;
         }
 
+        .tv-hero-container::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 25%;
+          background: linear-gradient(
+            to bottom,
+            #000 0%,
+            rgba(0,0,0,0.7) 40%,
+            transparent 100%
+          );
+          pointer-events: none;
+          z-index: 51;
+        }
+
         .tv-hero-container::after {
           content: '';
           position: absolute;
