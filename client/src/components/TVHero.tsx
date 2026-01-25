@@ -504,6 +504,20 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           -webkit-text-fill-color: transparent;
           background-clip: text;
           filter: drop-shadow(0 0 8px rgba(78, 205, 196, 0.6)) drop-shadow(0 0 20px rgba(78, 205, 196, 0.3));
+          animation: vhsJitter 0.15s infinite, textGlow 4s infinite ease-in-out;
+        }
+
+        @keyframes vhsJitter {
+          0%, 100% { transform: translate(0, 0) skewX(0deg); }
+          10% { transform: translate(-0.5px, 0.5px) skewX(0.1deg); }
+          20% { transform: translate(0.5px, -0.3px) skewX(-0.05deg); }
+          30% { transform: translate(-0.3px, 0px) skewX(0.08deg); }
+          40% { transform: translate(0.4px, 0.4px) skewX(-0.1deg); }
+          50% { transform: translate(-0.2px, -0.5px) skewX(0.05deg); }
+          60% { transform: translate(0.3px, 0.2px) skewX(-0.08deg); }
+          70% { transform: translate(-0.4px, 0.3px) skewX(0.1deg); }
+          80% { transform: translate(0.2px, -0.2px) skewX(-0.05deg); }
+          90% { transform: translate(-0.3px, 0.4px) skewX(0.08deg); }
         }
 
         @keyframes tvGlitch {
@@ -544,10 +558,6 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           background: white;
           animation: whiteNoiseFlash 0.2s ease-out forwards;
           z-index: 25;
-        }
-
-        .crt-text {
-          animation: textGlow 4s infinite ease-in-out;
         }
 
         .editor-panel {
