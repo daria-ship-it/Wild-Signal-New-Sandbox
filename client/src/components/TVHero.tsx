@@ -181,9 +181,12 @@ export function TVHero({ onEnter }: TVHeroProps) {
         .static-noise {
           position: absolute;
           inset: 0;
-          background-image: repeating-radial-gradient(circle, rgba(255,255,255,0.2) 0, transparent 2px);
-          background-size: 4px 4px;
-          animation: noise 0.1s infinite;
+          background-color: #e0e0e0;
+          background-image: repeating-radial-gradient(circle, #000 0, transparent 2px);
+          background-size: 6px 4px;
+          animation: noise 0.05s infinite linear;
+          opacity: 0.8;
+          mix-blend-mode: hard-light;
           z-index: 20;
         }
 
