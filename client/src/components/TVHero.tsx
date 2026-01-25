@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { Link } from 'wouter';
 import tvImage from '../assets/tv-hero-flat.jpg';
 import tuneSound from '../assets/tv-static.mp3';
+import enterSound from '../assets/seinfeld-bass.mp3';
 import logoImage from '@assets/WS_Dot-Sea_1768946693964.png';
 
 const EDITOR_MODE = false; // Set to TRUE to re-enable position editor
@@ -205,11 +206,11 @@ export function TVHero({ onEnter }: TVHeroProps) {
     };
   }, [isDragging, isResizing]);
 
-  // Gentle transition sound when entering the main site
+  // Bass riff when entering the main site
   const playEnterSound = useCallback(async () => {
     try {
       const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-      const response = await fetch(tuneSound);
+      const response = await fetch(enterSound);
       const arrayBuffer = await response.arrayBuffer();
       const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
       
@@ -220,19 +221,15 @@ export function TVHero({ onEnter }: TVHeroProps) {
       source.connect(gainNode);
       gainNode.connect(audioContext.destination);
       
-      // Gentle, fading signal - like the TV powering down peacefully
-      gainNode.gain.value = 0.15;
-      source.playbackRate.value = 0.5; // Low, slow, peaceful
+      // Full bass riff energy
+      gainNode.gain.value = 0.5;
       
       source.start(0);
       
-      // Long, graceful fade out
-      gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 1.2);
-      
-      setTimeout(() => {
-        source.stop();
+      // Let it play through naturally
+      source.onended = () => {
         audioContext.close();
-      }, 1300);
+      };
     } catch (e) {
       // Silent fail - entering works without sound
     }
