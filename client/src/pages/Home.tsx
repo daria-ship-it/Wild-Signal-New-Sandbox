@@ -1108,12 +1108,13 @@ export default function Home() {
 
   useEffect(() => {
     if (!showIntro) {
+      // Wait for the TV exit animation (800ms) plus buffer before scrolling
       setTimeout(() => {
         const truthSection = document.getElementById('truth');
         if (truthSection) {
           truthSection.scrollIntoView({ behavior: 'instant' });
         }
-      }, 150);
+      }, 900);
     }
   }, [showIntro]);
 
