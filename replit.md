@@ -38,8 +38,14 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
 ## Key Home Sections
 0. **TV Hero (Intro)** - Vintage CRT television entry point with manifesto broadcast
    - 8 channel messages users can tune through
+   - Each channel has unique transition personality:
+     - Varied static durations (200-700ms)
+     - Unique text entrance animations (fade, snap, scramble, bloom, shake, glitch, surge, reveal)
+     - Different audio volumes per transition type
+     - Selective visual effects (rolling, flash) per channel
+   - Accented words with unique animations (pulse, flicker, glow, attitude, glitch, surge, hero, fade)
+   - VHS text effects: chromatic aberration, tracking wobble, signal drift
    - "Enter the Signal" button fades out TV and reveals main content
-   - Uses tv-dark-web.jpg as TV image
 1. **Hero** - Main headline and CTA
 2. **The Mirror (01)** - GEO philosophy
 3. **The Method (02)** - Better inputs, better outcomes

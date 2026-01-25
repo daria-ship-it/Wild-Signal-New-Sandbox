@@ -8,43 +8,51 @@ import tuneSound from '../assets/tv-static.mp3';
 const EDITOR_MODE = false; // Set to TRUE to re-enable position editor
 const KNOB_DEBUG = false; // Set to TRUE to see the knob click zone
 
-// Channel content with accent markers
-// Format: { text: "full text", accents: [{ word: "word", style: "styleName" }] }
+// Channel content with accent markers and transition personalities
+// transition types: quick, slow, glitchy, smooth, dramatic, choppy, dreamy, crisp
 const CHANNELS = [
   { 
     text: "Our industry doesn't need another rebrand.",
-    accents: []
+    accents: [],
+    transition: { type: 'smooth', staticDuration: 400, textEntrance: 'fade' }
   },
   { 
     text: "It needs a correction.",
-    accents: [{ word: "correction", style: "pulse" }]
+    accents: [{ word: "correction", style: "pulse" }],
+    transition: { type: 'quick', staticDuration: 200, textEntrance: 'snap' }
   },
   { 
     text: "We gave in to vanity metrics, lazy briefs, and outdated business models.",
     accents: [
       { word: "vanity metrics", style: "flicker" },
       { word: "lazy briefs", style: "flicker" }
-    ]
+    ],
+    transition: { type: 'glitchy', staticDuration: 600, textEntrance: 'scramble' }
   },
   { 
     text: "There's a new signal, hiding in plain sight.",
-    accents: [{ word: "signal", style: "glow" }]
+    accents: [{ word: "signal", style: "glow" }],
+    transition: { type: 'dreamy', staticDuration: 500, textEntrance: 'bloom' }
   },
   { 
     text: "Call it GEO. AEO. SEO. Who cares.",
-    accents: [{ word: "Who cares.", style: "attitude" }]
+    accents: [{ word: "Who cares.", style: "attitude" }],
+    transition: { type: 'choppy', staticDuration: 300, textEntrance: 'shake' }
   },
   { 
     text: "It's a cheat code for precision and resonance.",
-    accents: [{ word: "cheat code", style: "glitch" }]
+    accents: [{ word: "cheat code", style: "glitch" }],
+    transition: { type: 'glitchy', staticDuration: 450, textEntrance: 'glitch' }
   },
   { 
     text: "An inciting incident for what comes next.",
-    accents: [{ word: "inciting incident", style: "surge" }]
+    accents: [{ word: "inciting incident", style: "surge" }],
+    transition: { type: 'dramatic', staticDuration: 700, textEntrance: 'surge' }
   },
   { 
     text: "Truth over tradition.",
-    accents: [{ word: "Truth", style: "hero" }, { word: "tradition", style: "fade" }]
+    accents: [{ word: "Truth", style: "hero" }, { word: "tradition", style: "fade" }],
+    transition: { type: 'crisp', staticDuration: 350, textEntrance: 'reveal' }
   },
 ];
 
@@ -110,6 +118,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const [hasInteracted, setHasInteracted] = useState(false);
   const [hasTunedAway, setHasTunedAway] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [textEntrance, setTextEntrance] = useState<string>('fade');
+  const [isEntering, setIsEntering] = useState(false);
 
   // Editor state - Position
   const containerRef = useRef<HTMLDivElement>(null);
@@ -195,37 +205,67 @@ export function TVHero({ onEnter }: TVHeroProps) {
       return;
     }
     
-    // Play static sound
+    // Calculate next channel to get its transition settings
+    const nextChannel = direction === 'up' 
+      ? Math.min(currentChannel + 1, CHANNELS.length - 1)
+      : Math.max(currentChannel - 1, 0);
+    
+    const transition = CHANNELS[nextChannel].transition;
+    const staticDuration = transition.staticDuration;
+    
+    // Play static sound with varied volume based on transition type
     const audio = new Audio(tuneSound);
-    audio.volume = 0.3;
+    const volumeMap: Record<string, number> = {
+      'quick': 0.2,
+      'smooth': 0.25,
+      'glitchy': 0.4,
+      'dreamy': 0.15,
+      'choppy': 0.35,
+      'dramatic': 0.45,
+      'crisp': 0.3,
+    };
+    audio.volume = volumeMap[transition.type] || 0.3;
     audio.play().catch(() => {});
     
     setHasInteracted(true);
     setShowStatic(true);
     setIsGlitching(true);
-    setIsRolling(true);
-    setShowFlash(true);
+    setTextEntrance(transition.textEntrance);
+    setIsEntering(false);
     
+    // Different effects based on transition type
+    const shouldRoll = ['glitchy', 'dramatic', 'choppy'].includes(transition.type);
+    const shouldFlash = ['quick', 'glitchy', 'crisp', 'dramatic'].includes(transition.type);
+    
+    if (shouldRoll) setIsRolling(true);
+    if (shouldFlash) setShowFlash(true);
+    
+    // Change channel partway through static
     setTimeout(() => {
-      setCurrentChannel((prev) => {
-        const next = direction === 'up' 
-          ? Math.min(prev + 1, CHANNELS.length - 1)
-          : Math.max(prev - 1, 0);
-        
-        // Track if user tunes away from channel 7
-        if (prev === 7 && next !== 7) {
-          setHasTunedAway(true);
-        }
-        return next;
-      });
-    }, 200);
+      setCurrentChannel(nextChannel);
+      
+      // Track if user tunes away from channel 7
+      if (currentChannel === 7 && nextChannel !== 7) {
+        setHasTunedAway(true);
+      }
+    }, staticDuration * 0.4);
 
+    // Clear static effects
     setTimeout(() => {
       setShowStatic(false);
       setIsRolling(false);
-      setIsGlitching(false);
       setShowFlash(false);
-    }, 600);
+    }, staticDuration * 0.7);
+    
+    // Trigger text entrance animation
+    setTimeout(() => {
+      setIsEntering(true);
+    }, staticDuration * 0.5);
+    
+    // Clear glitching state
+    setTimeout(() => {
+      setIsGlitching(false);
+    }, staticDuration);
   }, [isGlitching, currentChannel, onEnter]);
 
   // Auto-enter when reaching "Truth over tradition" (channel 7) after tuning
@@ -316,7 +356,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
           {showStatic && <div className="static-noise" />}
           {showFlash && <div className="white-flash" />}
 
-          <div className={`text-wrapper ${isGlitching ? 'glitch' : ''} ${isRolling ? 'rolling' : ''}`}>
+          <div className={`text-wrapper ${isGlitching ? 'glitch' : ''} ${isRolling ? 'rolling' : ''} ${isEntering ? `entrance-${textEntrance}` : ''}`}>
             <p className="crt-text" data-text={CHANNELS[currentChannel].text}>{renderChannelText(CHANNELS[currentChannel])}</p>
           </div>
 
@@ -1038,6 +1078,160 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         }
 
         /* ========== END ACCENT STYLES ========== */
+
+        /* ========== TEXT ENTRANCE ANIMATIONS ========== */
+        /* Each channel has a unique text entrance personality */
+        
+        /* FADE - smooth, gentle appearance */
+        .entrance-fade {
+          animation: entranceFade 0.5s ease-out forwards;
+        }
+        @keyframes entranceFade {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        /* SNAP - instant, decisive */
+        .entrance-snap {
+          animation: entranceSnap 0.15s steps(1) forwards;
+        }
+        @keyframes entranceSnap {
+          0% { opacity: 0; transform: scale(1.02); }
+          100% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* SCRAMBLE - glitchy letter arrival */
+        .entrance-scramble {
+          animation: entranceScramble 0.4s ease-out forwards;
+        }
+        @keyframes entranceScramble {
+          0% { 
+            opacity: 0; 
+            filter: blur(4px);
+            transform: translateX(-5px);
+          }
+          25% { 
+            opacity: 0.5; 
+            filter: blur(2px);
+            transform: translateX(3px);
+          }
+          50% { 
+            opacity: 0.8; 
+            filter: blur(1px);
+            transform: translateX(-2px);
+          }
+          100% { 
+            opacity: 1; 
+            filter: blur(0);
+            transform: translateX(0);
+          }
+        }
+        
+        /* BLOOM - dreamy, soft expansion */
+        .entrance-bloom {
+          animation: entranceBloom 0.6s ease-out forwards;
+        }
+        @keyframes entranceBloom {
+          0% { 
+            opacity: 0; 
+            filter: blur(8px) brightness(1.5);
+            transform: scale(0.95);
+          }
+          60% { 
+            opacity: 0.9; 
+            filter: blur(2px) brightness(1.2);
+            transform: scale(1.01);
+          }
+          100% { 
+            opacity: 1; 
+            filter: blur(0) brightness(1);
+            transform: scale(1);
+          }
+        }
+        
+        /* SHAKE - jittery, nervous energy */
+        .entrance-shake {
+          animation: entranceShake 0.35s ease-out forwards;
+        }
+        @keyframes entranceShake {
+          0% { opacity: 0; transform: translateX(-3px); }
+          20% { opacity: 0.4; transform: translateX(3px); }
+          40% { opacity: 0.6; transform: translateX(-2px); }
+          60% { opacity: 0.8; transform: translateX(2px); }
+          80% { opacity: 0.9; transform: translateX(-1px); }
+          100% { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* GLITCH - digital corruption */
+        .entrance-glitch {
+          animation: entranceGlitch 0.45s steps(4) forwards;
+        }
+        @keyframes entranceGlitch {
+          0% { 
+            opacity: 0; 
+            filter: blur(3px);
+            clip-path: inset(20% 0 40% 0);
+          }
+          25% { 
+            opacity: 0.6; 
+            filter: blur(2px);
+            clip-path: inset(60% 0 10% 0);
+          }
+          50% { 
+            opacity: 0.8; 
+            filter: blur(1px);
+            clip-path: inset(10% 0 50% 0);
+          }
+          75% { 
+            opacity: 0.9; 
+            filter: blur(0.5px);
+            clip-path: inset(40% 0 20% 0);
+          }
+          100% { 
+            opacity: 1; 
+            filter: blur(0);
+            clip-path: none;
+          }
+        }
+        
+        /* SURGE - powerful, building momentum */
+        .entrance-surge {
+          animation: entranceSurge 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes entranceSurge {
+          0% { 
+            opacity: 0; 
+            transform: translateY(8px) scale(0.98);
+            filter: brightness(0.8);
+          }
+          50% { 
+            opacity: 0.7; 
+            transform: translateY(-2px) scale(1.01);
+            filter: brightness(1.3);
+          }
+          100% { 
+            opacity: 1; 
+            transform: translateY(0) scale(1);
+            filter: brightness(1);
+          }
+        }
+        
+        /* REVEAL - theatrical unveiling */
+        .entrance-reveal {
+          animation: entranceReveal 0.4s ease-out forwards;
+        }
+        @keyframes entranceReveal {
+          0% { 
+            opacity: 0;
+            clip-path: inset(0 100% 0 0);
+          }
+          100% { 
+            opacity: 1;
+            clip-path: inset(0 0 0 0);
+          }
+        }
+
+        /* ========== END TEXT ENTRANCE ANIMATIONS ========== */
 
         .text-wrapper.rolling {
           animation: verticalRoll 0.2s linear infinite;
