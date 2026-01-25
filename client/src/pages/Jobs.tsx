@@ -184,11 +184,11 @@ export default function JobsPage() {
 
           {/* Lead With Your Core */}
           <div className="text-center pt-20 pb-10 max-w-3xl mx-auto">
-            <h2 className="font-serif text-2xl md:text-4xl font-bold text-foreground/90 mb-6">
-              Lead With Your Major. Support With Your Minor.
+            <h2 className="font-serif text-2xl md:text-4xl font-bold text-foreground/90 mb-3">
+              Lead With Your Major.
             </h2>
             <p className="text-lg text-foreground/70 leading-relaxed mb-6">
-              Creatives will lead calls. Connections will concept ideas.
+              Support with your minor. Creatives will lead calls. Connections will concept ideas.
             </p>
             <p className="text-lg font-semibold leading-relaxed flex flex-wrap justify-center gap-x-2 gap-y-1">
               <span className="hover:text-orange-500 hover:drop-shadow-[0_0_8px_rgba(249,115,22,0.6)] transition-all duration-300 cursor-default">Everyone builds.</span>
