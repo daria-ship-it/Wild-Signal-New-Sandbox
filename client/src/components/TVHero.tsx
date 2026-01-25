@@ -764,7 +764,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
 
         .skip-link {
           position: fixed;
-          top: 76px;
+          top: 100px;
           right: 24px;
           font-family: 'Courier New', monospace;
           font-size: 11px;
@@ -782,7 +782,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         
         @media (min-width: 768px) {
           .skip-link {
-            top: 92px;
+            top: 120px;
             right: 28px;
           }
         }
