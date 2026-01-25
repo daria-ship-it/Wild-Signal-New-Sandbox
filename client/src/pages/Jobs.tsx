@@ -131,37 +131,47 @@ export default function JobsPage() {
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8">
-            {/* Creative Card */}
+            {/* Creative Card - HUD Style */}
             <motion.div 
-              className="group relative bg-foreground/5 border border-foreground/10 hover:border-orange-500/50 rounded-lg p-6 transition-all duration-500"
-              whileHover={{ y: -4 }}
+              className="group relative border border-orange-500/30 hover:border-orange-500/70 p-6 transition-all duration-500 hover:shadow-[0_0_30px_-10px_rgba(249,115,22,0.3)]"
+              whileHover={{ y: -2 }}
             >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-transparent opacity-50 group-hover:opacity-100 transition-opacity rounded-t-lg" />
+              {/* HUD Corners */}
+              <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-orange-500/50 group-hover:border-orange-500 transition-colors" />
+              <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-orange-500/50 group-hover:border-orange-500 transition-colors" />
+              <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-orange-500/50 group-hover:border-orange-500 transition-colors" />
+              <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-orange-500/50 group-hover:border-orange-500 transition-colors" />
+              
               <div className="flex items-center gap-3 mb-4">
                 <Sparkles className="w-5 h-5 text-orange-500" />
-                <h3 className="text-lg font-bold text-foreground">Creative</h3>
+                <h3 className="text-lg font-bold text-orange-500 font-mono tracking-wider uppercase">Creative</h3>
               </div>
               <p className="text-foreground/70 mb-4 text-sm">You own the visual craft. You design, concept, and build the output.</p>
-              <ul className="space-y-2 text-sm text-foreground/50">
-                <li className="flex gap-3"><span className="text-orange-500">•</span> Design, video, & brand content</li>
-                <li className="flex gap-3"><span className="text-orange-500">•</span> End-to-end visual ownership</li>
+              <ul className="space-y-2 text-sm text-foreground/50 font-mono">
+                <li className="flex gap-3"><span className="text-orange-500">&gt;</span> Design, video, & brand content</li>
+                <li className="flex gap-3"><span className="text-orange-500">&gt;</span> End-to-end visual ownership</li>
               </ul>
             </motion.div>
 
-            {/* Connections Card */}
+            {/* Connections Card - HUD Style */}
             <motion.div 
-              className="group relative bg-foreground/5 border border-foreground/10 hover:border-orange-500/50 rounded-lg p-6 transition-all duration-500"
-              whileHover={{ y: -4 }}
+              className="group relative border border-orange-500/30 hover:border-orange-500/70 p-6 transition-all duration-500 hover:shadow-[0_0_30px_-10px_rgba(249,115,22,0.3)]"
+              whileHover={{ y: -2 }}
             >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-transparent opacity-50 group-hover:opacity-100 transition-opacity rounded-t-lg" />
+              {/* HUD Corners */}
+              <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-orange-500/50 group-hover:border-orange-500 transition-colors" />
+              <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-orange-500/50 group-hover:border-orange-500 transition-colors" />
+              <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-orange-500/50 group-hover:border-orange-500 transition-colors" />
+              <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-orange-500/50 group-hover:border-orange-500 transition-colors" />
+              
               <div className="flex items-center gap-3 mb-4">
                 <Layers className="w-5 h-5 text-orange-500" />
-                <h3 className="text-lg font-bold text-foreground">Connections</h3>
+                <h3 className="text-lg font-bold text-orange-500 font-mono tracking-wider uppercase">Connections</h3>
               </div>
               <p className="text-foreground/70 mb-4 text-sm">You own the operation. You manage the client, the media, and the metrics.</p>
-              <ul className="space-y-2 text-sm text-foreground/50">
-                <li className="flex gap-3"><span className="text-orange-500">•</span> Client & Influencer management</li>
-                <li className="flex gap-3"><span className="text-orange-500">•</span> Measurement & Ops ownership</li>
+              <ul className="space-y-2 text-sm text-foreground/50 font-mono">
+                <li className="flex gap-3"><span className="text-orange-500">&gt;</span> Client & Influencer management</li>
+                <li className="flex gap-3"><span className="text-orange-500">&gt;</span> Measurement & Ops ownership</li>
               </ul>
             </motion.div>
           </div>
