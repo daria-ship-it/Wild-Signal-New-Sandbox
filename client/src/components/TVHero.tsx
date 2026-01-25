@@ -373,7 +373,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           z-index: 100;
           cursor: pointer;
           /* Position aligned with screen, cinched 20% */
-          top: 40%;
+          top: 36%;
           left: 62%;
           width: 6.4%;
           height: 24%;
