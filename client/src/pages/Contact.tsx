@@ -46,6 +46,7 @@ export default function ContactPage() {
 
   useEffect(() => {
     updateSeoTags();
+    window.scrollTo(0, 0);
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
