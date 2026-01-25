@@ -32,6 +32,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
   const [isRolling, setIsRolling] = useState(false);
   const [showFlash, setShowFlash] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [hasTunedAway, setHasTunedAway] = useState(false);
 
   // Editor state - Position
   const containerRef = useRef<HTMLDivElement>(null);
@@ -114,8 +115,15 @@ export function TVHero({ onEnter }: TVHeroProps) {
     
     setTimeout(() => {
       setCurrentChannel((prev) => {
-        if (direction === 'up') return prev < CHANNELS.length - 1 ? prev + 1 : 0;
-        return prev > 0 ? prev - 1 : CHANNELS.length - 1;
+        const next = direction === 'up' 
+          ? (prev < CHANNELS.length - 1 ? prev + 1 : 0)
+          : (prev > 0 ? prev - 1 : CHANNELS.length - 1);
+        
+        // Track if user tunes away from channel 7
+        if (prev === 7 && next !== 7) {
+          setHasTunedAway(true);
+        }
+        return next;
       });
     }, 200);
 
@@ -126,6 +134,16 @@ export function TVHero({ onEnter }: TVHeroProps) {
       setShowFlash(false);
     }, 600);
   }, [isGlitching]);
+
+  // Auto-enter when returning to "Truth over tradition" (channel 7)
+  useEffect(() => {
+    if (hasTunedAway && currentChannel === 7 && onEnter) {
+      const timer = setTimeout(() => {
+        onEnter();
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [currentChannel, hasTunedAway, onEnter]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -367,6 +385,27 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
 
         .knob-hotspot.debug {
           background: rgba(255, 0, 0, 0.5);
+        }
+
+        .knob-hotspot::before {
+          content: '';
+          position: absolute;
+          inset: -8px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(78, 205, 196, 0.4) 0%, transparent 70%);
+          animation: knobPulse 2.5s ease-in-out infinite;
+          pointer-events: none;
+        }
+
+        @keyframes knobPulse {
+          0%, 100% { 
+            opacity: 0.3; 
+            transform: scale(0.9);
+          }
+          50% { 
+            opacity: 0.7; 
+            transform: scale(1.1);
+          }
         }
 
         .interaction-hint {
