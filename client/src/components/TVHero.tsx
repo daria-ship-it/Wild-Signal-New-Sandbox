@@ -14,10 +14,10 @@ const CHANNELS = [
 
 const DEBUG = false;
 
-const SCREEN_TOP = 34;
-const SCREEN_LEFT = 36;
-const SCREEN_WIDTH = 28;
-const SCREEN_HEIGHT = 33;
+const SCREEN_TOP = 36;
+const SCREEN_LEFT = 36.5;
+const SCREEN_WIDTH = 27;
+const SCREEN_HEIGHT = 30;
 const TV_ASPECT_RATIO = 1.35;
 
 interface TVHeroProps {
