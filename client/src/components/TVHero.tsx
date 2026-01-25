@@ -125,7 +125,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
           className="tune-btn"
           data-testid="button-tune"
         >
-          ◀ TUNE ▶
+          TUNE
         </button>
         
         <button
@@ -133,7 +133,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
           className="enter-btn"
           data-testid="button-enter-signal"
         >
-          ENTER THE SIGNAL →
+          Enter the Signal
         </button>
       </div>
 
@@ -254,57 +254,93 @@ export function TVHero({ onEnter }: TVHeroProps) {
         }
 
         .channel-display {
-          margin-top: 1.5rem;
-          font-family: 'Space Mono', monospace;
-          font-size: 0.9rem;
-          color: #e8e0d5;
-          letter-spacing: 0.15em;
+          display: none;
         }
 
         .controls {
+          position: absolute;
+          bottom: 8%;
+          z-index: 60;
           display: flex;
-          gap: 1rem;
-          margin-top: 1rem;
+          flex-direction: column;
+          align-items: center;
+          gap: 1.5rem;
+          font-family: 'Courier New', monospace;
+          text-transform: uppercase;
+          letter-spacing: 3px;
         }
 
         .tune-btn {
-          font-family: 'Space Mono', monospace;
-          font-size: 0.85rem;
-          letter-spacing: 0.1em;
-          padding: 0.75rem 1.5rem;
-          border: 1px solid #e8e0d5;
           background: transparent;
-          color: #e8e0d5;
+          border: none;
+          color: #444;
+          font-family: 'Courier New', monospace;
+          font-size: 12px;
+          letter-spacing: 3px;
+          text-transform: uppercase;
           cursor: pointer;
-          transition: background 0.2s;
+          transition: all 0.3s ease;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .tune-btn::before {
+          content: '<';
+          opacity: 0.5;
+          transition: all 0.3s;
+        }
+
+        .tune-btn::after {
+          content: '>';
+          opacity: 0.5;
+          transition: all 0.3s;
         }
 
         .tune-btn:hover {
-          background: rgba(232, 224, 213, 0.1);
+          color: #aaffaa;
+          text-shadow: 0 0 8px rgba(51, 255, 51, 0.6);
+        }
+
+        .tune-btn:hover::before {
+          transform: translateX(-5px);
+          opacity: 1;
+          color: #aaffaa;
+        }
+
+        .tune-btn:hover::after {
+          transform: translateX(5px);
+          opacity: 1;
+          color: #aaffaa;
         }
 
         .enter-btn {
-          font-family: 'Space Mono', monospace;
-          font-size: 0.85rem;
-          letter-spacing: 0.1em;
-          padding: 0.75rem 1.5rem;
-          border: 1px solid #4ECDC4;
-          background: #4ECDC4;
-          color: #0a0908;
+          background: transparent;
+          border: none;
+          border-bottom: 1px solid transparent;
+          padding-bottom: 5px;
+          font-family: 'Courier New', monospace;
+          font-size: 14px;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+          color: #666;
           cursor: pointer;
-          transition: opacity 0.2s;
+          transition: all 0.5s;
         }
 
         .enter-btn:hover {
-          opacity: 0.9;
+          color: #fff;
+          border-color: #3f3;
+          text-shadow: 0 0 10px #3f3;
         }
 
         .hint {
-          margin-top: 1.5rem;
-          font-family: 'Space Mono', monospace;
-          font-size: 0.75rem;
-          color: #555;
-          letter-spacing: 0.1em;
+          margin-top: 0.5rem;
+          font-family: 'Courier New', monospace;
+          font-size: 10px;
+          color: #333;
+          letter-spacing: 2px;
+          text-transform: uppercase;
         }
 
         @keyframes tvGlitch {
