@@ -36,8 +36,8 @@ const CHANNELS = [
     transition: { type: 'dreamy', staticDuration: 500, textEntrance: 'bloom' }
   },
   { 
-    text: "Call it GEO. AEO. SEO. Who cares.",
-    accents: [{ word: "Who cares.", style: "attitude" }],
+    text: "Call it GEO, AEO, SEO. Who cares.",
+    accents: [{ word: "cares", style: "italic" }],
     transition: { type: 'choppy', staticDuration: 300, textEntrance: 'shake' }
   },
   { 
@@ -1213,6 +1213,12 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
             opacity: 0.5;
             filter: blur(0.5px);
           }
+        }
+
+        /* ITALIC - simple italic emphasis */
+        .accent-italic {
+          font-style: italic;
+          display: inline;
         }
 
         /* ========== END ACCENT STYLES ========== */
