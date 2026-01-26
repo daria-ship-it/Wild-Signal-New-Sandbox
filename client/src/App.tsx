@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CustomCursor } from "@/components/CustomCursor";
+import { SoundToggle } from "@/components/SoundToggle";
 import Home from "@/pages/Home";
 import Dispatches from "@/pages/Dispatches";
 import BlogPost from "@/pages/BlogPost";
@@ -32,6 +33,7 @@ function App() {
       <TooltipProvider>
         <CustomCursor style="gradient-dot" />
         <Toaster />
+        <SoundToggle />
         <Router />
       </TooltipProvider>
     </QueryClientProvider>

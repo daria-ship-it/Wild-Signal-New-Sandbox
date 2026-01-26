@@ -6,6 +6,7 @@ import tvImage from '../assets/tv-hero-flat.jpg';
 import tuneSound from '../assets/tv-static.mp3';
 import enterSound from '../assets/seinfeld-bass.mp3';
 import logoImage from '@assets/WS_Dot-Sea_1768946693964.png';
+import { getSoundEnabled } from './SoundToggle';
 
 const EDITOR_MODE = false; // Set to TRUE to re-enable position editor
 const KNOB_DEBUG = false; // Set to TRUE to see the knob click zone
@@ -208,6 +209,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
 
   // Bass riff when entering the main site
   const playEnterSound = useCallback(async () => {
+    if (!getSoundEnabled()) return;
+    
     try {
       const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
       const response = await fetch(enterSound);
@@ -261,6 +264,8 @@ export function TVHero({ onEnter }: TVHeroProps) {
     // Play static sound with unique audio personality per channel
     // Sound duration matches the dial turn - dies when static clears
     const playChannelAudio = async () => {
+      if (!getSoundEnabled()) return;
+      
       try {
         const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
         const response = await fetch(tuneSound);
