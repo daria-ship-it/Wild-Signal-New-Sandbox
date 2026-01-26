@@ -1006,10 +1006,17 @@ function Who() {
       >
         <SectionNumber number="05 / Who" />
         
-        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.03em] mb-16">
-          The team behind<br />
-          <span className="animated-gradient-text">the signal.</span>
+        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.03em] mb-6">
+          The signal<br />
+          <span className="animated-gradient-text">starters.</span>
         </h2>
+        
+        <p className="text-lg md:text-xl font-light text-muted-foreground mb-16">
+          Two founders. A growing crew. No traditional titles.{" "}
+          <Link href="/jobs" className="text-primary hover:text-primary/80 transition-colors">
+            See our operating system →
+          </Link>
+        </p>
         
         <div className="grid md:grid-cols-2 gap-8 md:gap-12">
           {team.map((person, index) => (
