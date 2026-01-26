@@ -94,5 +94,17 @@ export async function registerRoutes(
     }
   });
 
+  // Copy document download
+  app.get("/api/download/copy-document", (req, res) => {
+    const filePath = path.join(process.cwd(), "docs", "COPY_DOCUMENT.md");
+    if (fs.existsSync(filePath)) {
+      res.setHeader("Content-Type", "text/markdown");
+      res.setHeader("Content-Disposition", "attachment; filename=Wild_Signal_Copy_Document.md");
+      res.sendFile(filePath);
+    } else {
+      res.status(404).send("Copy document not found");
+    }
+  });
+
   return httpServer;
 }
