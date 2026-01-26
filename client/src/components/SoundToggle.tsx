@@ -31,7 +31,7 @@ export function SoundToggle() {
       onClick={toggle}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="fixed bottom-5 right-5 z-50 w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300"
+      className="fixed bottom-5 right-5 z-[200] w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300"
       style={{
         backgroundColor: isHovered ? 'rgba(78, 205, 196, 0.15)' : 'transparent',
         boxShadow: isHovered ? '0 0 20px rgba(78, 205, 196, 0.3)' : 'none',
