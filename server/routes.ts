@@ -96,12 +96,15 @@ export async function registerRoutes(
 
   // Copy document download
   app.get("/api/download/copy-document", (req, res) => {
-    const filePath = path.join(process.cwd(), "docs", "COPY_DOCUMENT.md");
+    const filePath = path.resolve(process.cwd(), "docs", "COPY_DOCUMENT.md");
+    console.log("Looking for copy document at:", filePath);
     if (fs.existsSync(filePath)) {
-      res.setHeader("Content-Type", "text/markdown");
+      const content = fs.readFileSync(filePath, "utf-8");
+      res.setHeader("Content-Type", "text/markdown; charset=utf-8");
       res.setHeader("Content-Disposition", "attachment; filename=Wild_Signal_Copy_Document.md");
-      res.sendFile(filePath);
+      res.send(content);
     } else {
+      console.log("Copy document not found at path:", filePath);
       res.status(404).send("Copy document not found");
     }
   });
