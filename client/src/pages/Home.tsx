@@ -1188,6 +1188,11 @@ export default function Home() {
   const [showIntro, setShowIntro] = useState(true);
   const [cameFromTV, setCameFromTV] = useState(false);
 
+  // Always start at top of page on load/reload
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const handleEnterSignal = () => {
     setCameFromTV(true);
     setShowIntro(false);
