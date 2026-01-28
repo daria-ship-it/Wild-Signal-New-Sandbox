@@ -718,11 +718,11 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           animation: antennaSway 8s ease-in-out infinite;
         }
         
-        /* Mobile: zoom in TV by 30% for closer view */
+        /* Mobile: zoom in TV by 50% for closer view, centered */
         @media (max-width: 768px) {
           .tv-unit {
-            width: 130vw !important;
-            margin-left: -15vw;
+            width: 150vw !important;
+            margin-left: -25vw;
           }
         }
         
