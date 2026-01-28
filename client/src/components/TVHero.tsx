@@ -720,9 +720,15 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         
         /* Mobile: zoom in TV by 50% for closer view, centered */
         @media (max-width: 768px) {
+          .tv-hero-container {
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+          }
           .tv-unit {
             width: 150vw !important;
-            margin-left: -25vw;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
           }
         }
         
