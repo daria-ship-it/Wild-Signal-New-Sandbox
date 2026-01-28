@@ -437,7 +437,7 @@ function Hero() {
           {/* Logo now handled by CompanionOrb */}
           <div className="h-16 md:h-20 mb-12 md:mb-16" aria-hidden="true" />
           
-          <h1 className="font-serif" data-testid="hero-headline">
+          <h1 className="font-serif mt-10 md:mt-0" data-testid="hero-headline">
             <motion.span 
               className="block text-[2.75rem] md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.03em] leading-[0.9]"
               initial={{ opacity: 0, y: 80, skewY: 2 }}
