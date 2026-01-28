@@ -24,7 +24,7 @@ const jobs = [
 ];
 
 const commonSkills = [
-  "Client Comm", "Non-stop Curiosity", "AI-Native Tools", "Strategic Thinking",
+  "Clint Comms", "Non-stop Curiosity", "AI-Native Tools", "Strategic Thinking",
   "New-Biz Energy", "GSD Mentality", "GEO Fluency", "Creative Ideation"
 ];
 
