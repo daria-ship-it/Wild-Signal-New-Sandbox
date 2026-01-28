@@ -718,7 +718,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           animation: antennaSway 8s ease-in-out infinite;
         }
         
-        /* Mobile: zoom in TV by 50% for closer view, centered */
+        /* Mobile: zoom in TV by 80% for closer view, centered */
         @media (max-width: 768px) {
           .tv-hero-container {
             align-items: center;
@@ -726,7 +726,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
             padding: 0;
           }
           .tv-unit {
-            width: 150vw !important;
+            width: 180vw !important;
             margin-left: 0 !important;
             margin-right: 0 !important;
           }
