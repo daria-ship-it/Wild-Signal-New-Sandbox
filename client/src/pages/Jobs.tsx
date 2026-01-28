@@ -92,7 +92,7 @@ export default function JobsPage() {
       </div>
 
       {/* Hero */}
-      <section className="relative px-4 md:px-8 lg:px-16 pt-16 pb-20 z-10">
+      <section className="relative px-4 md:px-8 lg:px-16 pt-24 md:pt-16 pb-20 z-10">
         <div className="max-w-6xl mx-auto">
           <motion.h1 
             className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight uppercase mb-4"

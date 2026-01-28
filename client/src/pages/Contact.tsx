@@ -89,7 +89,7 @@ export default function ContactPage() {
       </div>
 
       <main className="px-4 md:px-8 max-w-lg mx-auto">
-        <section className="pt-24 md:pt-32 pb-20 md:pb-28">
+        <section className="pt-32 md:pt-32 pb-20 md:pb-28">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
