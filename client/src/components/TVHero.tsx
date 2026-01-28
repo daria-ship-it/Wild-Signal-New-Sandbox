@@ -729,7 +729,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
             width: 180vw !important;
             margin-left: 0 !important;
             margin-right: 0 !important;
-            margin-top: calc(-18vh + 40px) !important;
+            margin-top: calc(-18vh + 90px) !important;
           }
         }
         
