@@ -399,24 +399,23 @@ export function TVHero({ onEnter }: TVHeroProps) {
 
   return (
     <div className="tv-hero-container">
-      <div className="tv-scale-wrapper">
-        <div 
-          className={`tv-unit ${imageLoaded ? 'zoom-in' : ''} ${zoomComplete ? 'sway-enabled' : ''}`}
-          style={{
-            width: '100vw',
-            maxWidth: 'none',
-            aspectRatio: TV_ASPECT_RATIO,
-            backgroundImage: `url(${tvImage})`,
-            backgroundSize: 'contain',
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            position: 'relative',
-            marginTop: '-18vh',
-            maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
-            opacity: imageLoaded ? 1 : 0,
-          }}
-        >
+      <div 
+        className={`tv-unit ${imageLoaded ? 'zoom-in' : ''} ${zoomComplete ? 'sway-enabled' : ''}`}
+        style={{
+          width: '100vw',
+          maxWidth: 'none',
+          aspectRatio: TV_ASPECT_RATIO,
+          backgroundImage: `url(${tvImage})`,
+          backgroundSize: 'contain',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'center',
+          position: 'relative',
+          marginTop: '-18vh',
+          maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 35%, transparent 70%)',
+          opacity: imageLoaded ? 1 : 0,
+        }}
+      >
         <div
           ref={containerRef}
           className="crt-screen"
@@ -483,7 +482,6 @@ export function TVHero({ onEnter }: TVHeroProps) {
         />
 
       </div>{/* end tv-unit */}
-      </div>{/* end tv-scale-wrapper */}
 
       {/* Logo - upper right, pulsing moon presence */}
       <div className="tv-logo-container">
@@ -720,21 +718,14 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           animation: antennaSway 8s ease-in-out infinite;
         }
         
-        /* TV scale wrapper - for mobile zoom */
-        .tv-scale-wrapper {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 100%;
-        }
-        
         /* Mobile: zoom in TV by 30% for closer view */
         @media (max-width: 768px) {
-          .tv-scale-wrapper {
-            zoom: 1.3;
+          .tv-unit {
+            width: 130vw !important;
+            margin-left: -15vw;
           }
         }
-
+        
         .tv-hero-container::before {
           content: '';
           position: absolute;
