@@ -730,12 +730,8 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         
         /* Mobile: zoom in TV by 30% for closer view */
         @media (max-width: 768px) {
-          .tv-hero-container {
-            overflow: visible;
-          }
           .tv-scale-wrapper {
-            transform: scale(1.3);
-            transform-origin: center top;
+            zoom: 1.3;
           }
         }
 
