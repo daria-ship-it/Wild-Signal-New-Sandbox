@@ -475,7 +475,7 @@ function Hero() {
   return (
     <section className="relative" data-testid="section-hero">
       {/* Opening - The Hook */}
-      <div className="min-h-[auto] md:min-h-screen flex flex-col justify-center py-16 md:py-16 px-6 md:pl-16 relative">
+      <div className="min-h-[auto] md:min-h-screen flex flex-col justify-center py-16 md:py-16 px-6 md:pl-16 relative snap-section">
         <motion.div 
           className="max-w-[1200px] mx-auto w-full"
           initial="initial"
@@ -569,7 +569,7 @@ function Hero() {
         </div>
       </div>
       {/* The Revelation - Desktop only */}
-      <div className="hidden md:flex min-h-[80vh] items-center py-32 px-6 md:pl-16">
+      <div className="hidden md:flex min-h-[80vh] items-center py-32 px-6 md:pl-16 snap-section">
         <div className="max-w-[1200px] mx-auto w-full">
           <motion.p 
             className="font-serif text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]"
@@ -593,7 +593,7 @@ function Hero() {
         </div>
       </div>
       {/* The Dismissal + What Matters */}
-      <div className="flex items-center py-40 md:py-32 md:min-h-[80vh] px-6 md:pl-16">
+      <div className="flex items-center py-40 md:py-32 md:min-h-[80vh] px-6 md:pl-16 snap-section">
         <div className="max-w-[1200px] mx-auto w-full">
           <motion.p 
             className="font-serif text-5xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground"
@@ -655,7 +655,7 @@ function Hero() {
         </div>
       </div>
       {/* The Punchline */}
-      <div id="truth" className="flex flex-col items-center justify-center py-40 md:py-32 md:min-h-[80vh] px-2 text-center min-h-[80vh]">
+      <div id="truth" className="flex flex-col items-center justify-center py-40 md:py-32 md:min-h-[80vh] px-2 text-center min-h-[80vh] snap-section">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock>
             <p className="font-serif text-[6rem] md:text-7xl lg:text-8xl xl:text-[10rem] tracking-[-0.06em] leading-[0.75] animated-gradient-text">
@@ -753,7 +753,7 @@ function MobileAccordionSections() {
 
 function TheMirror() {
   return (
-    <section id="mirror" className="hidden md:block py-10 md:py-40 px-6" data-testid="section-mirror">
+    <section id="mirror" className="hidden md:block py-10 md:py-40 px-6 snap-section" data-testid="section-mirror">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -826,7 +826,7 @@ function TheMethod() {
   ];
 
   return (
-    <section id="method" className="hidden md:block py-10 md:py-32" data-testid="section-method">
+    <section id="method" className="hidden md:block py-10 md:py-32 snap-section" data-testid="section-method">
       {/* Section intro */}
       <motion.div 
         className="max-w-[1200px] mx-auto px-6 mb-24"
@@ -900,7 +900,7 @@ function Wayfinder() {
   ];
 
   return (
-    <section className="py-10 md:py-40 px-6" data-testid="section-wayfinder">
+    <section className="py-10 md:py-40 px-6 snap-section" data-testid="section-wayfinder">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -973,7 +973,7 @@ function SignalOS() {
   ];
 
   return (
-    <section className="hidden md:block py-10 md:py-40 px-6" data-testid="section-signal-os">
+    <section className="hidden md:block py-10 md:py-40 px-6 snap-section" data-testid="section-signal-os">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -1042,7 +1042,7 @@ function Who() {
   ];
 
   return (
-    <section className="hidden md:block py-10 md:py-32 px-6" data-testid="section-who">
+    <section className="hidden md:block py-10 md:py-32 px-6 snap-section" data-testid="section-who">
       <motion.div 
         className="max-w-[1200px] mx-auto"
         initial={{ opacity: 0, y: 40 }}
@@ -1095,7 +1095,7 @@ function Who() {
 
 function Close() {
   return (
-    <section id="contact" className="py-10 md:py-48 px-6" data-testid="section-close">
+    <section id="contact" className="py-10 md:py-48 px-6 snap-section" data-testid="section-close">
       <motion.div 
         className="max-w-[1200px] mx-auto text-center"
         initial={{ opacity: 0, y: 40 }}

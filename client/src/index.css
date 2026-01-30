@@ -211,6 +211,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
   }
 
   body {
@@ -252,6 +253,20 @@
     -webkit-text-stroke: 0;
     text-rendering: optimizeLegibility;
     letter-spacing: 0;
+  }
+}
+
+/* ========== SCROLL SNAP ========== */
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+/* Desktop only - snap sections */
+@media (min-width: 768px) {
+  .snap-section {
+    scroll-snap-align: center;
+    scroll-margin-top: 10vh;
   }
 }
 
