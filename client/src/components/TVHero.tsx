@@ -804,21 +804,24 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         .knob-hotspot::before {
           content: '';
           position: absolute;
-          inset: -8px;
+          inset: -4px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(78, 205, 196, 0.4) 0%, transparent 70%);
+          border: 2px solid rgba(78, 205, 196, 0.6);
+          box-shadow: 0 0 8px rgba(78, 205, 196, 0.5), 0 0 16px rgba(78, 205, 196, 0.3), inset 0 0 8px rgba(78, 205, 196, 0.2);
           animation: knobPulse 2.5s ease-in-out infinite;
           pointer-events: none;
         }
 
         @keyframes knobPulse {
           0%, 100% { 
-            opacity: 0.3; 
-            transform: scale(0.9);
+            opacity: 0.4; 
+            transform: scale(0.95);
+            box-shadow: 0 0 6px rgba(78, 205, 196, 0.4), 0 0 12px rgba(78, 205, 196, 0.2);
           }
           50% { 
-            opacity: 0.7; 
-            transform: scale(1.1);
+            opacity: 0.9; 
+            transform: scale(1.05);
+            box-shadow: 0 0 12px rgba(78, 205, 196, 0.7), 0 0 24px rgba(78, 205, 196, 0.4), 0 0 36px rgba(78, 205, 196, 0.2);
           }
         }
 
