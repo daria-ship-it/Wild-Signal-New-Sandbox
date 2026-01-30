@@ -2,61 +2,17 @@
   "slug": "what-ai-search-means-for-pr-and-earned-media",
   "title": "What AI Search Means for PR and Earned Media",
   "excerpt": "AI search transforms PR from a visibility play into an authority-building discipline. Media coverage now serves two audiences: humans who read it and AI systems that learn from it. Earned media becomes training data that shapes how AI understands and recommends brands.",
-  "publishedAt": "2025-01-06",
+  "publishedAt": "2025-01-06T09:00-04:00",
   "author": "Wild Signal Team",
   "category": "GEO Field Guide",
-  "tags": ["PR strategy", "earned media", "AI training data", "media coverage", "thought leadership"],
+  "tags": [
+    "PR strategy",
+    "earned media",
+    "AI training data",
+    "media coverage",
+    "thought leadership"
+  ],
   "readTime": "8 min read",
-  "visibility": "metadata-only",
-  "seoTitle": "What AI Search Means for PR and Earned Media | PR in the AI Era",
-  "seoDescription": "PR must evolve from chasing impressions to building AI authority. Learn how earned media becomes training data and why coverage persistence matters more than reach.",
-  "keywords": ["PR AI search", "earned media AI", "AI training data PR", "PR strategy AI", "media coverage AI", "thought leadership AI"],
-  "alternativeHeadline": "PR for Two Audiences: Writing for Humans and AI",
-  "structuredData": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://www.wildsignal.agency/research/what-ai-search-means-for-pr-and-earned-media",
-        "headline": "What AI Search Means for PR and Earned Media",
-        "description": "Every piece of coverage now trains AI. PR must evolve from impression counting to authority building.",
-        "author": {"@type": "Organization", "name": "Wild Signal"},
-        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
-        "datePublished": "2025-01-06"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How does AI change the audience for PR?",
-            "acceptedAnswer": {"@type": "Answer", "text": "Every piece of media coverage now has two audiences: humans who read, share, and form impressions, and AI systems that incorporate coverage into training data, retrieval indexes, and answer generation. PR strategies must work for both audiences."}
-          },
-          {
-            "@type": "Question",
-            "name": "Why does publication authority matter more now?",
-            "acceptedAnswer": {"@type": "Answer", "text": "AI systems weight sources by authority. Coverage in established media outlets and respected trade journals carries more weight than marginal outlets. A feature in a highly trusted source may deliver more AI value than ten placements in lower-authority outlets."}
-          },
-          {
-            "@type": "Question",
-            "name": "How has the value shift from impressions to persistence?",
-            "acceptedAnswer": {"@type": "Answer", "text": "Traditional PR measured success by impressions—how many eyeballs saw coverage. AI search shifts value to persistence—how long coverage shapes understanding. A feature incorporated into AI training may influence answers for years."}
-          },
-          {
-            "@type": "Question",
-            "name": "What new metrics should PR track for AI?",
-            "acceptedAnswer": {"@type": "Answer", "text": "Additional metrics include source authority (how trusted are covering publications), message consistency (how aligned is coverage with positioning), AI citation (is coverage being cited in AI answers), persistence (does coverage continue influencing AI), and competitive impact."}
-          }
-        ]
-      },
-      {
-        "@type": "DefinedTermSet",
-        "hasDefinedTerm": [
-          {"@type": "DefinedTerm", "name": "Dual Audience", "description": "The reality that media coverage now serves both human readers and AI systems that learn from it."},
-          {"@type": "DefinedTerm", "name": "Coverage Persistence", "description": "How long media coverage continues to influence AI understanding and answers, rather than fading from relevance."},
-          {"@type": "DefinedTerm", "name": "Training Data Impact", "description": "The effect that earned media has on shaping AI models' understanding of brands and categories."}
-        ]
-      }
-    ]
-  }
+  "visibility": "full",
+  "content": "<p class=\"lead\"><b>AI search transforms PR from a visibility play into an authority-building discipline. Media coverage now serves two audiences: humans who read it and AI systems that learn from it. Earned media becomes training data that shapes how AI understands and recommends brands.</b></p><p>Every piece of coverage now trains AI. PR must evolve from impression counting to authority building.</p><h2>How does AI change the audience for PR?</h2><p>Every piece of media coverage now has two audiences: humans who read, share, and form impressions, and AI systems that incorporate coverage into training data, retrieval indexes, and answer generation. PR strategies must work for both audiences.</p><h2>Why does publication authority matter more now?</h2><p>AI systems weight sources by authority. Coverage in established media outlets and respected trade journals carries more weight than marginal outlets. A feature in a highly trusted source may deliver more AI value than ten placements in lower-authority outlets.</p><h2>How has the value shift from impressions to persistence?</h2><p>Traditional PR measured success by impressions—how many eyeballs saw coverage. AI search shifts value to persistence—how long coverage shapes understanding. A feature incorporated into AI training may influence answers for years.</p><h2>What new metrics should PR track for AI?</h2><p>Additional metrics include source authority (how trusted are covering publications), message consistency (how aligned is coverage with positioning), AI citation (is coverage being cited in AI answers), persistence (does coverage continue influencing AI), and competitive impact.</p><h2>The Bottom Line</h2><p>This is part of the new landscape where AI systems mediate information discovery. Brands that understand these dynamics can position themselves strategically.</p><p><b>Working on GEO strategy?</b> Wild Signal helps brands optimize content for the citation economy.</p>"
 }

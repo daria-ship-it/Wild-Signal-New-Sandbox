@@ -1,109 +1,16 @@
 {
   "slug": "how-pr-must-evolve-for-ai-discovery",
   "title": "How PR Must Evolve for AI Discovery",
-  "alternativeHeadline": "From Media Exposure to Machine Interpretation: The New Rules of Public Relations",
   "excerpt": "PR was built for human discovery. AI changes that. Learn how public relations must evolve from visibility-driven placement to authority-driven signal building.",
   "publishedAt": "2025-01-02T00:00:00+00:00",
   "author": "Wild Signal",
   "category": "PR Strategy",
-  "tags": ["Public Relations", "AI Discovery", "Media Relations"],
+  "tags": [
+    "Public Relations",
+    "AI Discovery",
+    "Media Relations"
+  ],
   "readTime": "8 min read",
-  "visibility": "metadata-only",
-  "seoTitle": "How PR Must Evolve for AI Discovery | Wild Signal",
-  "seoDescription": "PR was built for human discovery. AI changes that. Learn how public relations must evolve from visibility-driven placement to authority-driven signal building.",
-  "keywords": ["PR AI discovery", "public relations AI", "AI media relations", "PR strategy AI", "media coverage AI systems", "PR training data", "AI trust signals PR", "earned media AI", "PR authority building", "AI-first PR"],
-  "structuredData": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://wildsignal.agency/research/how-pr-must-evolve-for-ai-discovery#article",
-        "headline": "How PR Must Evolve for AI Discovery",
-        "alternativeHeadline": "From Media Exposure to Machine Interpretation: The New Rules of Public Relations",
-        "description": "Public relations was built for human discovery through media coverage. AI discovery changes that—brands are now discovered, evaluated, and selected by AI systems before humans read articles. PR must evolve from visibility-driven placement to authority-driven signal building.",
-        "keywords": ["PR AI discovery", "public relations AI", "AI media relations", "PR strategy AI", "media coverage AI systems", "PR training data"],
-        "wordCount": 820,
-        "articleSection": "PR Strategy",
-        "inLanguage": "en-US",
-        "isAccessibleForFree": true,
-        "author": {"@type": "Organization", "@id": "https://wildsignal.agency#organization", "name": "Wild Signal"},
-        "publisher": {"@type": "Organization", "@id": "https://wildsignal.agency#organization"},
-        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://wildsignal.agency/research/how-pr-must-evolve-for-ai-discovery"},
-        "datePublished": "2025-01-02",
-        "dateModified": "2025-01-02",
-        "about": [
-          {"@type": "Thing", "name": "Public Relations", "sameAs": "https://en.wikipedia.org/wiki/Public_relations"},
-          {"@type": "Thing", "name": "Media Relations", "sameAs": "https://en.wikipedia.org/wiki/Media_relations"}
-        ],
-        "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".article-headline", ".article-summary"]}
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://wildsignal.agency/research/how-pr-must-evolve-for-ai-discovery#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Why does AI treat PR as training data?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Articles, interviews, press mentions, and expert commentary become part of the information ecosystem AI systems learn from. Repeated narratives, clear definitions, and consistent positioning reinforce how AI associates brands with categories and expertise."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What PR signals do AI systems prioritize?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "AI systems prioritize PR signals that show clear and repeated category association, credible third-party validation, consistent terminology and definitions, positive sentiment and trust signals, and consensus across independent publications."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why does reinforcement matter more than reach in AI-first PR?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A single high-profile mention does not create authority in AI systems. Authority is built through repetition across trusted sources over time. Smaller, consistent mentions in the right publications often outperform one-time features."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does AI memory affect crisis communications?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "AI systems do not forget quickly. Negative narratives, if repeated, become embedded in long-term AI memory. Crisis PR must focus on clarity, resolution, and consistent follow-through—not just damage control for human audiences."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "HowTo",
-        "name": "How to Adapt Your PR Strategy for AI Discovery",
-        "description": "Practical steps for PR professionals to build brand authority in AI-mediated discovery",
-        "step": [
-          {"@type": "HowToStep", "position": 1, "name": "Shift from Reach to Reinforcement", "text": "Prioritize consistent mentions across trusted sources over one-time high-profile features"},
-          {"@type": "HowToStep", "position": 2, "name": "Align PR with Content Strategy", "text": "Ensure earned media reinforces the same definitions and positioning as owned content"},
-          {"@type": "HowToStep", "position": 3, "name": "Use Consistent Terminology", "text": "Establish and maintain consistent language across all media mentions"},
-          {"@type": "HowToStep", "position": 4, "name": "Measure AI-Specific Outcomes", "text": "Track AI visibility, citations, and sentiment alongside traditional PR metrics"},
-          {"@type": "HowToStep", "position": 5, "name": "Prepare Crisis Protocols for AI Memory", "text": "Design crisis response with long-term AI memory implications in mind"}
-        ],
-        "totalTime": "P30D"
-      },
-      {
-        "@type": "DefinedTermSet",
-        "name": "AI-First PR Glossary",
-        "hasDefinedTerm": [
-          {"@type": "DefinedTerm", "name": "AI-First PR", "description": "Public relations strategy optimized for how AI systems parse, evaluate, and reuse media coverage as trust signals and training data."},
-          {"@type": "DefinedTerm", "name": "Authority-Driven Signal Building", "description": "PR approach focused on creating consistent, credible mentions that build AI system trust rather than maximizing human reach and impressions."},
-          {"@type": "DefinedTerm", "name": "PR Training Data", "description": "Media coverage, articles, and expert commentary that become part of the information ecosystem from which AI systems learn and form brand associations."}
-        ]
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://wildsignal.agency#organization",
-        "name": "Wild Signal",
-        "url": "https://wildsignal.agency",
-        "knowsAbout": ["AI-First PR Strategy", "Media Relations for AI Discovery", "PR Authority Building", "Crisis Communications for AI Memory"]
-      }
-    ]
-  }
+  "visibility": "full",
+  "content": "<p class=\"lead\"><b>PR was built for human discovery. AI changes that. Learn how public relations must evolve from visibility-driven placement to authority-driven signal building.</b></p><p>Public relations was built for human discovery through media coverage. AI discovery changes that—brands are now discovered, evaluated, and selected by AI systems before humans read articles. PR must evolve from visibility-driven placement to authority-driven signal building.</p><h2>Why does AI treat PR as training data?</h2><p>Articles, interviews, press mentions, and expert commentary become part of the information ecosystem AI systems learn from. Repeated narratives, clear definitions, and consistent positioning reinforce how AI associates brands with categories and expertise.</p><h2>What PR signals do AI systems prioritize?</h2><p>AI systems prioritize PR signals that show clear and repeated category association, credible third-party validation, consistent terminology and definitions, positive sentiment and trust signals, and consensus across independent publications.</p><h2>Why does reinforcement matter more than reach in AI-first PR?</h2><p>A single high-profile mention does not create authority in AI systems. Authority is built through repetition across trusted sources over time. Smaller, consistent mentions in the right publications often outperform one-time features.</p><h2>How does AI memory affect crisis communications?</h2><p>AI systems do not forget quickly. Negative narratives, if repeated, become embedded in long-term AI memory. Crisis PR must focus on clarity, resolution, and consistent follow-through—not just damage control for human audiences.</p><h2>How to Adapt Your PR Strategy for AI Discovery</h2><ul><li><b>Prioritize consistent mentions across trusted sources over one-time high-profile features</b></li><li><b>Ensure earned media reinforces the same definitions and positioning as owned content</b></li><li><b>Establish and maintain consistent language across all media mentions</b></li><li><b>Track AI visibility, citations, and sentiment alongside traditional PR metrics</b></li><li><b>Design crisis response with long-term AI memory implications in mind</b></li></ul><h2>The Bottom Line</h2><p>This is part of the new landscape where AI systems mediate information discovery. Brands that understand these dynamics can position themselves strategically.</p><p><b>Working on GEO strategy?</b> Wild Signal helps brands optimize content for the citation economy.</p>"
 }

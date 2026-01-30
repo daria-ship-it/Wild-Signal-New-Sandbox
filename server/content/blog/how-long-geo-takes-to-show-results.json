@@ -1,67 +1,16 @@
 {
   "slug": "how-long-geo-takes-to-show-results",
   "title": "How Long GEO Takes to Show Results",
-  "alternativeHeadline": "Understanding the Timeline for Generative Engine Optimization Success",
   "excerpt": "GEO doesn't work like SEO. Learn realistic timelines for generative engine optimization, the three phases of impact, and what accelerates or slows results.",
   "publishedAt": "2025-01-02T00:00:00+00:00",
   "author": "Wild Signal",
   "category": "GEO Strategy",
-  "tags": ["GEO", "Timeline", "ROI"],
+  "tags": [
+    "GEO",
+    "Timeline",
+    "ROI"
+  ],
   "readTime": "7 min read",
-  "visibility": "metadata-only",
-  "seoTitle": "How Long GEO Takes to Show Results | Wild Signal",
-  "seoDescription": "GEO doesn't work like SEO. Learn realistic timelines for generative engine optimization, the three phases of impact, and what accelerates or slows results.",
-  "keywords": ["GEO timeline", "GEO results", "generative engine optimization time", "AI search optimization timeline", "GEO ROI", "AI authority building time", "GEO expectations", "AI visibility timeline"],
-  "structuredData": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "How Long GEO Takes to Show Results",
-        "alternativeHeadline": "Understanding the Timeline for Generative Engine Optimization Success",
-        "description": "GEO does not behave like traditional SEO with predictable ranking timelines. Instead, GEO operates on authority formation, reinforcement, and memory inside AI systems.",
-        "keywords": ["GEO timeline", "GEO results", "generative engine optimization time", "AI authority building time"],
-        "articleSection": "GEO Strategy",
-        "inLanguage": "en-US",
-        "isAccessibleForFree": true,
-        "author": {"@type": "Organization", "name": "Wild Signal", "url": "https://wildsignal.agency"},
-        "publisher": {"@type": "Organization", "name": "Wild Signal"},
-        "datePublished": "2025-01-02",
-        "about": [{"@type": "Thing", "name": "Generative Engine Optimization"}]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {"@type": "Question", "name": "Why are GEO timelines different from SEO?", "acceptedAnswer": {"@type": "Answer", "text": "SEO optimizes for crawl, indexation, and ranking. GEO optimizes for understanding, trust, and reuse. AI systems evaluate whether content is safe and reliable to repeat. GEO timelines are shaped by confidence-building, not page performance."}},
-          {"@type": "Question", "name": "What are the three phases of GEO impact?", "acceptedAnswer": {"@type": "Answer", "text": "Phase 1: Baseline Recognition (0-30 days) - sporadic, inconsistent mentions. Phase 2: Reinforcement and Stability (30-90 days) - AI systems reuse brand more reliably. Phase 3: Authority and Default Status (90+ days) - brands become default answers with compounding returns."}},
-          {"@type": "Question", "name": "What speeds up GEO results?", "acceptedAnswer": {"@type": "Answer", "text": "Clear category positioning, strong existing reputation signals, consistent PR and earned media, positive community sentiment, and high-quality definitional content accelerate GEO results."}},
-          {"@type": "Question", "name": "What slows down GEO?", "acceptedAnswer": {"@type": "Answer", "text": "Ambiguous positioning, conflicting narratives across sources, negative or unmanaged reviews, one-off content without reinforcement, and measuring only one AI system slow GEO progress."}},
-          {"@type": "Question", "name": "How long does GEO typically take?", "acceptedAnswer": {"@type": "Answer", "text": "Most brands see early signals within weeks, meaningful stability within months, and compounding authority over time. GEO is not instant, but it is durable."}}
-        ]
-      },
-      {
-        "@type": "HowTo",
-        "name": "How to Accelerate Your GEO Timeline",
-        "description": "Steps to speed up generative engine optimization results",
-        "step": [
-          {"@type": "HowToStep", "position": 1, "name": "Establish Clear Positioning", "text": "Define category ownership clearly before beginning execution"},
-          {"@type": "HowToStep", "position": 2, "name": "Leverage Existing Signals", "text": "Build on positive existing coverage, reviews, and sentiment"},
-          {"@type": "HowToStep", "position": 3, "name": "Coordinate PR and Media", "text": "Ensure consistent messaging across all mentions"},
-          {"@type": "HowToStep", "position": 4, "name": "Create Definitional Content", "text": "Develop authoritative content defining your expertise"},
-          {"@type": "HowToStep", "position": 5, "name": "Measure Across Systems", "text": "Track visibility across all major AI platforms"},
-          {"@type": "HowToStep", "position": 6, "name": "Stay Consistent", "text": "Maintain execution through early result volatility"}
-        ],
-        "totalTime": "P90D"
-      },
-      {
-        "@type": "DefinedTermSet",
-        "hasDefinedTerm": [
-          {"@type": "DefinedTerm", "name": "Baseline Recognition", "description": "The initial phase (0-30 days) where brands appear sporadically in AI answers, reflecting early signal ingestion."},
-          {"@type": "DefinedTerm", "name": "Authority Formation", "description": "The process by which consistent GEO signals accumulate to build AI system trust."},
-          {"@type": "DefinedTerm", "name": "Default Status", "description": "When a brand is surfaced by AI systems without hesitation, delivering compounding discovery returns."}
-        ]
-      },
-      {"@type": "Organization", "@id": "https://wildsignal.agency#organization", "name": "Wild Signal", "url": "https://wildsignal.agency", "knowsAbout": ["GEO Timeline Management", "AI Visibility Tracking", "Authority Building Strategy"]}
-    ]
-  }
+  "visibility": "full",
+  "content": "<p class=\"lead\"><b>GEO doesn't work like SEO. Learn realistic timelines for generative engine optimization, the three phases of impact, and what accelerates or slows results.</b></p><p>GEO does not behave like traditional SEO with predictable ranking timelines. Instead, GEO operates on authority formation, reinforcement, and memory inside AI systems.</p><h2>Why are GEO timelines different from SEO?</h2><p>SEO optimizes for crawl, indexation, and ranking. GEO optimizes for understanding, trust, and reuse. AI systems evaluate whether content is safe and reliable to repeat. GEO timelines are shaped by confidence-building, not page performance.</p><h2>What are the three phases of GEO impact?</h2><p>Phase 1: Baseline Recognition (0-30 days) - sporadic, inconsistent mentions. Phase 2: Reinforcement and Stability (30-90 days) - AI systems reuse brand more reliably. Phase 3: Authority and Default Status (90+ days) - brands become default answers with compounding returns.</p><h2>What speeds up GEO results?</h2><p>Clear category positioning, strong existing reputation signals, consistent PR and earned media, positive community sentiment, and high-quality definitional content accelerate GEO results.</p><h2>What slows down GEO?</h2><p>Ambiguous positioning, conflicting narratives across sources, negative or unmanaged reviews, one-off content without reinforcement, and measuring only one AI system slow GEO progress.</p><h2>How long does GEO typically take?</h2><p>Most brands see early signals within weeks, meaningful stability within months, and compounding authority over time. GEO is not instant, but it is durable.</p><h2>How to Accelerate Your GEO Timeline</h2><ul><li><b>Define category ownership clearly before beginning execution</b></li><li><b>Build on positive existing coverage, reviews, and sentiment</b></li><li><b>Ensure consistent messaging across all mentions</b></li><li><b>Develop authoritative content defining your expertise</b></li><li><b>Track visibility across all major AI platforms</b></li><li><b>Maintain execution through early result volatility</b></li></ul><h2>The Bottom Line</h2><p>This is part of the new landscape where AI systems mediate information discovery. Brands that understand these dynamics can position themselves strategically.</p><p><b>Working on GEO strategy?</b> Wild Signal helps brands optimize content for the citation economy.</p>"
 }

@@ -2,61 +2,17 @@
   "slug": "what-happens-when-ai-cant-find-a-good-source",
   "title": "What Happens When AI Can't Find a Good Source?",
   "excerpt": "When AI systems cannot find reliable sources, they generate anyway, hedge heavily, or decline to answer. None of these outcomes are good for brands. Source gaps create vacuums that AI fills with competitors, outdated information, or fabricated details. Be the source, or be absent.",
-  "publishedAt": "2025-01-06",
+  "publishedAt": "2025-01-06T09:00-04:00",
   "author": "Wild Signal Team",
   "category": "GEO Field Guide",
-  "tags": ["AI source gaps", "AI hallucination", "content authority", "AI uncertainty", "source strategy"],
+  "tags": [
+    "AI source gaps",
+    "AI hallucination",
+    "content authority",
+    "AI uncertainty",
+    "source strategy"
+  ],
   "readTime": "8 min read",
-  "visibility": "metadata-only",
-  "seoTitle": "What Happens When AI Can't Find a Good Source? | Filling Source Gaps",
-  "seoDescription": "AI without good sources produces hallucinations, hedged answers, or silence. Learn how source gaps create competitive vulnerabilities and first-mover advantages.",
-  "keywords": ["AI source gaps", "AI hallucination", "AI uncertainty", "content authority", "AI source strategy", "first-mover AI advantage"],
-  "alternativeHeadline": "Source Gaps and AI Failures: When No Good Answer Exists",
-  "structuredData": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://www.wildsignal.agency/research/what-happens-when-ai-cant-find-a-good-source",
-        "headline": "What Happens When AI Can't Find a Good Source?",
-        "description": "Source gaps lead AI to generate unreliably, hedge, or stay silent. Being the source is the only way to be the answer.",
-        "author": {"@type": "Organization", "name": "Wild Signal"},
-        "publisher": {"@type": "Organization", "name": "Wild Signal", "url": "https://www.wildsignal.agency"},
-        "datePublished": "2025-01-06"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What are AI's options when sources are poor?",
-            "acceptedAnswer": {"@type": "Answer", "text": "AI has three options: generate anyway (risking hallucination), hedge heavily (producing vague, qualified answers), or decline to answer (creating visibility voids). None benefit brands that should be the answer."}
-          },
-          {
-            "@type": "Question",
-            "name": "What are AI hallucinations?",
-            "acceptedAnswer": {"@type": "Answer", "text": "When pressed for answers with limited confidence, AI may generate responses using tangential information or probabilistic guesses. This produces hallucinations—confidently stated information that is partially or entirely fabricated. AI might describe you inaccurately or confuse you with competitors."}
-          },
-          {
-            "@type": "Question",
-            "name": "How do competitors benefit from source gaps?",
-            "acceptedAnswer": {"@type": "Answer", "text": "When AI cannot find strong sources for you but can find them for competitors, it defaults to competitors. Market leaders entrench their AI presence this way—more coverage means they win by default when sources are sparse."}
-          },
-          {
-            "@type": "Question",
-            "name": "What is the first-mover advantage in source gaps?",
-            "acceptedAnswer": {"@type": "Answer", "text": "Brands that create authoritative content where none exists gain disproportionate advantage. AI systems need sources—if you are the best available, you become the default answer. This is especially valuable in emerging categories."}
-          }
-        ]
-      },
-      {
-        "@type": "DefinedTermSet",
-        "hasDefinedTerm": [
-          {"@type": "DefinedTerm", "name": "AI Hallucination", "description": "When AI generates confidently stated information that is partially or entirely fabricated due to lack of reliable source material."},
-          {"@type": "DefinedTerm", "name": "Source Gap", "description": "A topic or query area where AI systems lack sufficient authoritative content to generate confident answers."},
-          {"@type": "DefinedTerm", "name": "First-Mover Advantage", "description": "The disproportionate AI authority gained by brands that create authoritative content in areas with existing source gaps."}
-        ]
-      }
-    ]
-  }
+  "visibility": "full",
+  "content": "<p class=\"lead\"><b>When AI systems cannot find reliable sources, they generate anyway, hedge heavily, or decline to answer. None of these outcomes are good for brands. Source gaps create vacuums that AI fills with competitors, outdated information, or fabricated details. Be the source, or be absent.</b></p><p>Source gaps lead AI to generate unreliably, hedge, or stay silent. Being the source is the only way to be the answer.</p><h2>What are AI's options when sources are poor?</h2><p>AI has three options: generate anyway (risking hallucination), hedge heavily (producing vague, qualified answers), or decline to answer (creating visibility voids). None benefit brands that should be the answer.</p><h2>What are AI hallucinations?</h2><p>When pressed for answers with limited confidence, AI may generate responses using tangential information or probabilistic guesses. This produces hallucinations—confidently stated information that is partially or entirely fabricated. AI might describe you inaccurately or confuse you with competitors.</p><h2>How do competitors benefit from source gaps?</h2><p>When AI cannot find strong sources for you but can find them for competitors, it defaults to competitors. Market leaders entrench their AI presence this way—more coverage means they win by default when sources are sparse.</p><h2>What is the first-mover advantage in source gaps?</h2><p>Brands that create authoritative content where none exists gain disproportionate advantage. AI systems need sources—if you are the best available, you become the default answer. This is especially valuable in emerging categories.</p><h2>The Bottom Line</h2><p>This is part of the new landscape where AI systems mediate information discovery. Brands that understand these dynamics can position themselves strategically.</p><p><b>Working on GEO strategy?</b> Wild Signal helps brands optimize content for the citation economy.</p>"
 }
