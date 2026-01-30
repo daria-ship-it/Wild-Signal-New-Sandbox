@@ -271,8 +271,10 @@
   background: linear-gradient(
     90deg,
     hsl(var(--primary)) 0%,
-    #ffffff 40%,
-    hsl(var(--secondary)) 80%,
+    hsl(var(--primary)) 15%,
+    #ffffff 45%,
+    #ffffff 55%,
+    hsl(var(--secondary)) 85%,
     hsl(var(--primary)) 100%
   );
   background-size: 400% auto;
