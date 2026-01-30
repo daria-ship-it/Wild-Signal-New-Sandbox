@@ -259,11 +259,11 @@
 
 /* Animated Gradient Text */
 @keyframes gradient-shift {
-  0%, 100% {
+  0% {
     background-position: 0% 50%;
   }
-  50% {
-    background-position: 100% 50%;
+  100% {
+    background-position: -100% 50%;
   }
 }
 
@@ -271,18 +271,15 @@
   background: linear-gradient(
     90deg,
     hsl(var(--primary)) 0%,
-    #ffffff 15%,
-    hsl(var(--secondary)) 35%,
-    #ffffff 50%,
-    hsl(var(--primary)) 65%,
-    #ffffff 85%,
-    hsl(var(--secondary)) 100%
+    #ffffff 40%,
+    hsl(var(--secondary)) 80%,
+    hsl(var(--primary)) 100%
   );
-  background-size: 200% auto;
+  background-size: 400% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradient-shift 6s ease-in-out infinite;
+  animation: gradient-shift 8s linear infinite;
 }
 
 /* Logo Glow Pulse */
