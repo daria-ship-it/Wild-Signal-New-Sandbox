@@ -571,38 +571,58 @@ function Hero() {
       {/* The Revelation - Desktop only */}
       <div className="hidden md:flex min-h-[80vh] items-center py-32 px-6 md:pl-16">
         <div className="max-w-[1200px] mx-auto w-full">
-          <ManifestoBlock tuning>
-            <p className="font-serif text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
-              A new <SignalText>signal</SignalText> is<br />
-              <span className="text-muted-foreground">hiding in plain sight.</span>
-            </p>
-          </ManifestoBlock>
-          <ManifestoBlock delay={0.2} className="mt-16" tuning>
-            <p className="text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90 max-w-3xl">
-              A cheat code to precision, accountability, and resonance.
-            </p>
-          </ManifestoBlock>
+          <motion.p 
+            className="font-serif text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]"
+            initial={{ opacity: 0, y: 80, skewY: 2 }}
+            whileInView={{ opacity: 1, y: 0, skewY: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.2, ease: [0.25, 0.4, 0.25, 1] }}
+          >
+            A new <SignalText>signal</SignalText> is<br />
+            <span className="text-muted-foreground">hiding in plain sight.</span>
+          </motion.p>
+          <motion.p 
+            className="text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90 max-w-3xl mt-16"
+            initial={{ opacity: 0, y: 80, skewY: 2 }}
+            whileInView={{ opacity: 1, y: 0, skewY: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.25, 0.4, 0.25, 1] }}
+          >
+            A cheat code to precision, accountability, and resonance.
+          </motion.p>
         </div>
       </div>
       {/* The Dismissal + What Matters */}
       <div className="flex items-center py-40 md:py-32 md:min-h-[80vh] px-6 md:pl-16">
         <div className="max-w-[1200px] mx-auto w-full">
-          <ManifestoBlock tuning>
-            <p className="font-serif text-5xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground">
-              Call it GEO. AEO. SEO.<br />
-              <span className="italic">Who cares.</span>
-            </p>
-          </ManifestoBlock>
-          <ManifestoBlock delay={0.3} className="mt-12 md:mt-20" tuning>
-            <p className="font-serif text-5xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1]">
-              What matters is <span className="animated-gradient-text">the shift:</span>
-            </p>
-          </ManifestoBlock>
-          <ManifestoBlock delay={0.5} className="mt-10 md:mt-12" tuning>
-            <p className="text-3xl md:text-2xl lg:text-3xl font-light leading-[1.4] text-foreground/90 max-w-4xl">
-              A new intelligence layer that finally serves as the foundation for the best briefs we've ever built.
-            </p>
-          </ManifestoBlock>
+          <motion.p 
+            className="font-serif text-5xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground"
+            initial={{ opacity: 0, y: 80, skewY: 2 }}
+            whileInView={{ opacity: 1, y: 0, skewY: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.2, ease: [0.25, 0.4, 0.25, 1] }}
+          >
+            Call it GEO. AEO. SEO.<br />
+            <span className="italic">Who cares.</span>
+          </motion.p>
+          <motion.p 
+            className="font-serif text-5xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] mt-12 md:mt-20"
+            initial={{ opacity: 0, y: 80, skewY: 2 }}
+            whileInView={{ opacity: 1, y: 0, skewY: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.2, delay: 0.15, ease: [0.25, 0.4, 0.25, 1] }}
+          >
+            What matters is <span className="animated-gradient-text">the shift:</span>
+          </motion.p>
+          <motion.p 
+            className="text-3xl md:text-2xl lg:text-3xl font-light leading-[1.4] text-foreground/90 max-w-4xl mt-10 md:mt-12"
+            initial={{ opacity: 0, y: 80, skewY: 2 }}
+            whileInView={{ opacity: 1, y: 0, skewY: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.2, delay: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
+          >
+            A new intelligence layer that finally serves as the foundation for the best briefs we've ever built.
+          </motion.p>
         </div>
       </div>
       {/* AI POV - Desktop only */}
