@@ -107,8 +107,8 @@ export function CustomCursor({ style = "gradient-dot" }: CustomCursorProps) {
           <motion.div
             className="rounded-full"
             style={{
-              width: "12px",
-              height: "12px",
+              width: "6px",
+              height: "6px",
               background: "linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)))",
               transform: "translate(-50%, -50%)",
             }}
