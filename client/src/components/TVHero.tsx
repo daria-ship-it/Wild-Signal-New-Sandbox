@@ -852,8 +852,8 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
 
         .skip-link {
           position: fixed;
-          bottom: 24px;
-          right: 24px;
+          bottom: 64px;
+          right: 20px;
           font-family: 'Courier New', monospace;
           font-size: 19px;
           letter-spacing: 2px;
@@ -866,14 +866,6 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
 
         .skip-link:hover {
           color: rgba(232, 224, 213, 0.8);
-        }
-        
-        @media (min-width: 768px) {
-          .skip-link {
-            top: 120px;
-            bottom: auto;
-            right: 28px;
-          }
         }
 
         .menu-toggle {
