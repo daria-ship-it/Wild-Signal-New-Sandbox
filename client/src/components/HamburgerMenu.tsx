@@ -17,7 +17,7 @@ export function HamburgerMenu() {
     <>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-4 right-4 md:top-6 md:right-6 z-50 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-foreground/50 md:text-foreground/80 hover:text-foreground transition-all duration-300"
+        className="fixed top-4 left-4 md:top-6 md:left-6 z-50 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-foreground/50 md:text-foreground/80 hover:text-foreground transition-all duration-300"
         data-testid="button-hamburger-menu"
         aria-label="Toggle menu"
       >
