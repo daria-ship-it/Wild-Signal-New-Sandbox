@@ -773,7 +773,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         .knob-hotspot {
           position: absolute;
           z-index: 100;
-          cursor: pointer;
+          cursor: inherit;
           /* Position aligned with screen, cinched 20% */
           top: 38%;
           left: 62%;
@@ -859,7 +859,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           letter-spacing: 2px;
           text-transform: lowercase;
           color: rgba(232, 224, 213, 0.4);
-          cursor: pointer;
+          cursor: inherit;
           z-index: 200;
           transition: color 0.2s ease;
         }
@@ -912,7 +912,7 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           background: transparent;
           border: none;
           padding: 12px 0;
-          cursor: pointer;
+          cursor: inherit;
           transition: color 0.2s ease;
           text-decoration: none;
           display: block;
