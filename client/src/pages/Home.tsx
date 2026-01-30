@@ -514,7 +514,7 @@ function Hero() {
           
           <motion.a
             href="#method"
-            className="inline-block mt-8 text-primary font-medium tracking-wide hover:opacity-70 transition-opacity text-[16px]"
+            className="inline-flex items-center gap-2 mt-8 text-primary font-medium tracking-wide hover:opacity-70 transition-opacity text-[16px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5, duration: 0.8 }}
@@ -525,6 +525,7 @@ function Hero() {
             data-testid="link-what-we-do"
           >
             What We Do
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
           </motion.a>
         </motion.div>
       </div>
