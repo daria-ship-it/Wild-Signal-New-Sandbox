@@ -7,6 +7,54 @@ import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
 import { TVHero } from "@/components/TVHero";
 import { RetroAccordion } from "@/components/RetroAccordion";
 
+function ScrollIndicator() {
+  const [isVisible, setIsVisible] = useState(true);
+  const [isScrolling, setIsScrolling] = useState(false);
+  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolling(true);
+      setIsVisible(false);
+      
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
+      
+      scrollTimeoutRef.current = setTimeout(() => {
+        setIsScrolling(false);
+        setIsVisible(true);
+      }, 300);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <motion.div 
+      className="hidden md:block fixed bottom-8 right-[68px] z-40"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: isVisible ? 1 : 0 }}
+      transition={{ duration: 0.3 }}
+    >
+      <motion.div 
+        className="w-6 h-10 border-2 border-muted-foreground/30 rounded-full flex justify-center pt-2"
+        animate={{ y: [0, 8, 0] }}
+        transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+      >
+        <motion.div className="w-1 h-2 bg-muted-foreground/50 rounded-full" />
+      </motion.div>
+    </motion.div>
+  );
+}
+
 function EasterEggDash() {
   const [isHovered, setIsHovered] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
@@ -478,21 +526,6 @@ function Hero() {
           >
             What We Do
           </motion.a>
-        </motion.div>
-        
-        <motion.div 
-          className="hidden md:block absolute bottom-8 right-[68px]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
-        >
-          <motion.div 
-            className="w-6 h-10 border-2 border-muted-foreground/30 rounded-full flex justify-center pt-2"
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-          >
-            <motion.div className="w-1 h-2 bg-muted-foreground/50 rounded-full" />
-          </motion.div>
         </motion.div>
       </div>
       {/* Mobile Consolidated Section A - Hidden on desktop */}
@@ -1235,6 +1268,7 @@ export default function Home() {
             <MarginIndex />
             <HamburgerMenu />
             <CompanionOrb />
+            <ScrollIndicator />
             <Hero />
             <GradientDivider />
             <MobileAccordionSections />
