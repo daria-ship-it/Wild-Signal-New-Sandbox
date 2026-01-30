@@ -472,13 +472,18 @@ export function TVHero({ onEnter }: TVHeroProps) {
 
         </div>
 
-        {/* Invisible Knob Hotspot - click to tune */}
+        {/* Invisible Knob Hotspots - two vertical circles for tuning */}
         <div 
-          className={`knob-hotspot ${KNOB_DEBUG ? 'debug' : ''}`}
+          className={`knob-hotspot knob-hotspot-top ${KNOB_DEBUG ? 'debug' : ''}`}
           onClick={() => tuneChannel('up')}
-          onContextMenu={(e) => { e.preventDefault(); tuneChannel('down'); }}
-          title="Click to tune (right-click for previous)"
-          data-testid="knob-hotspot"
+          title="Click to tune up"
+          data-testid="knob-hotspot-top"
+        />
+        <div 
+          className={`knob-hotspot knob-hotspot-bottom ${KNOB_DEBUG ? 'debug' : ''}`}
+          onClick={() => tuneChannel('down')}
+          title="Click to tune down"
+          data-testid="knob-hotspot-bottom"
         />
 
       </div>{/* end tv-unit */}
@@ -774,11 +779,18 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           position: absolute;
           z-index: 100;
           cursor: inherit;
-          /* Position aligned with screen, cinched 20% */
-          top: 38%;
           left: 62%;
           width: 5.8%;
-          height: 17%;
+          height: 8%;
+          border-radius: 50%;
+        }
+
+        .knob-hotspot-top {
+          top: 38%;
+        }
+
+        .knob-hotspot-bottom {
+          top: 47%;
         }
 
         .knob-hotspot:active {
