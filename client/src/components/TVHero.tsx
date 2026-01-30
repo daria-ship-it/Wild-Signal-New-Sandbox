@@ -823,18 +823,18 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           height: 48px;
           object-fit: contain;
           animation: moonGlow 3s ease-in-out infinite;
-          filter: drop-shadow(0 0 15px rgba(232, 132, 107, 0.6));
+          filter: drop-shadow(0 0 15px rgba(78, 205, 196, 0.6));
         }
         
         @keyframes moonGlow {
           0%, 100% {
             opacity: 0.8;
-            filter: drop-shadow(0 0 12px rgba(232, 132, 107, 0.5)) drop-shadow(0 0 25px rgba(232, 132, 107, 0.25));
+            filter: drop-shadow(0 0 12px rgba(78, 205, 196, 0.5)) drop-shadow(0 0 25px rgba(78, 205, 196, 0.25));
             transform: scale(1);
           }
           50% {
             opacity: 1;
-            filter: drop-shadow(0 0 25px rgba(232, 132, 107, 0.8)) drop-shadow(0 0 50px rgba(232, 132, 107, 0.4));
+            filter: drop-shadow(0 0 25px rgba(78, 205, 196, 0.8)) drop-shadow(0 0 50px rgba(78, 205, 196, 0.4));
             transform: scale(1.05);
           }
         }
