@@ -271,10 +271,12 @@
   background: linear-gradient(
     90deg,
     hsl(var(--primary)) 0%,
-    hsl(var(--secondary)) 25%,
-    hsl(var(--primary)) 50%,
-    hsl(var(--secondary)) 75%,
-    hsl(var(--primary)) 100%
+    #ffffff 15%,
+    hsl(var(--secondary)) 35%,
+    #ffffff 50%,
+    hsl(var(--primary)) 65%,
+    #ffffff 85%,
+    hsl(var(--secondary)) 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
