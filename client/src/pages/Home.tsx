@@ -496,7 +496,7 @@ function Hero() {
         </motion.div>
       </div>
       {/* Mobile Consolidated Section A - Hidden on desktop */}
-      <div className="md:hidden flex items-center py-16 px-6">
+      <div className="md:hidden flex items-center py-32 px-6">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="text-xl font-light leading-[1.5] text-muted-foreground mb-8 mt-5">
@@ -509,7 +509,7 @@ function Hero() {
         </div>
       </div>
       {/* Mobile Consolidated Section B - Hidden on desktop */}
-      <div className="md:hidden flex items-center py-20 px-6">
+      <div className="md:hidden flex items-center py-40 px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl tracking-[-0.03em] leading-[1.1] mb-10">
@@ -551,7 +551,7 @@ function Hero() {
         </div>
       </div>
       {/* The Dismissal + What Matters */}
-      <div className="flex items-center py-20 md:py-32 md:min-h-[80vh] px-6">
+      <div className="flex items-center py-40 md:py-32 md:min-h-[80vh] px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground">
@@ -583,7 +583,7 @@ function Hero() {
         </div>
       </div>
       {/* The Resolution */}
-      <div className="flex items-center py-20 md:py-32 md:min-h-[90vh] px-6">
+      <div className="flex items-center py-40 md:py-32 md:min-h-[90vh] px-6">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.05]">
@@ -616,7 +616,7 @@ function Hero() {
 
 function MobileAccordionSections() {
   return (
-    <div className="md:hidden px-4 py-8" data-testid="mobile-accordion-sections">
+    <div className="md:hidden px-4 py-16" data-testid="mobile-accordion-sections">
       <div className="max-w-[1000px] mx-auto border-t border-foreground/10">
         <RetroAccordion sectionNumber="01" title="The Mirror">
           <div className="space-y-6 text-base font-light leading-[1.6] text-foreground/90">
