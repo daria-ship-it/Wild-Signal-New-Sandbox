@@ -176,7 +176,7 @@ export default function BlogPostPage() {
                 {previousPost ? (
                   <Link 
                     href={`/blog/${previousPost.slug}`}
-                    className="group flex-1 p-6 bg-foreground/5 rounded-lg hover:bg-foreground/10 transition-colors"
+                    className="group flex-1 p-6 transition-colors"
                     data-testid="link-previous-post"
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   >
@@ -195,7 +195,7 @@ export default function BlogPostPage() {
                 {nextPost ? (
                   <Link 
                     href={`/blog/${nextPost.slug}`}
-                    className="group flex-1 p-6 bg-foreground/5 rounded-lg hover:bg-foreground/10 transition-colors text-right"
+                    className="group flex-1 p-6 transition-colors text-right"
                     data-testid="link-next-post"
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   >
