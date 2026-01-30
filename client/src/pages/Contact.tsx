@@ -172,7 +172,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="text-foreground/90 hover:text-foreground transition-colors disabled:opacity-50"
+                  className="text-primary hover:text-primary/80 transition-colors disabled:opacity-50"
                   data-testid="button-submit"
                 >
                   {isSubmitting ? "Sending..." : "Send"}
