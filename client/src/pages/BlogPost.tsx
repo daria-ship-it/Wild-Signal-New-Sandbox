@@ -182,7 +182,7 @@ export default function BlogPostPage() {
                   >
                     <div className="flex items-center gap-2 text-foreground/50 mb-2">
                       <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                      <span className="text-xs uppercase tracking-wider">Previous</span>
+                      <span className="text-xs uppercase tracking-wider group-hover:text-primary transition-colors">Previous</span>
                     </div>
                     <h4 className="font-serif font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
                       {previousPost.title}
@@ -200,7 +200,7 @@ export default function BlogPostPage() {
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   >
                     <div className="flex items-center justify-end gap-2 text-foreground/50 mb-2">
-                      <span className="text-xs uppercase tracking-wider">Next</span>
+                      <span className="text-xs uppercase tracking-wider group-hover:text-primary transition-colors">Next</span>
                       <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                     <h4 className="font-serif font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
