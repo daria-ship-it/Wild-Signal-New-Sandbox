@@ -475,7 +475,7 @@ function Hero() {
   return (
     <section className="relative" data-testid="section-hero">
       {/* Opening - The Hook */}
-      <div className="min-h-[auto] md:min-h-screen flex flex-col justify-center py-16 md:py-16 px-6 relative">
+      <div className="min-h-[auto] md:min-h-screen flex flex-col justify-center py-16 md:py-16 px-6 md:pl-16 relative">
         <motion.div 
           className="max-w-[1200px] mx-auto w-full"
           initial="initial"
@@ -559,7 +559,7 @@ function Hero() {
         </div>
       </div>
       {/* The Critique - Desktop only */}
-      <div className="hidden md:flex min-h-[70vh] items-center py-32 px-6">
+      <div className="hidden md:flex min-h-[70vh] items-center py-32 px-6 md:pl-16">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="text-2xl lg:text-3xl font-light leading-[1.6] text-muted-foreground">
@@ -569,7 +569,7 @@ function Hero() {
         </div>
       </div>
       {/* The Revelation - Desktop only */}
-      <div className="hidden md:flex min-h-[80vh] items-center py-32 px-6">
+      <div className="hidden md:flex min-h-[80vh] items-center py-32 px-6 md:pl-16">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.0]">
@@ -585,7 +585,7 @@ function Hero() {
         </div>
       </div>
       {/* The Dismissal + What Matters */}
-      <div className="flex items-center py-40 md:py-32 md:min-h-[80vh] px-6">
+      <div className="flex items-center py-40 md:py-32 md:min-h-[80vh] px-6 md:pl-16">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.1] text-muted-foreground">
@@ -606,7 +606,7 @@ function Hero() {
         </div>
       </div>
       {/* AI POV - Desktop only */}
-      <div className="hidden md:flex items-center py-32 min-h-[60vh] px-6">
+      <div className="hidden md:flex items-center py-32 min-h-[60vh] px-6 md:pl-16">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="text-xl md:text-2xl lg:text-3xl font-light leading-[1.6] text-foreground/90">
@@ -617,7 +617,7 @@ function Hero() {
         </div>
       </div>
       {/* The Resolution */}
-      <div className="flex items-center py-40 md:py-32 md:min-h-[90vh] px-6">
+      <div className="flex items-center py-40 md:py-32 md:min-h-[90vh] px-6 md:pl-16">
         <div className="max-w-[1200px] mx-auto w-full">
           <ManifestoBlock tuning>
             <p className="font-serif text-5xl md:text-5xl lg:text-6xl xl:text-7xl tracking-[-0.03em] leading-[1.05]">
