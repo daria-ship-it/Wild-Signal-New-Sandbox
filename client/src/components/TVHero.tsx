@@ -109,7 +109,7 @@ const SCREEN_POS = { top: 41.7, left: 35.8, width: 23.7, height: 25.8 };
 const SCREEN_TRANSFORM = { x: 4, y: 1.5, p: 570 };
 
 interface TVHeroProps {
-  onEnter?: () => void;
+  onEnter?: (skipped?: boolean) => void;
 }
 
 export function TVHero({ onEnter }: TVHeroProps) {
@@ -494,7 +494,7 @@ export function TVHero({ onEnter }: TVHeroProps) {
       </div>
 
       {/* Skip link - upper right */}
-      <div className="skip-link" onClick={onEnter} data-testid="skip-link">
+      <div className="skip-link" onClick={() => onEnter?.(true)} data-testid="skip-link">
         skip the show
       </div>
 

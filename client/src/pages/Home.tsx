@@ -1213,37 +1213,45 @@ export default function Home() {
   // Show TV experience on all devices
   const [showIntro, setShowIntro] = useState(true);
   const [cameFromTV, setCameFromTV] = useState(false);
+  const [skippedShow, setSkippedShow] = useState(false);
 
   // Always start at top of page on load/reload
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleEnterSignal = () => {
+  const handleEnterSignal = (skipped?: boolean) => {
     setCameFromTV(true);
+    setSkippedShow(!!skipped);
     setShowIntro(false);
   };
 
   useEffect(() => {
-    // Only scroll to truth if user came from TV experience (desktop)
+    // If user skipped the show, go to top of page
+    // If user watched the show (Enter the Signal), scroll to truth
     if (!showIntro && cameFromTV) {
-      // Wait for content to render and animation to complete, then scroll
-      const scrollToTruth = () => {
-        const truthSection = document.getElementById('truth');
-        if (truthSection) {
-          window.scrollTo({
-            top: truthSection.offsetTop - (window.innerHeight / 2) + (truthSection.offsetHeight / 2),
-            behavior: 'instant'
-          });
-        }
-      };
-      
-      // Multiple attempts to ensure it works
-      setTimeout(scrollToTruth, 100);
-      setTimeout(scrollToTruth, 500);
-      setTimeout(scrollToTruth, 900);
+      if (skippedShow) {
+        // User clicked "skip the show" - go to top
+        window.scrollTo(0, 0);
+      } else {
+        // User completed the TV experience - scroll to "Truth over tradition"
+        const scrollToTruth = () => {
+          const truthSection = document.getElementById('truth');
+          if (truthSection) {
+            window.scrollTo({
+              top: truthSection.offsetTop - (window.innerHeight / 2) + (truthSection.offsetHeight / 2),
+              behavior: 'instant'
+            });
+          }
+        };
+        
+        // Multiple attempts to ensure it works
+        setTimeout(scrollToTruth, 100);
+        setTimeout(scrollToTruth, 500);
+        setTimeout(scrollToTruth, 900);
+      }
     }
-  }, [showIntro, cameFromTV]);
+  }, [showIntro, cameFromTV, skippedShow]);
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary overflow-x-hidden">
