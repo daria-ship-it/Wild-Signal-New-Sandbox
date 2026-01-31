@@ -110,7 +110,7 @@ export async function registerRoutes(
   });
 
   // Style guide download
-  app.get("/download/style-guide", (req, res) => {
+  app.get("/api/download/style-guide", (req, res) => {
     const filePath = path.join(process.cwd(), "docs", "STYLE_GUIDE.md");
     if (fs.existsSync(filePath)) {
       const content = fs.readFileSync(filePath, "utf-8");
