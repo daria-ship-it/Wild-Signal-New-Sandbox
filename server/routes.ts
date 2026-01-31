@@ -109,5 +109,18 @@ export async function registerRoutes(
     }
   });
 
+  // Style guide download
+  app.get("/download/style-guide", (req, res) => {
+    const filePath = path.join(process.cwd(), "docs", "STYLE_GUIDE.md");
+    if (fs.existsSync(filePath)) {
+      const content = fs.readFileSync(filePath, "utf-8");
+      res.setHeader("Content-Type", "text/markdown; charset=utf-8");
+      res.setHeader("Content-Disposition", "attachment; filename=Wild_Signal_Style_Guide.md");
+      res.send(content);
+    } else {
+      res.status(404).send("Style guide not found");
+    }
+  });
+
   return httpServer;
 }
