@@ -774,7 +774,7 @@ function TheMirror() {
               When an LLM answers a question about your brand, it isn't guessing. It's pulling from your earned media, your community sentiment, your historic messaging, your competitors' authority.
             </p>
             
-            <p className="text-muted-foreground">
+            <p className="italic">
               It's the most brutal, honest, and comprehensive audit of your brand's reality that has ever existed.
             </p>
             
@@ -794,7 +794,7 @@ function TheMirror() {
               To build the most precise creative briefs, media strategies, and community playbooks the industry has ever seen.
             </p>
             
-            <p className="text-muted-foreground italic">
+            <p className="italic">
               It's a reverse-engineered treasure map.<br />
               Comms dorks like us — and likely you — have been dreaming about this for years.
             </p>
