@@ -1230,8 +1230,9 @@ function MarginIndex() {
 }
 
 export default function Home() {
-  // Show TV experience on all devices
-  const [showIntro, setShowIntro] = useState(true);
+  // Show TV experience on desktop only (skip on mobile for now, keep all functionality intact)
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const [showIntro, setShowIntro] = useState(!isMobile);
   const [cameFromTV, setCameFromTV] = useState(false);
   const [skippedShow, setSkippedShow] = useState(false);
 
