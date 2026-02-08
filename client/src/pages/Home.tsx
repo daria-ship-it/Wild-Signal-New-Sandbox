@@ -533,7 +533,7 @@ function Hero() {
       <div className="md:hidden flex items-center py-32 px-6">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="text-xl font-light leading-[1.5] text-muted-foreground mb-8 mt-5">
+            <p className="text-xl font-light leading-[1.5] text-foreground mb-8 mt-5">
               While much of the industry gave in to <span className="text-secondary italic">vanity metrics</span>, <span className="text-secondary italic">lazy briefs</span>, and <span className="text-secondary italic">outdated business models</span>, something else was happening.
             </p>
             <p className="text-xl font-light leading-[1.5] text-foreground">
@@ -562,7 +562,7 @@ function Hero() {
       <div className="hidden md:flex min-h-[70vh] items-center py-32 px-6 md:pl-16">
         <div className="max-w-[1000px] mx-auto w-full">
           <ManifestoBlock tuning>
-            <p className="text-2xl lg:text-3xl font-light leading-[1.6] text-muted-foreground">
+            <p className="text-2xl lg:text-3xl font-light leading-[1.6] text-foreground">
               While much of the industry gave in to vanity metrics, lazy briefs, and outdated business models, something else was happening.
             </p>
           </ManifestoBlock>
