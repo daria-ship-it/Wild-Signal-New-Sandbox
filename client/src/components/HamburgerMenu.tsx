@@ -1,10 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link } from "wouter";
 
 export function HamburgerMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const menuItems = [
     { label: "Home", href: "/" },
@@ -15,6 +24,12 @@ export function HamburgerMenu() {
 
   return (
     <>
+      <div
+        className={`fixed top-0 left-0 right-0 h-16 md:h-20 z-40 pointer-events-none transition-all duration-500 ${
+          scrolled ? 'backdrop-blur-md bg-background/30' : 'backdrop-blur-none bg-transparent'
+        }`}
+        style={{ maskImage: 'linear-gradient(to bottom, black 60%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, black 60%, transparent 100%)' }}
+      />
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="fixed top-4 left-4 md:top-6 md:left-6 z-50 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-foreground/50 md:text-foreground/80 hover:text-foreground transition-all duration-300"
