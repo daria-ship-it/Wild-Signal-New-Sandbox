@@ -82,12 +82,10 @@ export default function ContactPage() {
       <div className="film-grain" />
       <div className="scanlines" />
       <HamburgerMenu />
-      
       {/* Site Logo - fixed top right */}
       <div className="fixed top-4 right-4 z-50">
         <SiteLogo />
       </div>
-
       <main className="px-4 md:px-8 max-w-lg mx-auto">
         <section className="pt-32 md:pt-32 pb-20 md:pb-28">
           <motion.div
@@ -210,7 +208,7 @@ export default function ContactPage() {
                   />
                   <button
                     type="submit"
-                    className="text-sm text-foreground/80 hover:text-foreground transition-colors"
+                    className="text-sm hover:text-foreground transition-colors text-[#50cec0]"
                     data-testid="button-signal-submit"
                   >
                     Subscribe
@@ -221,7 +219,6 @@ export default function ContactPage() {
           </motion.div>
         </section>
       </main>
-
       <footer className="px-4 md:px-8 lg:px-16 py-12 border-t border-foreground/10">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-foreground/60" data-testid="text-copyright">
