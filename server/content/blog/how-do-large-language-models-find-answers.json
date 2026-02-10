@@ -2,7 +2,7 @@
   "slug": "how-do-large-language-models-find-answers",
   "title": "How Do Large Language Models Find Answers?",
   "excerpt": "Large language models do not search the web in real time—they generate answers from patterns learned during training. When you ask a question, the model predicts the most likely accurate response based on everything it has absorbed. Visibility depends on being embedded in the model's learned understanding.",
-  "publishedAt": "2025-01-06T09:00-04:00",
+  "publishedAt": "2026-01-06T09:00-04:00",
   "author": "Wild Signal Team",
   "category": "GEO Field Guide",
   "tags": [
