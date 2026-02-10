@@ -793,6 +793,10 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           top: calc(47% + 8px);
         }
 
+        .knob-hotspot:hover {
+          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18' viewBox='0 0 12 18'%3E%3Crect x='0' y='0' width='3' height='3' fill='%234ECDC4'/%3E%3Crect x='0' y='3' width='3' height='3' fill='%234ECDC4'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%234ECDC4'/%3E%3Crect x='0' y='6' width='3' height='3' fill='%234ECDC4'/%3E%3Crect x='3' y='6' width='3' height='3' fill='%234ECDC4'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%234ECDC4'/%3E%3Crect x='0' y='9' width='3' height='3' fill='%234ECDC4'/%3E%3Crect x='6' y='9' width='3' height='3' fill='%234ECDC4'/%3E%3Crect x='0' y='12' width='3' height='3' fill='%234ECDC4'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%234ECDC4'/%3E%3Crect x='0' y='15' width='3' height='3' fill='%234ECDC4'/%3E%3C/svg%3E") 0 0, pointer !important;
+        }
+
         .knob-hotspot:active {
           transform: scale(0.98);
         }
