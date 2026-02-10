@@ -1224,7 +1224,7 @@ export default function Home() {
               <img
                 src={logoImage}
                 alt="Wild Signal"
-                className="fixed top-4 right-4 md:top-6 md:right-6 z-50 w-10 h-10 md:w-12 md:h-12 object-contain"
+                className="fixed top-4 right-4 md:top-6 md:right-6 z-50 w-[52px] h-[52px] md:w-[62px] md:h-[62px] object-contain"
                 style={{ filter: 'drop-shadow(0 0 10px rgba(78, 205, 196, 0.5))' }}
                 data-testid="logo-fixed-main"
               />
