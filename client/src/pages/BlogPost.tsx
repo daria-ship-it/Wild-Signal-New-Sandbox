@@ -5,6 +5,7 @@ import { Calendar, Clock, ChevronLeft, ChevronRight } from "lucide-react";
 import { BackToTop } from "@/components/BackToTop";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
 import { SiteLogo } from "@/components/SiteLogo";
+import { ListenPlayer } from "@/components/ListenPlayer";
 import { useQuery } from "@tanstack/react-query";
 
 interface BlogPost {
@@ -145,6 +146,18 @@ export default function BlogPostPage() {
               <span data-testid="text-article-author">By {post.author}</span>
             </div>
           </motion.header>
+
+          {/* Listen Player */}
+          {post.content && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.15 }}
+              className="mb-8"
+            >
+              <ListenPlayer content={post.content} title={post.title} />
+            </motion.div>
+          )}
 
           {/* Divider */}
           <div className="w-full h-px bg-gradient-to-r from-transparent via-foreground/20 to-transparent mb-12" />
