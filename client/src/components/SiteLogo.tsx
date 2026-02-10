@@ -11,9 +11,9 @@ export function SiteLogo({ className = "" }: SiteLogoProps) {
       <img 
         src={logoImage} 
         alt="Wild Signal - Home" 
-        className={`w-10 h-10 cursor-pointer hover:drop-shadow-[0_0_12px_rgba(232,132,107,0.8)] transition-all duration-300 ${className}`}
+        className={`w-[52px] h-[52px] md:w-[62px] md:h-[62px] cursor-pointer hover:drop-shadow-[0_0_12px_rgba(232,132,107,0.8)] transition-all duration-300 ${className}`}
         style={{
-          filter: 'drop-shadow(0 0 6px rgba(232, 132, 107, 0.4))',
+          filter: 'drop-shadow(0 0 10px rgba(78, 205, 196, 0.5))',
         }}
         data-testid="logo-home-link"
       />
