@@ -187,7 +187,7 @@ export default function ContactPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-xs text-secondary uppercase tracking-wider mb-4">Signal Flare</p>
+            <p className="text-secondary uppercase tracking-wider mb-4 text-[16px]">Signal Flare</p>
             
             {signalSubmitted ? (
               <p className="text-sm text-foreground/80">See you soon-ish.</p>
