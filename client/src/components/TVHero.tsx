@@ -786,11 +786,11 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         }
 
         .knob-hotspot-top {
-          top: calc(38% + 35px);
+          top: calc(38% + 40px);
         }
 
         .knob-hotspot-bottom {
-          top: calc(47% + 35px);
+          top: calc(47% + 10px);
         }
 
         .knob-hotspot:active {
