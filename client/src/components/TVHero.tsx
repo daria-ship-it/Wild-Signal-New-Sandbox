@@ -780,8 +780,8 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           z-index: 100;
           cursor: inherit;
           left: calc(62% + 35px);
-          width: 2.8%;
-          height: 3.84%;
+          width: 2.24%;
+          height: 3.07%;
           border-radius: 50%;
         }
 
