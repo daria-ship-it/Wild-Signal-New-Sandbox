@@ -5,7 +5,7 @@ import { Link } from 'wouter';
 import tvImage from '../assets/tv-hero-flat.jpg';
 import tuneSound from '../assets/tv-static.mp3';
 import enterSound from '../assets/seinfeld-bass.mp3';
-import logoImage from '@assets/WS_Dot-Sea_1768946693964.png';
+import logoImage from '@assets/Frame_1321317143_1770693622533.png';
 import { getSoundEnabled } from './SoundToggle';
 
 const EDITOR_MODE = false; // Set to TRUE to re-enable position editor

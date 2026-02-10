@@ -3,7 +3,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useRef, useEffect, useState } from "react";
-import logoImage from "@assets/WS_Dot-Sea_1768946693964.png";
+import logoImage from "@assets/Frame_1321317143_1770693622533.png";
 import { TVHero } from "@/components/TVHero";
 import { RetroAccordion } from "@/components/RetroAccordion";
 

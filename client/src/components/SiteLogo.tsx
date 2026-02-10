@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import logoImage from '@assets/WS_Dot-Sea_1768946693964.png';
+import logoImage from '@assets/Frame_1321317143_1770693622533.png';
 
 interface SiteLogoProps {
   className?: string;
