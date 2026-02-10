@@ -838,8 +838,8 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
         }
         
         .tv-logo {
-          width: 48px;
-          height: 48px;
+          width: 62px;
+          height: 62px;
           object-fit: contain;
           filter: drop-shadow(0 0 15px rgba(78, 205, 196, 0.6));
         }
@@ -863,8 +863,8 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
             right: 28px;
           }
           .tv-logo {
-            width: 56px;
-            height: 56px;
+            width: 73px;
+            height: 73px;
           }
         }
 
