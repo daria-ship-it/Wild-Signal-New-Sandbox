@@ -1291,6 +1291,15 @@ export default function Home() {
             <FilmGrain />
             <MarginIndex />
             <HamburgerMenu />
+            <Link href="/">
+              <img
+                src={logoImage}
+                alt="Wild Signal"
+                className="fixed top-4 right-4 md:top-6 md:right-6 z-50 w-10 h-10 md:w-12 md:h-12 object-contain"
+                style={{ filter: 'drop-shadow(0 0 10px rgba(78, 205, 196, 0.5))' }}
+                data-testid="logo-fixed-main"
+              />
+            </Link>
             <CompanionOrb />
             <ScrollIndicator />
             <Hero />
