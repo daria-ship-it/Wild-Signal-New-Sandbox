@@ -238,77 +238,6 @@ const wordReveal = {
   animate: { opacity: 1, y: 0 }
 };
 
-function CompanionOrb() {
-  const { scrollYProgress } = useScroll();
-  const orbSize = 56;
-  const margin = 32;
-
-  const opacity = useTransform(
-    scrollYProgress,
-    [0, 0.08, 0.12],
-    [1, 1, 0]
-  );
-
-  return (
-    <motion.div
-      className="fixed pointer-events-none z-40"
-      style={{
-        right: margin,
-        top: margin,
-        width: orbSize,
-        height: orbSize,
-        opacity,
-      }}
-      data-testid="companion-orb"
-    >
-      <motion.div
-        className="absolute inset-0 rounded-full blur-xl"
-        style={{
-          background: "radial-gradient(circle, hsl(var(--primary) / 0.5) 0%, transparent 70%)",
-          scale: 2.2,
-        }}
-        animate={{
-          opacity: [0.3, 0.5, 0.3],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-      <motion.div
-        className="absolute inset-0 rounded-full blur-md"
-        style={{
-          background: "radial-gradient(circle, hsl(var(--primary) / 0.35) 0%, transparent 60%)",
-          scale: 3,
-        }}
-        animate={{
-          opacity: [0.2, 0.35, 0.2],
-        }}
-        transition={{
-          duration: 5,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 0.5,
-        }}
-      />
-      <motion.img
-        src={logoImage}
-        alt="Wild Signal"
-        className="w-full h-full object-contain"
-        animate={{
-          scale: [1, 1.04, 1],
-          opacity: [0.85, 1, 0.85],
-        }}
-        transition={{
-          duration: 6,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-    </motion.div>
-  );
-}
 
 function SectionNumber({ number }: { number: string }) {
   const ref = useRef(null);
@@ -1300,7 +1229,6 @@ export default function Home() {
                 data-testid="logo-fixed-main"
               />
             </Link>
-            <CompanionOrb />
             <ScrollIndicator />
             <Hero />
             <GradientDivider />
