@@ -841,7 +841,6 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           width: 48px;
           height: 48px;
           object-fit: contain;
-          animation: moonGlow 3s ease-in-out infinite;
           filter: drop-shadow(0 0 15px rgba(78, 205, 196, 0.6));
         }
         
