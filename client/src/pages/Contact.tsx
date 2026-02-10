@@ -112,7 +112,7 @@ export default function ContactPage() {
           </motion.div>
         </section>
 
-        <section className="pt-[0px] pb-[70px]">
+        <section className="pt-[0px] pb-[120px]">
           {isSubmitted ? (
             <motion.div
               initial={{ opacity: 0 }}
