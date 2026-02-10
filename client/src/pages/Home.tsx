@@ -1251,26 +1251,20 @@ export default function Home() {
     // If user skipped the show, go to top of page
     // If user watched the show (Enter the Signal), scroll to truth
     if (!showIntro && cameFromTV) {
-      if (skippedShow) {
-        // User clicked "skip the show" - go to top
-        window.scrollTo(0, 0);
-      } else {
-        // User completed the TV experience - scroll to "Truth over tradition"
-        const scrollToTruth = () => {
-          const truthSection = document.getElementById('truth');
-          if (truthSection) {
-            window.scrollTo({
-              top: truthSection.offsetTop - (window.innerHeight / 2) + (truthSection.offsetHeight / 2),
-              behavior: 'instant'
-            });
-          }
-        };
-        
-        // Multiple attempts to ensure it works
-        setTimeout(scrollToTruth, 100);
-        setTimeout(scrollToTruth, 500);
-        setTimeout(scrollToTruth, 900);
-      }
+      // Both skip and full TV experience land on "Truth over tradition"
+      const scrollToTruth = () => {
+        const truthSection = document.getElementById('truth');
+        if (truthSection) {
+          window.scrollTo({
+            top: truthSection.offsetTop - (window.innerHeight / 2) + (truthSection.offsetHeight / 2),
+            behavior: 'instant'
+          });
+        }
+      };
+      
+      setTimeout(scrollToTruth, 100);
+      setTimeout(scrollToTruth, 500);
+      setTimeout(scrollToTruth, 900);
     }
   }, [showIntro, cameFromTV, skippedShow]);
 
