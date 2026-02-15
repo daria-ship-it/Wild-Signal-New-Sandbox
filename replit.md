@@ -104,3 +104,11 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
   - Meta tags in index.html for agent discoverability (model-context, model-context-tools)
   - Form inputs use `name` attributes for structured schema generation
   - TypeScript `as any` spread pattern for non-standard HTML attributes
+  - **Imperative WebMCP** via WebMCPProvider component (navigator.modelContext API):
+    - `browse_dispatches` — browse/filter blog posts by category
+    - `read_dispatch` — read full content of a specific blog post by slug
+    - `get_job_listings` — return current job openings with details
+    - `get_wild_signal_info` — company overview, services, philosophy, team, contact
+    - `navigate_wild_signal` — navigate to any page on the site
+    - `provideContext()` — site metadata and available pages for agent orientation
+    - Tools registered on mount, unregistered on cleanup

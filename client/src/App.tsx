@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CustomCursor } from "@/components/CustomCursor";
 import { SoundToggle } from "@/components/SoundToggle";
+import { WebMCPProvider } from "@/components/WebMCPProvider";
 import Home from "@/pages/Home";
 import Dispatches from "@/pages/Dispatches";
 import BlogPost from "@/pages/BlogPost";
@@ -31,10 +32,12 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <CustomCursor style="gradient-dot" />
-        <Toaster />
-        <SoundToggle />
-        <Router />
+        <WebMCPProvider>
+          <CustomCursor style="gradient-dot" />
+          <Toaster />
+          <SoundToggle />
+          <Router />
+        </WebMCPProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
