@@ -129,10 +129,12 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               data-testid="form-contact"
+              {...{ toolname: "contact_wild_signal", tooldescription: "Send a message to Wild Signal, a GEO (Generative Engine Optimization) communications agency. Use this to inquire about GEO strategy, brand positioning in AI systems, or partnership opportunities. Requires sender name, email address, and a message." } as any}
             >
               <div>
                 <input
                   type="text"
+                  name="name"
                   placeholder="Name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -145,6 +147,7 @@ export default function ContactPage() {
               <div>
                 <input
                   type="email"
+                  name="email"
                   placeholder="Email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -156,6 +159,7 @@ export default function ContactPage() {
 
               <div>
                 <textarea
+                  name="message"
                   placeholder="Message"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
@@ -196,9 +200,15 @@ export default function ContactPage() {
                 <p className="text-sm text-foreground/90 mb-6 leading-relaxed">
                   Selective, almost reluctant pings when an industry or agency signal breaks through the noise.
                 </p>
-                <form onSubmit={handleSignalSubmit} className="flex gap-4" data-testid="form-signal-flare">
+                <form
+                  onSubmit={handleSignalSubmit}
+                  className="flex gap-4"
+                  data-testid="form-signal-flare"
+                  {...{ toolname: "subscribe_signal_flare", tooldescription: "Subscribe to Signal Flare, Wild Signal's newsletter. Selective, almost reluctant pings when an industry or agency signal breaks through the noise. Covers GEO insights, AI visibility trends, and communications strategy. Requires an email address." } as any}
+                >
                   <input
                     type="email"
+                    name="email"
                     placeholder="Email"
                     value={signalEmail}
                     onChange={(e) => setSignalEmail(e.target.value)}

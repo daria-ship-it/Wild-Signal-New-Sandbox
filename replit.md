@@ -98,3 +98,9 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
   - Desktop sections unchanged - full content visible
   - Mobile page now shows clean "Table of Contents" style navigation
   - Jobs page hover states updated to orange theme
+- **WebMCP Integration** (Feb 2026):
+  - Declarative WebMCP attributes on Contact form (toolname: contact_wild_signal)
+  - Declarative WebMCP attributes on Signal Flare form (toolname: subscribe_signal_flare)
+  - Meta tags in index.html for agent discoverability (model-context, model-context-tools)
+  - Form inputs use `name` attributes for structured schema generation
+  - TypeScript `as any` spread pattern for non-standard HTML attributes
