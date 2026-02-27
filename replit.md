@@ -112,3 +112,8 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
     - `navigate_wild_signal` — navigate to any page on the site
     - `provideContext()` — site metadata and available pages for agent orientation
     - Tools registered on mount, unregistered on cleanup
+- **Slug Normalization** (Feb 2026):
+  - All blog post slugs normalized to lowercase kebab-case
+  - Filenames and internal slug fields updated to match
+  - Apostrophes removed (e.g., SEO-isn't-Dead → seo-isnt-dead)
+  - Title-case slugs lowered (e.g., What-Is-an-AI-Citation → what-is-an-ai-citation)

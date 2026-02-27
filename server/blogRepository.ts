@@ -55,8 +55,18 @@ export function getMetadataOnlyBlogPosts(): BlogPost[] {
   return loadBlogPosts().filter(post => post.visibility === 'metadata-only');
 }
 
+function normalizeSlug(slug: string): string {
+  return slug
+    .toLowerCase()
+    .replace(/['']/g, '')
+    .replace(/[^a-z0-9-]/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
-  return loadBlogPosts().find(post => post.slug === slug);
+  const normalized = normalizeSlug(slug);
+  return loadBlogPosts().find(post => post.slug === normalized);
 }
 
 export function invalidateBlogCache(): void {
