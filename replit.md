@@ -117,3 +117,11 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
   - Filenames and internal slug fields updated to match
   - Apostrophes removed (e.g., SEO-isn't-Dead → seo-isnt-dead)
   - Title-case slugs lowered (e.g., What-Is-an-AI-Citation → what-is-an-ai-citation)
+- **Bot-Aware Server Rendering** (Feb 2026):
+  - `server/botRenderer.ts` middleware detects crawler user agents (GPTBot, ClaudeBot, Googlebot, PerplexityBot, etc.)
+  - For bot requests: returns full server-rendered HTML with actual page content, meta tags, Open Graph, and structured navigation
+  - For human visitors: passes through to normal SPA (zero impact on existing frontend)
+  - Covers all routes: Home, Dispatches (full article list), Blog posts (full article content), Jobs, Job details, Contact
+  - Blog post bot rendering pulls live content from JSON files via blogRepository
+  - Backwards-compatible with old mixed-case slugs via normalizeSlug in blogRepository
+  - Middleware registered in server/index.ts between API routes and Vite/static catch-all
