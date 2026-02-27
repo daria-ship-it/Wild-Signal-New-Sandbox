@@ -5,6 +5,7 @@ import { BackToTop } from "@/components/BackToTop";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
 import { SiteLogo } from "@/components/SiteLogo";
 import { useEffect } from "react";
+import { JsonLd, ORGANIZATION_SCHEMA } from "@/components/JsonLd";
 
 const jobs = [
   {
@@ -298,6 +299,31 @@ export default function JobsPage() {
       </footer>
 
       <BackToTop />
+      <JsonLd schema={[ORGANIZATION_SCHEMA, {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        title: "Strategist",
+        description: "Own research, build strategies, shape products. 4-6 years agency experience required.",
+        datePosted: "2025-01-01",
+        employmentType: "FULL_TIME",
+        hiringOrganization: { "@id": "https://wildsignal.agency/#organization" },
+        jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Chicago or NYC", addressCountry: "US" } },
+        baseSalary: { "@type": "MonetaryAmount", currency: "USD", value: { "@type": "QuantitativeValue", minValue: 75000, maxValue: 85000, unitText: "YEAR" } },
+        applicantLocationRequirements: { "@type": "Country", name: "US" },
+        jobLocationType: "TELECOMMUTE"
+      }, {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        title: "Intern, Strategy & Research",
+        description: "Dive into data, prompt solve, and build skills in GEO.",
+        datePosted: "2025-01-01",
+        employmentType: "INTERN",
+        hiringOrganization: { "@id": "https://wildsignal.agency/#organization" },
+        jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Chicago or NYC", addressCountry: "US" } },
+        baseSalary: { "@type": "MonetaryAmount", currency: "USD", value: { "@type": "QuantitativeValue", value: 22, unitText: "HOUR" } },
+        applicantLocationRequirements: { "@type": "Country", name: "US" },
+        jobLocationType: "TELECOMMUTE"
+      }]} />
     </div>
   );
 }

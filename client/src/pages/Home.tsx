@@ -6,6 +6,7 @@ import { useRef, useEffect, useState } from "react";
 import logoImage from "@assets/Frame_1321317143_1770693622533.png";
 import { TVHero } from "@/components/TVHero";
 import { RetroAccordion } from "@/components/RetroAccordion";
+import { JsonLd, ORGANIZATION_SCHEMA, WAYFINDER_SERVICE_SCHEMA, SIGNAL_OS_SERVICE_SCHEMA } from "@/components/JsonLd";
 
 function ScrollIndicator() {
   const [isVisible, setIsVisible] = useState(true);
@@ -1248,6 +1249,7 @@ export default function Home() {
           </motion.div>
         )}
       </AnimatePresence>
+      <JsonLd schema={[ORGANIZATION_SCHEMA, WAYFINDER_SERVICE_SCHEMA, SIGNAL_OS_SERVICE_SCHEMA]} />
     </div>
   );
 }

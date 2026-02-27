@@ -50,6 +50,76 @@ function stripHtml(html: string): string {
   return html.replace(/<[^>]*>/g, '').trim();
 }
 
+const ORGANIZATION_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://wildsignal.agency/#organization",
+  name: "Wild Signal",
+  url: "https://wildsignal.agency",
+  logo: "https://wildsignal.agency/wild-signal-geo-agency-favicon.png",
+  description: "Wild Signal is the first AI-native GEO intelligence agency for modern communications. We use Generative Engine Optimization as the intelligence layer to help brands build authority across AI search, LLMs, and the citation economy.",
+  foundingDate: "2024",
+  founder: [
+    {
+      "@type": "Person",
+      "@id": "https://wildsignal.agency/#andy-pray",
+      name: "Andy Pray",
+      jobTitle: "Founder",
+      worksFor: { "@id": "https://wildsignal.agency/#organization" },
+      description: "12 years building Praytell. Now building the future of communications with Wild Signal.",
+      sameAs: ["https://www.linkedin.com/in/andypray/", "https://x.com/andypray"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://wildsignal.agency/#daria-dubois",
+      name: "Daria Dubois",
+      jobTitle: "Strategy & Intelligence",
+      worksFor: { "@id": "https://wildsignal.agency/#organization" },
+      description: "Former innovation leader at Weber Shandwick. Brings deep expertise in data systems, AI logic, and strategic intelligence.",
+      sameAs: ["https://www.linkedin.com/in/dariadubois/"]
+    }
+  ],
+  address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" },
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", url: "https://wildsignal.agency/contact" },
+  sameAs: ["https://www.linkedin.com/company/wildsignal/", "https://x.com/wildsignalagency"],
+  knowsAbout: ["Generative Engine Optimization", "GEO", "AI Search", "Citation Economy", "LLM Optimization", "AI Brand Authority", "Modern Communications"]
+};
+
+const WAYFINDER_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://wildsignal.agency/#wayfinder",
+  name: "Wayfinder",
+  provider: { "@id": "https://wildsignal.agency/#organization" },
+  description: "A GEO diagnostic that becomes the brief. Wayfinder reverse-engineers the authority landscape to deliver a strategic roadmap with gap identification, authority mapping, narrative fit, and action plans.",
+  serviceType: "GEO Intelligence Diagnostic",
+  areaServed: "Worldwide"
+};
+
+const SIGNAL_OS_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://wildsignal.agency/#signal-os",
+  name: "Signal OS",
+  provider: { "@id": "https://wildsignal.agency/#organization" },
+  description: "A modern communications operating system built from the bottom up. Total field vision across channels, outcome-based reporting instead of vanity metrics, and purpose-built for the citation economy. Launching Spring 2026.",
+  serviceType: "Communications Operating System",
+  areaServed: "Worldwide"
+};
+
+function extractFaqsFromHtml(html: string): { question: string; answer: string }[] {
+  const faqs: { question: string; answer: string }[] = [];
+  const regex = /<h[23][^>]*>(.*?\?)<\/h[23]>([\s\S]*?)(?=<h[23]|$)/gi;
+  let match;
+  while ((match = regex.exec(html)) !== null) {
+    const question = match[1].replace(/<[^>]*>/g, '').trim();
+    const answerHtml = match[2].trim();
+    const answer = answerHtml.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 500);
+    if (question && answer) faqs.push({ question, answer });
+  }
+  return faqs;
+}
+
 function buildHtmlPage(options: {
   title: string;
   description: string;
@@ -58,10 +128,15 @@ function buildHtmlPage(options: {
   ogType?: string;
   publishedTime?: string;
   author?: string;
+  jsonLd?: Record<string, any>[];
 }): string {
-  const { title, description, canonicalUrl, body, ogType = 'website', publishedTime, author } = options;
+  const { title, description, canonicalUrl, body, ogType = 'website', publishedTime, author, jsonLd = [] } = options;
   const safeTitle = escapeHtml(title);
   const safeDesc = escapeHtml(description);
+
+  const jsonLdScripts = jsonLd.map(schema =>
+    `  <script type="application/ld+json">${JSON.stringify(schema)}</script>`
+  ).join('\n');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -84,6 +159,7 @@ function buildHtmlPage(options: {
   ${author ? `<meta name="author" content="${escapeHtml(author)}" />` : ''}
   <meta name="model-context" content="supported" />
   <meta name="model-context-tools" content="contact_wild_signal, subscribe_signal_flare, browse_dispatches, read_dispatch, get_job_listings, get_wild_signal_info, navigate_wild_signal" />
+${jsonLdScripts}
 </head>
 <body>
   <header>
@@ -116,6 +192,7 @@ function renderHomePage(): string {
     title: 'Wild Signal - GEO Intelligence for Modern Comms',
     description: "Wild Signal uses GEO as the intelligence layer for modern communications. We don't guess what the market thinks of you. We ask the systems that index the world.",
     canonicalUrl: 'https://wildsignal.agency/',
+    jsonLd: [ORGANIZATION_JSONLD, WAYFINDER_JSONLD, SIGNAL_OS_JSONLD],
     body: `
     <h1>Wild Signal — GEO Intelligence for Modern Comms</h1>
     <p>Our industry doesn't need another rebrand. It needs a correction.</p>
@@ -188,10 +265,29 @@ function renderDispatchesPage(): string {
     </article>`;
   }).join('\n');
 
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Dispatches — Wild Signal",
+    description: "GEO intelligence, strategy, and insights from Wild Signal.",
+    url: "https://wildsignal.agency/dispatches",
+    publisher: { "@id": "https://wildsignal.agency/#organization" },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: posts.slice(0, 20).map((post, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `https://wildsignal.agency/blog/${post.slug}`,
+        name: post.title
+      }))
+    }
+  };
+
   return buildHtmlPage({
     title: 'Dispatches — Wild Signal',
     description: 'GEO intelligence, strategy, and insights from Wild Signal. Articles on Generative Engine Optimization, AI search, citation economy, and modern communications.',
     canonicalUrl: 'https://wildsignal.agency/dispatches',
+    jsonLd: [ORGANIZATION_JSONLD, collectionSchema],
     body: `
     <h1>Dispatches</h1>
     <p>GEO intelligence, strategy, and insights from the team at Wild Signal.</p>
@@ -206,6 +302,36 @@ function renderBlogPost(slug: string): string | null {
 
   const contentHtml = post.content || '';
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt || stripHtml(contentHtml).substring(0, 160),
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    url: `https://wildsignal.agency/blog/${post.slug}`,
+    author: { "@type": "Person", name: post.author, url: "https://wildsignal.agency" },
+    publisher: { "@id": "https://wildsignal.agency/#organization" },
+    mainEntityOfPage: `https://wildsignal.agency/blog/${post.slug}`,
+    articleSection: post.category,
+    inLanguage: "en-US"
+  };
+
+  const schemas: Record<string, any>[] = [articleSchema];
+
+  const faqs = extractFaqsFromHtml(contentHtml);
+  if (faqs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map(q => ({
+        "@type": "Question",
+        name: q.question,
+        acceptedAnswer: { "@type": "Answer", text: q.answer }
+      }))
+    });
+  }
+
   return buildHtmlPage({
     title: `${post.title} — Wild Signal`,
     description: post.excerpt || stripHtml(contentHtml).substring(0, 160),
@@ -213,6 +339,7 @@ function renderBlogPost(slug: string): string | null {
     ogType: 'article',
     publishedTime: post.publishedAt,
     author: post.author,
+    jsonLd: schemas,
     body: `
     <article>
       <header>
@@ -229,10 +356,40 @@ function renderBlogPost(slug: string): string | null {
 }
 
 function renderJobsPage(): string {
+  const jobPostingSchemas = [
+    {
+      "@context": "https://schema.org",
+      "@type": "JobPosting",
+      title: "Strategist",
+      description: "Own research, build strategies, shape products. 4-6 years agency experience required.",
+      datePosted: "2025-01-01",
+      employmentType: "FULL_TIME",
+      hiringOrganization: { "@id": "https://wildsignal.agency/#organization" },
+      jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Chicago or NYC", addressCountry: "US" } },
+      baseSalary: { "@type": "MonetaryAmount", currency: "USD", value: { "@type": "QuantitativeValue", minValue: 75000, maxValue: 85000, unitText: "YEAR" } },
+      applicantLocationRequirements: { "@type": "Country", name: "US" },
+      jobLocationType: "TELECOMMUTE"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "JobPosting",
+      title: "Intern, Strategy & Research",
+      description: "Dive into data, prompt solve, and build skills in GEO.",
+      datePosted: "2025-01-01",
+      employmentType: "INTERN",
+      hiringOrganization: { "@id": "https://wildsignal.agency/#organization" },
+      jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Chicago or NYC", addressCountry: "US" } },
+      baseSalary: { "@type": "MonetaryAmount", currency: "USD", value: { "@type": "QuantitativeValue", value: 22, unitText: "HOUR" } },
+      applicantLocationRequirements: { "@type": "Country", name: "US" },
+      jobLocationType: "TELECOMMUTE"
+    }
+  ];
+
   return buildHtmlPage({
     title: 'Careers — Wild Signal',
     description: 'Join Wild Signal. We are building the first GEO intelligence agency for modern communications. See open positions.',
     canonicalUrl: 'https://wildsignal.agency/jobs',
+    jsonLd: [ORGANIZATION_JSONLD, ...jobPostingSchemas],
     body: `
     <h1>Careers at Wild Signal</h1>
     <p>Wild Signal is building the first GEO intelligence agency. We need builders, not spectators.</p>
@@ -359,6 +516,7 @@ function renderContactPage(): string {
     title: 'Contact — Wild Signal',
     description: "Get in touch with Wild Signal. Let's talk about GEO intelligence for your brand.",
     canonicalUrl: 'https://wildsignal.agency/contact',
+    jsonLd: [ORGANIZATION_JSONLD],
     body: `
     <h1>Contact Wild Signal</h1>
     <p>Let's talk. Whether you're a brand looking for GEO intelligence or talent looking for a new kind of agency, we want to hear from you.</p>

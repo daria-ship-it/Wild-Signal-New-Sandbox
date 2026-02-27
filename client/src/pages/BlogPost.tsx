@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Link, useParams } from "wouter";
 import { motion } from "framer-motion";
 import { Calendar, Clock, ChevronLeft, ChevronRight } from "lucide-react";
@@ -7,6 +7,7 @@ import { HamburgerMenu } from "@/components/HamburgerMenu";
 import { SiteLogo } from "@/components/SiteLogo";
 import { ListenPlayer } from "@/components/ListenPlayer";
 import { useQuery } from "@tanstack/react-query";
+import { JsonLd, buildArticleSchema, buildFaqSchema, extractFaqsFromHtml } from "@/components/JsonLd";
 
 interface BlogPost {
   slug: string;
@@ -80,6 +81,18 @@ export default function BlogPostPage() {
   const previousPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
   const nextPost = currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
 
+  const schemas = useMemo(() => {
+    if (!post) return [];
+    const articleSchema = buildArticleSchema(post);
+    const result: Record<string, any>[] = [articleSchema];
+    if (post.content) {
+      const faqs = extractFaqsFromHtml(post.content);
+      const faqSchema = buildFaqSchema(faqs);
+      if (faqSchema) result.push(faqSchema);
+    }
+    return result;
+  }, [post]);
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
@@ -103,6 +116,7 @@ export default function BlogPostPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <JsonLd schema={schemas} />
       {/* Film grain overlay */}
       <div className="film-grain" />
       

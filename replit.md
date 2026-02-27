@@ -125,3 +125,13 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
   - Blog post bot rendering pulls live content from JSON files via blogRepository
   - Backwards-compatible with old mixed-case slugs via normalizeSlug in blogRepository
   - Middleware registered in server/index.ts between API routes and Vite/static catch-all
+- **JSON-LD Structured Data** (Feb 2026):
+  - Organization schema with founders (Andy Pray, Daria Dubois), sameAs links, knowsAbout
+  - Person schemas nested in Organization for both founders with jobTitle, worksFor, LinkedIn/X
+  - BlogPosting schema on every blog post (headline, datePublished, author, publisher, articleSection)
+  - FAQPage schema auto-extracted from blog post question headings (h2/h3 with ?)
+  - Service schemas for Wayfinder and Signal OS
+  - JobPosting schemas on careers page with salary, location, employment type
+  - CollectionPage + ItemList schema on Dispatches listing
+  - Client-side: JsonLd component (`client/src/components/JsonLd.tsx`) injects via script tags
+  - Server-side: JSON-LD embedded in bot-rendered HTML for all pages

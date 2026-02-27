@@ -5,7 +5,8 @@ import { BackToTop } from "@/components/BackToTop";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
 import { SiteLogo } from "@/components/SiteLogo";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { JsonLd, ORGANIZATION_SCHEMA } from "@/components/JsonLd";
 
 interface BlogPost {
   slug: string;
@@ -123,8 +124,30 @@ export default function DispatchesPage() {
     updateSeoTags();
   }, []);
 
+  const schemas = useMemo(() => {
+    const collectionSchema = {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Dispatches — Wild Signal",
+      description: "GEO intelligence, strategy, and insights from Wild Signal.",
+      url: "https://wildsignal.agency/dispatches",
+      publisher: { "@id": "https://wildsignal.agency/#organization" },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: posts.slice(0, 20).map((post, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `https://wildsignal.agency/blog/${post.slug}`,
+          name: post.title
+        }))
+      }
+    };
+    return [ORGANIZATION_SCHEMA, collectionSchema];
+  }, [posts]);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <JsonLd schema={schemas} />
       {/* Film grain overlay */}
       <div className="film-grain" />
       
