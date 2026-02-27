@@ -4,16 +4,30 @@ interface JsonLdProps {
   schema: Record<string, any> | Record<string, any>[];
 }
 
+const STATIC_SCHEMA_IDS = new Set([
+  "https://wildsignal.agency/#organization",
+  "https://wildsignal.agency/#wayfinder",
+  "https://wildsignal.agency/#signal-os",
+]);
+
 export function JsonLd({ schema }: JsonLdProps) {
   useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(schema);
-    script.setAttribute("data-jsonld", "true");
-    document.head.appendChild(script);
+    const schemas = Array.isArray(schema) ? schema : [schema];
+    const filtered = schemas.filter(s => !STATIC_SCHEMA_IDS.has(s["@id"]));
+    if (filtered.length === 0) return;
+
+    const scripts: HTMLScriptElement[] = [];
+    for (const s of filtered) {
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify(s);
+      script.setAttribute("data-jsonld", "dynamic");
+      document.head.appendChild(script);
+      scripts.push(script);
+    }
 
     return () => {
-      script.remove();
+      scripts.forEach(s => s.remove());
     };
   }, [JSON.stringify(schema)]);
 
