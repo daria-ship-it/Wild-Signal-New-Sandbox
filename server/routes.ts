@@ -71,6 +71,31 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/sitemap.xml", (req, res) => {
+    const posts = getFullBlogPosts();
+    const staticPages = [
+      { loc: "https://wildsignal.agency/", changefreq: "weekly", priority: "1.0" },
+      { loc: "https://wildsignal.agency/contact", changefreq: "monthly", priority: "0.8" },
+      { loc: "https://wildsignal.agency/dispatches", changefreq: "weekly", priority: "0.9" },
+      { loc: "https://wildsignal.agency/jobs", changefreq: "monthly", priority: "0.7" },
+      { loc: "https://wildsignal.agency/jobs/strategist", changefreq: "monthly", priority: "0.6" },
+      { loc: "https://wildsignal.agency/jobs/intern-strategy-research", changefreq: "monthly", priority: "0.6" },
+    ];
+
+    const urls = staticPages.map(p =>
+      `  <url>\n    <loc>${p.loc}</loc>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
+    );
+
+    for (const post of posts) {
+      urls.push(
+        `  <url>\n    <loc>https://wildsignal.agency/blog/${post.slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`
+      );
+    }
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>`;
+    res.set("Content-Type", "application/xml; charset=utf-8").send(xml);
+  });
+
   // Download routes for exporting files
   app.get("/api/download/home", (req, res) => {
     const filePath = path.resolve(process.cwd(), "export", "Home.tsx");

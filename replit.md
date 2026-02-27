@@ -57,10 +57,16 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
 
 ## Blog System
 - JSON files stored in `server/content/blog/`
-- blogRepository.ts handles file reading with caching
+- blogRepository.ts handles file reading with caching (60s TTL)
 - API routes: GET /api/blog-posts, GET /api/blog-posts/:slug
 - Full-text content in HTML format
 - Categories: GEO Field Guide, Signal Boost, Transmissions, etc.
+- **Auto-wiring**: Adding a new `.json` file to `server/content/blog/` automatically:
+  - Appears in the API (blogRepository reads all JSON files)
+  - Shows on the Dispatches listing page
+  - Gets bot-rendered HTML for crawlers (botRenderer reads from blogRepository)
+  - Appears in the dynamic sitemap (GET /sitemap.xml generated from blogRepository)
+  - No manual sitemap or config updates needed
 
 ## Jobs System
 - Static job data in JobDetail.tsx
