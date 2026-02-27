@@ -110,7 +110,9 @@ function DispatchCard({ post, index }: { post: BlogPost; index: number }) {
             </p>
           </div>
 
-          <div className="flex gap-4 items-center mt-6 text-foreground/50 text-sm">
+          <div className="flex gap-4 items-center mt-6 text-foreground/50 text-sm flex-wrap">
+            <span data-testid={`text-author-${post.slug}`}>{post.author}</span>
+            <span className="opacity-30">·</span>
             <div className="flex gap-1 items-center" data-testid={`text-date-${post.slug}`}>
               <Calendar className="w-4 h-4" />
               <span>{formatDate(post.publishedAt)}</span>
