@@ -779,18 +779,18 @@ transform: perspective(${rot.p}px) rotateX(${rot.x}deg) rotateY(${rot.y}deg);`}
           position: absolute;
           z-index: 100;
           cursor: inherit;
-          left: 65.5%;
+          left: calc(65.5% - 40px);
           width: 1.74%;
           height: 2.32%;
           border-radius: 50%;
         }
 
         .knob-hotspot-top {
-          top: 43.5%;
+          top: calc(43.5% - 40px);
         }
 
         .knob-hotspot-bottom {
-          top: 49.5%;
+          top: calc(49.5% - 40px);
         }
 
         .knob-hotspot:hover {
