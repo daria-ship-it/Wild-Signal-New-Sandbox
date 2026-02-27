@@ -38,8 +38,19 @@ const formatDate = (dateString: string): string => {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 };
 
+function setCanonical(url: string) {
+  let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', url);
+}
+
 function updateSeoTags() {
   document.title = "Dispatches - AI Search Insights | Wild Signal";
+  setCanonical('https://wildsignal.agency/dispatches');
   
   const metaUpdates: Record<string, string> = {
     'description': 'Read Wild Signal\'s insights on AI search optimization, citation economy, and Generative Engine Optimization (GEO). Latest strategies for earning citations in ChatGPT, Claude, Perplexity.',

@@ -36,8 +36,19 @@ const levels = [
   { title: "Expert", subtitle: "Strategist", years: "10+ yrs", line1: "Shaping the business.", line2: "Leading vision." }
 ];
 
+function setCanonical(url: string) {
+  let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', url);
+}
+
 function updateSeoTags() {
   document.title = "Careers - Join Wild Signal | AI-Native Agency";
+  setCanonical('https://wildsignal.agency/jobs');
   
   const metaUpdates: Record<string, string> = {
     'description': 'Wild Signal is an AI-native agency built for the citation economy. Learn about our culture, career levels, and what we look for in team members.',

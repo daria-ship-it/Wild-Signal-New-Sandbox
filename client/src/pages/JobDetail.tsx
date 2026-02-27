@@ -141,14 +141,23 @@ export default function JobDetailPage() {
 
   useEffect(() => {
     if (job) {
+      const canonicalUrl = `https://wildsignal.agency/jobs/${slug}`;
       document.title = `${job.title} - Careers | Wild Signal`;
+
+      let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', canonicalUrl);
       
       const metaUpdates: Record<string, string> = {
         'description': job.metaDescription,
         'og:title': `${job.title} - Careers | Wild Signal`,
         'og:description': job.metaDescription,
         'og:type': 'website',
-        'og:url': `https://wildsignal.agency/jobs/${slug}`,
+        'og:url': canonicalUrl,
         'og:image': 'https://wildsignal.agency/og-image.png',
       };
       

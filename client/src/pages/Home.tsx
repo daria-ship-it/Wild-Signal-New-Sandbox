@@ -1166,9 +1166,16 @@ export default function Home() {
   const [cameFromTV, setCameFromTV] = useState(false);
   const [skippedShow, setSkippedShow] = useState(false);
 
-  // Always start at top of page on load/reload
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.title = 'Wild Signal - GEO Intelligence for Modern Comms';
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', 'https://wildsignal.agency/');
   }, []);
 
   const handleEnterSignal = (skipped?: boolean) => {

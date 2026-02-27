@@ -125,6 +125,11 @@ A bold, elegant, modern marketing website for Wild Signal - a communications age
   - Blog post bot rendering pulls live content from JSON files via blogRepository
   - Backwards-compatible with old mixed-case slugs via normalizeSlug in blogRepository
   - Middleware registered in server/index.ts between API routes and Vite/static catch-all
+- **Canonical URLs & Robots.txt** (Feb 2026):
+  - `<link rel="canonical">` in index.html (fallback for SPA)
+  - Every client-side page dynamically updates canonical on mount (Home, Dispatches, BlogPost, Jobs, JobDetail, Contact, NotFound)
+  - Bot renderer already had canonical per page via `canonicalUrl` param
+  - `client/public/robots.txt` — Allow all, Sitemap directive pointing to sitemap.xml
 - **JSON-LD Structured Data** (Feb 2026):
   - Organization schema with founders (Andy Pray, Daria Dubois), sameAs links, knowsAbout
   - Person schemas nested in Organization for both founders with jobTitle, worksFor, LinkedIn/X

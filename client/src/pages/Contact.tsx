@@ -4,8 +4,19 @@ import { motion } from "framer-motion";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
 import { SiteLogo } from "@/components/SiteLogo";
 
+function setCanonical(url: string) {
+  let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', url);
+}
+
 function updateSeoTags() {
   document.title = "Contact | Wild Signal";
+  setCanonical('https://wildsignal.agency/contact');
   
   const metaUpdates: Record<string, string> = {
     'description': 'Get in touch with Wild Signal.',

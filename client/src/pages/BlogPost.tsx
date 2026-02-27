@@ -25,15 +25,27 @@ const formatDate = (dateString: string): string => {
   return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 };
 
+function setCanonical(url: string) {
+  let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', url);
+}
+
 function updateMetaTags(post: BlogPost) {
+  const canonicalUrl = `https://wildsignal.agency/blog/${post.slug}`;
   document.title = `${post.title} - Wild Signal`;
+  setCanonical(canonicalUrl);
   
   const metaUpdates: Record<string, string> = {
     'description': post.excerpt,
     'og:title': post.title,
     'og:description': post.excerpt,
     'og:type': 'article',
-    'og:url': `https://wildsignal.agency/blog/${post.slug}`,
+    'og:url': canonicalUrl,
     'og:image': 'https://wildsignal.agency/og-image.png',
   };
   
@@ -69,12 +81,13 @@ export default function BlogPostPage() {
     queryKey: ['/api/blog-posts'],
   });
 
-  // Update document title and meta tags when post loads
   useEffect(() => {
     if (post) {
       updateMetaTags(post);
+    } else if (slug) {
+      setCanonical(`https://wildsignal.agency/blog/${slug}`);
     }
-  }, [post]);
+  }, [post, slug]);
 
   // Find previous and next posts
   const currentIndex = allPosts.findIndex(p => p.slug === slug);
