@@ -151,10 +151,14 @@ function buildHtmlPage(options: {
   <meta property="og:description" content="${safeDesc}" />
   <meta property="og:type" content="${ogType}" />
   <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:image" content="https://wildsignal.agency/og-image.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="576" />
   <meta property="og:site_name" content="Wild Signal" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${safeTitle}" />
   <meta name="twitter:description" content="${safeDesc}" />
+  <meta name="twitter:image" content="https://wildsignal.agency/og-image.png" />
   ${publishedTime ? `<meta property="article:published_time" content="${publishedTime}" />` : ''}
   ${author ? `<meta name="author" content="${escapeHtml(author)}" />` : ''}
   <meta name="model-context" content="supported" />
