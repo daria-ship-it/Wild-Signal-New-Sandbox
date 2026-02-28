@@ -3,7 +3,7 @@
   "title": "What Is WebMCP and How Do You Make Your Website AI-Agent Ready?",
   "excerpt": "Google's Web Model Context Protocol (WebMCP) lets websites tell AI agents exactly what they can do — replacing slow, unreliable screen scraping with structured tools. Here's what WebMCP is, why it matters for GEO, and a step-by-step guide to implementing both the declarative and imperative approaches on your site.",
   "publishedAt": "2026-02-15T10:00-04:00",
-  "author": "Andy Pray",
+  "author": "Daria Dubois",
   "category": "Signal Boost",
   "tags": [
     "WebMCP",
